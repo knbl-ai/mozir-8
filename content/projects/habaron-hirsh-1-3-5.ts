@@ -72,11 +72,13 @@ export const isPenthouse = (u: Unit) => u.floor === 7;
 // ---- media per plan family (real only where an apartment was produced)
 export type Still = { src: string; label: L };
 const still = (dir: string, name: string, en: string, he: string): Still => ({ src: `${dir}/${name}.webp`, label: { en, he } });
-const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28';
-// What each plan family has so far. Films and stills are real only where an apartment was produced (C1, B1, E);
+// The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
+const views = (dir: string, labels: [string, string][]): Still[] => labels.map(([en, he], i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, en, he));
+const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28';
+// What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are our traces of those plans (≈).
 export type HomeMedia = {
- stills: Still[]; source?: L; plan?: string; area?: number; outdoorArea?: number; outdoor?: L;
+ stills: Still[]; source?: L; plan?: string; rooms?: number; area?: number; outdoorArea?: number; outdoor?: L;
  film?: { src: string; poster: string }; model?: string; modelPoster?: string;
 };
 const PLANS = `${BASE}/media/plans`;
@@ -85,17 +87,22 @@ export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
   film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1.glb`, modelPoster: `${BASE}/media/models/c1-poster.webp`,
   source: { en: 'Shown: apartment 36, building 1', he: 'מוצגת: דירה 36, בניין 1' }, stills: [
-  still(C1_DIR, 'g-living', 'Living room', 'הסלון'), still(C1_DIR, 'g-entry', 'Dining and living', 'פינת אוכל וסלון'),
-  still(C1_DIR, 'v-kitchen-s3', 'Kitchen', 'מטבח'), still(C1_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
-  still(C1_DIR, 'v-bed2', 'Second bedroom', 'חדר שינה שני'), still(C1_DIR, 'v-bath', 'Bathroom', 'חדר רחצה'),
-  still(C1_DIR, 'v-balcony-view', 'The view from the balcony', 'הנוף מהמרפסת'), still(C1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
+  ...views(C1_DIR, [
+   ['Living and dining', 'סלון ופינת אוכל'], ['Dining by the tall glass', 'פינת האוכל ליד הזיגוג הגבוה'],
+   ['The TV wall and the hallway', 'קיר הטלוויזיה והמסדרון'], ['Kitchen', 'המטבח'], ['Living room', 'הסלון'],
+   ['Second bedroom', 'חדר שינה שני'], ['Hallway to the bedrooms', 'המסדרון אל חדרי השינה'], ['Family bathroom', 'חדר הרחצה המשפחתי'],
+   ['Safe room, furnished as a guest room', 'הממ״ד, מרוהט כחדר אורחים'], ['Guest room (safe room)', 'חדר אורחים (ממ״ד)'],
+   ['Main bedroom', 'חדר השינה הראשי']]),
+  still(C1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
  B1: { area: 62, outdoorArea: 10.9, outdoor: balcony, plan: `${PLANS}/B1.webp`,
   film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` },
   source: { en: 'Shown: apartment 20, building 3', he: 'מוצגת: דירה 20, בניין 3' }, stills: [
-  still(B1_DIR, 'v-living', 'Living room', 'הסלון'), still(B1_DIR, 'g-kitchen', 'Kitchen', 'מטבח'),
-  still(B1_DIR, 'v-dining', 'Dining by the balcony', 'פינת אוכל מול המרפסת'), still(B1_DIR, 'g-master', 'Main bedroom', 'חדר השינה הראשי'),
-  still(B1_DIR, 'v-kid', 'Children’s room', 'חדר ילדים'), still(B1_DIR, 'v-bath', 'Bathroom', 'חדר רחצה'),
-  still(B1_DIR, 'g-balcony-view', 'The balcony', 'המרפסת'), still(B1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
+  ...views(B1_DIR, [
+   ['Living and dining', 'סלון ופינת אוכל'], ['Dining by the balcony', 'פינת אוכל מול המרפסת'], ['Kitchen', 'המטבח'],
+   ['The balcony over the trees', 'המרפסת מעל העצים'], ['From the balcony into the living room', 'מהמרפסת אל הסלון'],
+   ['Living room toward the entrance', 'הסלון לכיוון הכניסה'], ['Living room', 'הסלון'], ['Children’s room', 'חדר ילדים'],
+   ['Children’s room, the bed', 'חדר הילדים, המיטה'], ['Family bathroom', 'חדר הרחצה המשפחתי'], ['Main bedroom', 'חדר השינה הראשי']]),
+  still(B1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
   film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
@@ -104,9 +111,28 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(E_DIR, 'v-balcony', 'Sun balcony', 'מרפסת השמש'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
   still(E_DIR, 'v-safe', 'Study (safe room)', 'חדר עבודה (ממ״ד)'), still(E_DIR, 'v-bath', 'Bathroom', 'חדר רחצה'),
   still(E_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
- F: { stills: [], area: 77.5, outdoorArea: 9.8, outdoor: balcony, plan: `${PLANS}/F.webp` },
- H: { stills: [], area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp` },
+ F: { area: 77.5, outdoorArea: 9.8, outdoor: balcony, plan: `${PLANS}/F.webp`,
+  source: { en: 'Shown: apartment 27, building 1', he: 'מוצגת: דירה 27, בניין 1' }, stills: views(F_DIR, [
+   ['Living and dining', 'סלון ופינת אוכל'], ['Dining table for six', 'שולחן אוכל לשישה'], ['Living room', 'הסלון'],
+   ['Living room toward the kitchen', 'הסלון לכיוון המטבח'], ['Sun balcony', 'מרפסת השמש'], ['From the kitchen to the living room', 'מהמטבח אל הסלון'],
+   ['Kitchen', 'המטבח'], ['Guest room (safe room)', 'חדר אורחים (ממ״ד)'], ['Family bathroom', 'חדר הרחצה המשפחתי'],
+   ['Bedroom', 'חדר שינה'], ['Main bedroom', 'חדר השינה הראשי'], ['Main bedroom’s bathroom', 'חדר הרחצה של חדר השינה הראשי']]) },
+ H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
+  source: { en: 'Shown: penthouse 43, building 1', he: 'מוצג: פנטהאוז 43, בניין 1' }, stills: views(H_DIR, [
+   ['Living room', 'הסלון'], ['Living room by the glass wall', 'הסלון מול קיר הזכוכית'], ['Dining table for eight', 'שולחן אוכל לשמונה'],
+   ['The big roof terrace', 'מרפסת הגג הגדולה'], ['Outdoor kitchen under the pergola', 'המטבח החיצוני מתחת לפרגולה'],
+   ['Main bedroom', 'חדר השינה הראשי'], ['Main bedroom, the bed wall', 'חדר השינה הראשי, קיר המיטה'], ['Reading room', 'חדר הקריאה'],
+   ['Reading room, the desk', 'חדר הקריאה, פינת העבודה'], ['Guest bedroom', 'חדר האורחים'], ['Guest bedroom, the mural wall', 'חדר האורחים, קיר הציור'],
+   ['The second roof terrace', 'מרפסת הגג השנייה'], ['Bathroom', 'חדר הרחצה'], ['Kitchen', 'המטבח']]) },
 };
+// Homes shown with their own images instead of their type's: the architect's proposed merge of apartments 33 + 34 in
+// building 3, floor 5 (sheet 'מצב מוצע לאיחוד דירות'; box apt33-34). Not a standard type, so it is named as the merge.
+const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 25.4, outdoor: { en: 'Two sun balconies', he: 'שתי מרפסות שמש' }, plan: `${PLANS}/M33-34.webp`,
+ source: { en: 'Shown: the architect’s proposed merge of apartments 33 + 34 into one 7-room home', he: 'מוצגת: הצעת האדריכל לאיחוד דירות 33 ו־34 לדירת 7 חדרים' },
+ stills: views(`${BASE}/media/m33-34`, [
+  ['Entrance and kitchen', 'הכניסה והמטבח'], ['Kitchen with the island', 'המטבח עם האי'], ['Living room', 'הסלון'], ['Sun balcony', 'מרפסת השמש'],
+  ['Main bedroom', 'חדר השינה הראשי'], ['Third bedroom', 'חדר שינה שלישי'], ['Children’s room', 'חדר ילדים'], ['Second children’s room (safe room)', 'חדר ילדים שני (ממ״ד)']]) };
+export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-33': MERGE_33_34, '3-34': MERGE_33_34 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images; E is apartment 28's published text (content/projects/habaron-hirsh-1.ts).
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
@@ -128,9 +154,18 @@ export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
   'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־62 מ״ר פנים ו־11 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית, בסגנון אלון וטרוורטין.'] },
  E: { en: habaronHome.about, he: habaronHome.he.about },
 };
+const ABOUT_33_34 = { en: [
+  'The architect’s proposal joins apartments 33 and 34 into one seven-room home. An open living room, dining and kitchen about 15 m long runs along two sun balconies.',
+  'One wing holds the main suite with a walk-in wardrobe and its own bathroom, a laundry and a safe room as a dressing and work room. The other wing holds a children’s room, a third bedroom with its own shower room, a family bathroom and a second safe room as a children’s bedroom. A guest WC is by the entrance.',
+  'This is an option shown on the architect’s sheet, not a standard type. Areas follow our tracing of that sheet, about 145 m² inside and two balconies of about 12.7 m² each. The furniture and finishes shown are one way to live in the home, in the Oak & Travertine style.'],
+ he: [
+  'הצעת האדריכל מאחדת את דירות 33 ו־34 לבית אחד בן שבעה חדרים. סלון, פינת אוכל ומטבח פתוחים באורך של כ־15 מ׳ לאורך שתי מרפסות שמש.',
+  'באגף אחד יחידת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד כחדר ארונות ועבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
+  'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס רגיל. השטחים לפי השרטוט שלנו של הגיליון, כ־145 מ״ר פנים ושתי מרפסות של כ־12.7 מ״ר כל אחת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית, בסגנון אלון וטרוורטין.'] };
+export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images.
 export const FILMS_READY = false;
-export const mediaOf = (u: Unit): HomeMedia => { const m = MEDIA[family(u.type)] ?? { stills: [] }; return FILMS_READY ? m : { ...m, film: undefined }; };
+export const mediaOf = (u: Unit): HomeMedia => { const m = UNIT_MEDIA[u.id] ?? MEDIA[family(u.type)] ?? { stills: [] }; return FILMS_READY ? m : { ...m, film: undefined }; };
 export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.length > 0 || !!m.film; };
 
 // The interior style shared by the produced homes (data/projects/…/_shared/style/style.md, "Oak & Travertine Calm").
