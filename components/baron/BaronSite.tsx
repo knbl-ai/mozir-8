@@ -19,7 +19,7 @@ import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
 import ApartmentPage from '@/components/apartment/ApartmentPage';
 import type { ApartmentPageData } from '@/content/apartment-page';
-import { ABOUT, ARTICLE, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, STYLE, family, hasVisuals, isMirror, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
+import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, STYLE, family, hasVisuals, isMirror, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
 import { baronText, type BaronText } from './strings';
 import s from './baron.module.css';
 
@@ -504,14 +504,14 @@ export default function BaronSite() {
 function pageData(u: Unit, t: BaronText, T: (l: L) => string): ApartmentPageData {
  const m = mediaOf(u), fam = family(u.type), b = BUILDINGS.find(x => x.n === u.building)!;
  const both = (f: (tt: BaronText) => string) => ({ en: f(baronText.en), he: f(baronText.he) });
- const about = ABOUT[fam];
+ const about = aboutOf(u);
  const imgs = m.stills.map(x => ({ src: x.src, label: x.label }));
  return {
   v: 1, slug: `habaron-hirsh-1-3-5-${u.id}`, langs: ['en', 'he'], theme: 'habaron', published: '2026-11-30', downloads: false,
   building: { name: b.address, address: b.address, developer: T(PROJECT.people[0].v), architects: T(PROJECT.people[1].v), logos: PROJECT.logos, disclaimer: PROJECT.disclaimer },
   home: {
-   id: u.id, rooms: u.rooms, area: m.area ?? 0, outdoorArea: m.outdoorArea ?? 0, floor: both(tt => tt.floorLong(u.floor)),
-   title: both(tt => `${tt.apt(u.no)} · ${tt.rooms(u.rooms)}`), shortTitle: both(tt => tt.apt(u.no)),
+   id: u.id, rooms: m.rooms ?? u.rooms, area: m.area ?? 0, outdoorArea: m.outdoorArea ?? 0, floor: both(tt => tt.floorLong(u.floor)),
+   title: both(tt => `${tt.apt(u.no)} · ${tt.rooms(m.rooms ?? u.rooms)}`), shortTitle: both(tt => tt.apt(u.no)),
    tagline: both(tt => tt.typeIn(tt === baronText.he ? b.name.he : b.name.en, fam)),
    outdoor: m.outdoor ?? { en: '', he: '' }, exposure: { en: '' }, label: both(tt => tt.typeIn(tt === baronText.he ? b.name.he : b.name.en, fam)),
    description: { en: '' }, about: about ?? { en: [] },
@@ -557,7 +557,7 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
   placeholder: { film: false, images: false, model: false },
  }), [m, T, t.wip]);
  const residence: Residence = {
-  id: u.id, title: t.apt(u.no), shortTitle: t.apt(u.no), tagline: '', rooms: u.rooms, outdoor: m.outdoor ? T(m.outdoor) : '', area: m.area ?? 0,
+  id: u.id, title: t.apt(u.no), shortTitle: t.apt(u.no), tagline: '', rooms: m.rooms ?? u.rooms, outdoor: m.outdoor ? T(m.outdoor) : '', area: m.area ?? 0,
   outdoorArea: m.outdoorArea ?? 0, exposure: '', label: '', plan: m.plan ?? '', description: '', sourceUnits: '', about: [],
  };
  const [tab, setTab] = useState<Tab>(m.film ? 'film' : m.stills.length ? 'images' : m.plan ? 'plan' : 'images');
@@ -580,7 +580,7 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
     </div>
    </div>
    <dl className={es.facts}>
-    <div><dt>{et.rooms}</dt><dd className={es.factNumber}>{u.rooms}</dd></div>
+    <div><dt>{et.rooms}</dt><dd className={es.factNumber}>{m.rooms ?? u.rooms}</dd></div>
     <div><dt>{et.floor}</dt><dd className={es.factWord}>{t.floorShort(u.floor)}</dd></div>
     <div><dt>{et.interior}</dt><dd className={es.factNumber}>{m.area ? <>≈{m.area}<span className={es.factUnit}>{et.sqm}</span></> : '—'}</dd></div>
     <div><dt>{et.outdoor}</dt><dd className={es.factWord}>{m.outdoorArea ? <>{m.outdoorArea}<span className={es.factUnit}>{et.sqm}</span></> : '—'}</dd></div>
