@@ -257,15 +257,27 @@ export default function BaronSite() {
   return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
  }, []);
  // an invitation: until the pointer is on the photo, each building takes the light in turn (the hover effect, played for the visitor)
+ // the opening: once the photo is in, the hero's parts arrive in one sequence (the CSS under [data-ready]);
+ // the spotlight tour waits until it has played
+ const [ready, setReady] = useState(false);
+ const [introDone, setIntroDone] = useState(false);
+ useEffect(() => {
+  if (!hero) return;
+  const img = new Image(); const go = () => setReady(true);
+  img.onload = go; img.onerror = go; img.src = HERO.image;
+  const t0 = window.setTimeout(go, 2500);
+  return () => window.clearTimeout(t0);
+ }, [hero]);
+ useEffect(() => { if (!ready) return; const id = window.setTimeout(() => setIntroDone(true), 2600); return () => window.clearTimeout(id); }, [ready]);
  const [inside, setInside] = useState(false);
  const [demo, setDemo] = useState<BuildingNo | null>(null);
  useEffect(() => {
-  if (building || inside || solid || reducedMotion()) { setDemo(null); return; }
+  if (!introDone || building || inside || solid || reducedMotion()) { setDemo(null); return; }
   const order: (BuildingNo | null)[] = [1, 3, 5, null]; let i = -1;
   const step = () => { i = (i + 1) % order.length; setDemo(order[i]); };
   const first = window.setTimeout(step, 1200), id = window.setInterval(step, 2400);
   return () => { window.clearTimeout(first); window.clearInterval(id); };
- }, [building, inside, solid]);
+ }, [introDone, building, inside, solid]);
  const lit = hoverB ?? demo;
  // on a building the cursor is a small marker that keeps "clicking"; the building's facts open beside it
  const badge = useRef<HTMLDivElement>(null);
@@ -276,7 +288,7 @@ export default function BaronSite() {
  const reveal1 = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-70px' }, transition: { duration: .9, ease: EASE } } as const;
 
  return <MotionConfig reducedMotion="user">
-  <div className={s.page} data-view={building ? 'building' : 'site'}>
+  <div className={s.page} data-view={building ? 'building' : 'site'} data-ready={ready || undefined}>
    <header className={s.header} data-solid={solid || undefined}>
     <div className={`${s.wrap} ${s.headerIn}`}>
      <a className={s.wordmark} href="#top" aria-label={`${PROJECT.brand} ${T(PROJECT.city)}`}>
@@ -315,7 +327,7 @@ export default function BaronSite() {
      </svg>}
     </div>
     <div className={s.tags} data-on={lit || undefined} aria-hidden>
-     {tagPos.map(q => <div key={q.n} className={s.tag} data-on={lit === q.n || undefined} style={{ left: q.x, top: tagTop, height: Math.max(40, q.y - tagTop) }}>
+     {tagPos.map((q, i) => <div key={q.n} className={s.tag} data-on={lit === q.n || undefined} style={{ left: q.x, top: tagTop, height: Math.max(40, q.y - tagTop), '--i': i } as React.CSSProperties}>
       <span className={`${s.num} ${s.tagNo}`}>{q.n}</span>
       <span className={s.tagName}>{T(bInfo(q.n).address)}</span>
       <i className={s.tagLine} /><i className={s.tagDot} />
@@ -338,7 +350,7 @@ export default function BaronSite() {
      <div className={s.wrap}>
       <h1 className={s.heroTitle}>{T(PROJECT.title)}</h1>
       <div className={s.index}>
-       {BUILDINGS.map(b => <button key={b.n} type="button" className={s.idx} data-on={lit === b.n || undefined} onClick={() => open(b.n)}
+       {BUILDINGS.map((b, i) => <button key={b.n} type="button" className={s.idx} style={{ '--i': i } as React.CSSProperties} data-on={lit === b.n || undefined} onClick={() => open(b.n)}
         onPointerEnter={() => setHoverB(b.n)} onPointerLeave={() => setHoverB(null)} onFocus={() => setHoverB(b.n)} onBlur={() => setHoverB(null)}>
         <span className={`${s.num} ${s.idxNo}`}>{b.n}</span>
         <span className={s.idxName}>{T(b.address)}</span>
