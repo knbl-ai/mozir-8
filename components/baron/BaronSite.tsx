@@ -19,7 +19,7 @@ import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
 import ApartmentPage from '@/components/apartment/ApartmentPage';
 import type { ApartmentPageData } from '@/content/apartment-page';
-import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, STYLE, family, hasVisuals, isMirror, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
+import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, family, hasVisuals, isMirror, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
 import { baronText, type BaronText } from './strings';
 import s from './baron.module.css';
 
@@ -597,7 +597,6 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
    <div className={s.homeFoot}>
     <KeyPlan u={u} t={t} />
     <div className={s.homeNotes}>
-     <p><b>{t.style}</b> {T(STYLE.name)}. {T(STYLE.line)}</p>
      {m.source && <p className={s.muted}>{T(m.source)}.{isMirror(u.type) ? ` ${t.mirror}` : ''}</p>}
      {!m.source && isMirror(u.type) && <p className={s.muted}>{t.mirror}</p>}
      {u.floor === 7 && <p className={s.muted}>{t.penthouse}</p>}
