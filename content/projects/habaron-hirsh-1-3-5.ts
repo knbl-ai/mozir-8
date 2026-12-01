@@ -91,7 +91,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(C1_DIR, 'view-04', 'Kitchen', 'המטבח'), still(C1_DIR, 'view-05', 'Living room', 'הסלון'),
   still(C1_DIR, 'view-06', 'Bedroom', 'חדר שינה'), still(C1_DIR, 'view-10', 'Safe room as a bedroom', 'ממ״ד כחדר שינה'),
   still(C1_DIR, 'view-11', 'Parents’ suite', 'סוויטת הורים')] },
- B1: { area: 62, outdoorArea: 10.9, outdoor: balcony, plan: `${PLANS}/B1.webp`,
+ B1: { area: 62, outdoorArea: 9.7, outdoor: balcony, plan: `${PLANS}/B1.webp`,
   film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` },
   source: { en: 'Shown: apartment 20, building 3', he: 'מוצגת: דירה 20, בניין 3' }, stills: [
   still(B1_DIR, 'living-r2', 'Living and dining', 'סלון ופינת אוכל'), still(B1_DIR, 'dining-r2', 'Dining by the balcony', 'פינת האוכל מול המרפסת'),
