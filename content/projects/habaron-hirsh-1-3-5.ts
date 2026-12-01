@@ -73,7 +73,11 @@ export const isPenthouse = (u: Unit) => u.floor === 7;
 // checked against the image and the sales plan; no production words, no invented views, orientation or specs.
 export type Still = { src: string; label: L; desc?: L };
 type Cap = [title: string, titleHe: string, desc: string, descHe: string];
-const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${name}.webp`, label: { en, he }, desc: { en: d, he: dh } });
+// Images re-edited with the light grey metal-bar balcony rail (Hadar, 2026-12-01: C1 rail, no glass rails anywhere): '-r3' copies.
+const RAIL_R3 = new Set(['c1/view-01', 'c1/view-02', 'c1/balcony-r2', 'c1/view-05', 'f/view-01', 'f/view-02', 'f/view-03', 'f/view-05', 'f/view-07', 'f/view-11',
+ 'h/view-01', 'h/view-02', 'h/view-04', 'h/view-05', 'h/view-06', 'h/view-12', 'h/view-14', 'm33-34/view-01', 'm33-34/view-02', 'm33-34/view-03', 'm33-34/view-04']);
+const r3 = (dir: string, name: string) => (RAIL_R3.has(`${dir.split('/media/')[1]}/${name}`) ? `${name}-r3` : name);
+const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${r3(dir, name)}.webp`, label: { en, he }, desc: { en: d, he: dh } });
 // The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
@@ -215,10 +219,10 @@ export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.l
 // building/stills on the box), the first one wide. The article below gives each one its title and sentence.
 export const STILLS: Still[] = [
  { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings on HaBaron Hirsh Street', he: 'שלושת הבניינים ברחוב הברון הירש' } },
- { src: `${BASE}/stills/reading_corner.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
+ { src: `${BASE}/stills/reading_corner-r3.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
  { src: `${BASE}/stills/court.webp`, label: { en: 'Landscaped areas between the buildings', he: 'השטחים המגוננים בין הבניינים' } },
  { src: `${BASE}/stills/street_ends.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
- { src: `${BASE}/stills/balconies.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
+ { src: `${BASE}/stills/balconies-r3.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
 ];
 
 // "The buildings": an article, as on the Rua da Lapa page. Figures, then one block per still (title + one sentence).
@@ -244,9 +248,9 @@ export const ARTICLE = {
 
 export const PROJECT = {
  brand: 'BARON', city: { en: 'Tel Aviv', he: 'תל אביב' },
- title: { en: 'Three buildings in Ramat Aviv Alef', he: 'שלושה בניינים ברמת אביב א׳' },
+ title: { en: 'Your next home in Ramat Aviv', he: 'הבית הבא שלכם ברמת אביב' },
  // the hero's supporting line under the title, with the invitation to choose a building
- lead: { en: 'New homes of 2 to 4 rooms on HaBaron Hirsh Street. Choose a building to see its apartments.', he: 'דירות חדשות של 2 עד 4 חדרים ברחוב הברון הירש. בחרו בניין כדי לראות את הדירות שבו.' },
+ lead: { en: 'Discover new apartments with private balconies and landscaped spaces between the buildings.', he: 'גלו דירות חדשות עם מרפסות פרטיות ושטחים מגוננים בין הבניינים.' },
  facts: [
   { k: { en: 'Buildings', he: 'בניינים' }, v: { en: '3', he: '3' } },
   { k: { en: 'Homes', he: 'דירות' }, v: { en: '134', he: '134' } },
