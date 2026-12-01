@@ -23,3 +23,6 @@
 /* Agent block with the language switch under it. */
 .lang { margin-top: 14px; }
 @media (min-width: 761px) { .agentCol { grid-area: contact; } }
+
+/* one sentence about the image shown, under the gallery (pages whose images carry a description) */
+.imageDesc { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #2b2f2a; max-width: 60ch; }

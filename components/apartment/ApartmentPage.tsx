@@ -38,6 +38,8 @@ export default function ApartmentPage({ data }: { data: ApartmentPageData }) {
  const aspect = cuts.find(c => c.id === cut.id)?.aspect ?? '16:9';
  const media = useMemo(() => toMedia(data, lang, cut.id, cut.picked), [data, lang, cut]);
  const [tab, setTab] = useState<MediaTab>(data.media.film ? 'film' : 'images');
+ const [img, setImg] = useState(0);
+ const imgDesc = tab === 'images' ? media.images[img]?.desc : undefined; // the image's sentence, under the gallery (BARON captions)
  const [planOpen, setPlanOpen] = useState(false);
  const b = data.building;
  const name = textIn(b.name, lang);
@@ -81,8 +83,9 @@ export default function ApartmentPage({ data }: { data: ApartmentPageData }) {
       </div>
       <div className={es.mediaWrap} data-tab={tab} data-cuts={tab === 'film' && cuts.length > 1 ? '' : undefined} data-aspect={tab === 'film' && aspect === '9:16' ? 'portrait' : undefined}>
        {tab === 'film' && cuts.length > 1 && <FilmCuts cuts={cuts} value={cut.id} lang={lang} onChange={id => setCut({ id, picked: true })} />}
-       <MediaPanel tab={tab} residence={home} media={media} specs={specs} onExpandPlan={() => setPlanOpen(true)} />
+       <MediaPanel tab={tab} residence={home} media={media} specs={specs} onExpandPlan={() => setPlanOpen(true)} onImage={setImg} />
       </div>
+      {imgDesc && <p className={s.imageDesc} aria-live="polite">{imgDesc}</p>}
       {(data.downloads || data.langs.length > 1) && <div className={s.agentCol}>
        {data.downloads && <Downloads data={data} lang={lang} />}
        {data.langs.length > 1 && <LanguageSwitch id="apt-lang" className={s.lang} />}
