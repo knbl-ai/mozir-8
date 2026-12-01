@@ -17,7 +17,7 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 export type BuildingNo = 1 | 3 | 5;
 export const BUILDINGS: { n: BuildingNo; name: L; address: L; note: L }[] = [
  { n: 1, name: { en: 'Building 1', he: 'בניין 1' }, address: { en: 'HaBaron Hirsh 1', he: 'הברון הירש 1' }, note: { en: 'On the corner of Reading Street', he: 'בפינת רחוב רדינג' } },
- { n: 3, name: { en: 'Building 3', he: 'בניין 3' }, address: { en: 'HaBaron Hirsh 3', he: 'הברון הירש 3' }, note: { en: 'Between the two gardens', he: 'בין שתי הגינות' } },
+ { n: 3, name: { en: 'Building 3', he: 'בניין 3' }, address: { en: 'HaBaron Hirsh 3', he: 'הברון הירש 3' }, note: { en: 'In the middle of the row', he: 'באמצע השורה' } },
  { n: 5, name: { en: 'Building 5', he: 'בניין 5' }, address: { en: 'HaBaron Hirsh 5', he: 'הברון הירש 5' }, note: { en: 'Beside the car-park entrance', he: 'ליד הכניסה לחניון' } },
 ];
 
@@ -69,101 +69,142 @@ export const isMirror = (type: string) => /MIRROR$/.test(type);
 export const isPenthouse = (u: Unit) => u.floor === 7;
 
 // ---- media per plan family (real only where an apartment was produced)
-export type Still = { src: string; label: L };
-const still = (dir: string, name: string, en: string, he: string): Still => ({ src: `${dir}/${name}.webp`, label: { en, he } });
+// Captions (Hadar, RESID-45, 2026-12-01): for buyers, a short title + one sentence per image about the space and its use,
+// checked against the image and the sales plan; no production words, no invented views, orientation or specs.
+export type Still = { src: string; label: L; desc?: L };
+type Cap = [title: string, titleHe: string, desc: string, descHe: string];
+const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${name}.webp`, label: { en, he }, desc: { en: d, he: dh } });
 // The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
-const views = (dir: string, labels: [string, string][]): Still[] => labels.map(([en, he], i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, en, he));
+const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
-// plans are the developer's sales plans (source/apartments); areas are our traces of those plans (≈).
+// plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
+// to the plan, always").
 export type HomeMedia = {
  stills: Still[]; source?: L; plan?: string; rooms?: number; area?: number; outdoorArea?: number; outdoor?: L;
  film?: { src: string; poster: string }; model?: string; modelPoster?: string;
 };
 const PLANS = `${BASE}/media/plans`;
 const balcony: L = { en: 'Balcony', he: 'מרפסת' };
+const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
   film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1.glb`, modelPoster: `${BASE}/media/models/c1-poster.webp`,
-  source: { en: 'Shown: apartment 36, building 1', he: 'מוצגת: דירה 36, בניין 1' }, stills: [
-  still(C1_DIR, 'view-01', 'Living and dining', 'סלון ופינת אוכל'), still(C1_DIR, 'view-02', 'Dining area by the corner windows', 'פינת האוכל ליד חלונות הפינה'),
-  still(C1_DIR, 'balcony-r2', 'Balcony', 'המרפסת'), still(C1_DIR, 'view-03', 'Living room, the TV wall and the hallway', 'הסלון, קיר הטלוויזיה והמסדרון'),
-  still(C1_DIR, 'view-04', 'Kitchen', 'המטבח'), still(C1_DIR, 'view-05', 'Living room', 'הסלון'),
-  still(C1_DIR, 'view-06', 'Bedroom', 'חדר שינה'), still(C1_DIR, 'view-10', 'Safe room as a bedroom', 'ממ״ד כחדר שינה'),
-  still(C1_DIR, 'view-11', 'Parents’ suite', 'סוויטת הורים')] },
+  source: shown('apartment 36', 1), stills: [
+  still(C1_DIR, 'view-01', ['Living and dining', 'סלון ופינת אוכל', 'One open, bright space for family dinners and evenings on the sofa.', 'חלל פתוח ומואר אחד לארוחות משפחתיות ולערבים על הספה.']),
+  still(C1_DIR, 'view-02', ['Dining area', 'פינת אוכל', 'A table for eight by the corner windows, with daylight on two sides.', 'שולחן לשמונה ליד חלונות הפינה, עם אור יום משני צדדים.']),
+  still(C1_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'The living room opens wide to the balcony, a place for morning coffee and evenings outside.', 'הסלון נפתח לרווחה אל המרפסת, מקום לקפה של בוקר ולערבים בחוץ.']),
+  still(C1_DIR, 'view-03', ['Living room and hallway', 'הסלון והמסדרון', 'A calm living room, with the bedrooms set apart down the hallway.', 'סלון רגוע, וחדרי השינה מופרדים בהמשך המסדרון.']),
+  still(C1_DIR, 'view-04', ['Kitchen', 'מטבח', 'A light kitchen open to the living area, so whoever cooks stays part of the conversation.', 'מטבח בהיר הפתוח לאזור המגורים, כך שמי שמבשל נשאר חלק מהשיחה.']),
+  still(C1_DIR, 'view-05', ['Living room', 'סלון', 'A cosy corner for reading or a film, in the light from the windows.', 'פינה נעימה לקריאה או לסרט, באור שמגיע מהחלונות.']),
+  still(C1_DIR, 'view-06', ['Bedroom', 'חדר שינה', 'A bright bedroom with room to sleep, study or work from home.', 'חדר שינה מואר עם מקום לשינה, ללימודים או לעבודה מהבית.']),
+  still(C1_DIR, 'view-10', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room doubles as a quiet third bedroom.', 'הממ״ד משמש גם כחדר שינה שלישי ושקט.']),
+  still(C1_DIR, 'view-11', ['Parents’ suite', 'סוויטת הורים', 'A private retreat for the parents, with its own bathroom.', 'פינה פרטית להורים, עם חדר רחצה משלה.'])] },
  B1: { area: 62, outdoorArea: 9.7, outdoor: balcony, plan: `${PLANS}/B1.webp`,
   film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` },
-  source: { en: 'Shown: apartment 20, building 3', he: 'מוצגת: דירה 20, בניין 3' }, stills: [
-  still(B1_DIR, 'living-r2', 'Living and dining', 'סלון ופינת אוכל'), still(B1_DIR, 'dining-r2', 'Dining by the balcony', 'פינת האוכל מול המרפסת'),
-  still(B1_DIR, 'kitchen-r2', 'Kitchen', 'המטבח'), still(B1_DIR, 'balcony-r2', 'Balcony', 'המרפסת'),
-  still(B1_DIR, 'view-05', 'Dining and living, toward the TV wall', 'פינת האוכל והסלון, לכיוון קיר הטלוויזיה'),
-  still(B1_DIR, 'living-sofa-r2', 'Living room facing the balcony', 'הסלון מול המרפסת'),
-  still(B1_DIR, 'view-08', 'Safe room as a children’s room', 'ממ״ד כחדר ילדים'), still(B1_DIR, 'view-09', 'Safe room, the bed', 'הממ״ד, המיטה'),
-  still(B1_DIR, 'view-11', 'Parents’ suite', 'סוויטת הורים')] },
+  source: shown('apartment 20', 3), stills: [
+  still(B1_DIR, 'living-r2', ['Living and dining', 'סלון ופינת אוכל', 'An open living and dining space that flows straight out to the balcony.', 'חלל מגורים ואוכל פתוח שממשיך ישר אל המרפסת.']),
+  still(B1_DIR, 'dining-r2', ['Dining by the balcony', 'פינת אוכל ליד המרפסת', 'Meals by the open slider, one step from the balcony.', 'ארוחות ליד דלת ההזזה הפתוחה, צעד אחד מהמרפסת.']),
+  still(B1_DIR, 'kitchen-r2', ['Kitchen', 'מטבח', 'A bright kitchen with its own door to the balcony, so breakfast can move outside.', 'מטבח מואר עם יציאה משלו למרפסת, כך שארוחת הבוקר יכולה לעבור החוצה.']),
+  still(B1_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'A long balcony across the whole home, for meals and evenings outdoors.', 'מרפסת ארוכה לכל אורך הדירה, לארוחות ולערבים בחוץ.']),
+  still(B1_DIR, 'view-05', ['Dining and living', 'פינת אוכל וסלון', 'Dinner and the sofa in one shared space, so the family stays together.', 'ארוחת הערב והספה בחלל משותף אחד, כך שהמשפחה נשארת יחד.']),
+  still(B1_DIR, 'living-sofa-r2', ['Living room', 'סלון', 'A relaxed living room with the balcony always in view.', 'סלון נינוח שהמרפסת תמיד נראית ממנו.']),
+  still(B1_DIR, 'view-08', ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'A children’s room with a desk for homework by the window.', 'חדר ילדים עם שולחן לשיעורי בית ליד החלון.']),
+  still(B1_DIR, 'view-09', ['Children’s room', 'חדר הילדים', 'Storage along one wall leaves the floor free for play.', 'אחסון לאורך קיר אחד משאיר את הרצפה פנויה למשחק.']),
+  still(B1_DIR, 'view-11', ['Parents’ suite', 'סוויטת הורים', 'The parents’ own corner, with a private bathroom and plenty of light.', 'הפינה של ההורים, עם חדר רחצה פרטי והרבה אור.'])] },
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
   film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
-  source: { en: 'Shown: apartment 28, building 1', he: 'מוצגת: דירה 28, בניין 1' }, stills: [
+  source: shown('apartment 28', 1), stills: [
   // BARON's own copies of apartment 28's views: light-wood kitchen and the metal-bar balcony rail (Hadar, 2026-12-01).
-  still(E2_DIR, 'living-r2', 'Dining and living', 'פינת אוכל וסלון'), still(E2_DIR, 'kitchen-r2', 'Kitchen', 'המטבח'),
-  still(E2_DIR, 'balcony-r2', 'Balcony', 'המרפסת'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
-  still(E_DIR, 'v-safe', 'Safe room as a study', 'ממ״ד כחדר עבודה'), still(E_DIR, 'v-bath', 'Bathroom', 'חדר רחצה')] },
- F: { area: 77.5, outdoorArea: 9.8, outdoor: balcony, plan: `${PLANS}/F.webp`,
-  source: { en: 'Shown: apartment 27, building 1', he: 'מוצגת: דירה 27, בניין 1' }, stills: views(F_DIR, [
-   ['Living and dining', 'סלון ופינת אוכל'], ['Dining table for six', 'שולחן אוכל לשישה'], ['Living room', 'הסלון'],
-   ['Living room toward the kitchen', 'הסלון לכיוון המטבח'], ['Balcony', 'המרפסת'], ['From the kitchen to the living room', 'מהמטבח אל הסלון'],
-   ['Kitchen', 'המטבח'], ['Guest room (safe room)', 'חדר אורחים (ממ״ד)'], ['Family bathroom', 'חדר הרחצה המשפחתי'],
-   ['Bedroom', 'חדר שינה'], ['Main bedroom', 'חדר השינה הראשי'], ['Main bedroom’s bathroom', 'חדר הרחצה של חדר השינה הראשי']]) },
+  still(E2_DIR, 'living-r2', ['Dining and living', 'פינת אוכל וסלון', 'A bright open space where meals, the sofa and the balcony come together.', 'חלל פתוח ומואר שבו האוכל, הספה והמרפסת מתחברים.']),
+  still(E2_DIR, 'kitchen-r2', ['Kitchen', 'מטבח', 'A light-wood kitchen a few steps from the table, easy for everyday cooking.', 'מטבח בעץ בהיר, צעדים ספורים מהשולחן, נוח לבישול היומיומי.']),
+  still(E2_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'The living room continues outside, with a place for morning coffee.', 'הסלון ממשיך החוצה, עם מקום לקפה של בוקר.']),
+  still(E_DIR, 'v-master', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a large window and a reading chair.', 'חדר שינה שקט עם חלון גדול וכורסת קריאה.']),
+  still(E_DIR, 'v-safe', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A quiet study that also hosts overnight guests.', 'חדר עבודה שקט שמארח גם אורחים ללילה.']),
+  still(E_DIR, 'v-bath', ['Bathroom', 'חדר רחצה', 'A family bathroom with a bath for slow evenings, and the laundry close at hand.', 'חדר רחצה משפחתי עם אמבטיה לערבים רגועים, והכביסה בהישג יד.'])] },
+ F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
+  source: shown('apartment 27', 1), stills: views(F_DIR, [
+   ['Living and dining', 'סלון ופינת אוכל', 'A wide, light-filled space for family life, from breakfast to evening.', 'חלל רחב ומואר לחיי המשפחה, מארוחת הבוקר ועד הערב.'],
+   ['Dining area', 'פינת אוכל', 'A long table by the balcony doors, made for big family meals and guests.', 'שולחן ארוך ליד דלתות המרפסת, לארוחות משפחתיות גדולות ולאורחים.'],
+   ['Living room', 'סלון', 'Movie nights on the sofa while dinner is on the go in the kitchen.', 'ערב סרט על הספה בזמן שארוחת הערב מתבשלת במטבח.'],
+   ['Living room and kitchen', 'הסלון והמטבח', 'From the sofa you stay connected to the kitchen and the table.', 'מהספה נשארים מחוברים למטבח ולשולחן.'],
+   ['Balcony', 'מרפסת', 'A balcony along the living and dining area, easy to take meals outside.', 'מרפסת לאורך הסלון ופינת האוכל, קל להוציא את הארוחה החוצה.'],
+   ['Kitchen and dining', 'מטבח ופינת אוכל', 'The kitchen sits alongside the dining area, keeping cooking and meals close together.', 'המטבח צמוד לפינת האוכל, כך שהבישול והארוחות קרובים זה לזה.'],
+   ['Kitchen', 'מטבח', 'Generous worktops for cooking together, with daylight from the window.', 'משטחי עבודה נדיבים לבישול משותף, עם אור יום מהחלון.'],
+   ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A home office that turns into a guest room when needed.', 'משרד ביתי שהופך לחדר אורחים כשצריך.'],
+   ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath and natural light.', 'חדר רחצה משפחתי עם אמבטיה ואור טבעי.'],
+   ['Bedroom', 'חדר שינה', 'A calm bedroom with plenty of storage and a tall window.', 'חדר שינה שקט עם הרבה מקום אחסון וחלון גבוה.'],
+   ['Parents’ suite', 'סוויטת הורים', 'A private suite for the parents, with the bathroom right beside the bed.', 'סוויטה פרטית להורים, עם חדר הרחצה ממש ליד המיטה.'],
+   ['En-suite bathroom', 'חדר רחצה צמוד', 'A walk-in shower to start the day, just off the bedroom.', 'מקלחון לפתיחת היום, צמוד לחדר השינה.']]) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
-  source: { en: 'Shown: penthouse 43, building 1', he: 'מוצג: פנטהאוז 43, בניין 1' }, stills: views(H_DIR, [
-   ['Living room', 'הסלון'], ['Living room by the glass wall', 'הסלון מול קיר הזכוכית'], ['Dining table for eight', 'שולחן אוכל לשמונה'],
-   ['The big roof terrace', 'מרפסת הגג הגדולה'], ['Outdoor kitchen under the pergola', 'המטבח החיצוני מתחת לפרגולה'],
-   ['Main bedroom', 'חדר השינה הראשי'], ['Main bedroom, the bed wall', 'חדר השינה הראשי, קיר המיטה'], ['Reading room', 'חדר הקריאה'],
-   ['Reading room, the desk', 'חדר הקריאה, פינת העבודה'], ['Guest bedroom', 'חדר האורחים'], ['Guest bedroom, the mural wall', 'חדר האורחים, קיר הציור'],
-   ['The second roof terrace', 'מרפסת הגג השנייה'], ['Bathroom', 'חדר הרחצה'], ['Kitchen', 'המטבח']]) },
+  source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
+   ['Living room', 'סלון', 'A light-filled living room with windows on two sides.', 'סלון מוצף אור עם חלונות בשני צדדים.'],
+   ['Living room and terrace', 'הסלון והמרפסת', 'Open the sliding doors and the living room becomes one with the roof terrace.', 'פותחים את דלתות ההזזה, והסלון ומרפסת הגג הופכים לחלל אחד.'],
+   ['Dining area', 'פינת אוכל', 'A long table for hosting, between the kitchen and the sofa.', 'שולחן ארוך לאירוח, בין המטבח לספה.'],
+   ['The large roof terrace', 'מרפסת הגג הגדולה', 'Room for dinners outside and lazy afternoons in the seating area.', 'מקום לארוחות ערב בחוץ ולאחר צהריים רגוע בפינת הישיבה.'],
+   ['Terrace under the pergola', 'המרפסת מתחת לפרגולה', 'Shaded meals under the pergola, right outside the living room.', 'ארוחות בצל הפרגולה, ממש מחוץ לסלון.'],
+   ['Main bedroom', 'חדר השינה הראשי', 'Wake up and step straight out onto the terrace.', 'מתעוררים ויוצאים ישר אל המרפסת.'],
+   ['Main bedroom storage', 'אחסון בחדר השינה הראשי', 'A full wall of wardrobes keeps the bedroom calm and uncluttered.', 'קיר ארונות שלם שומר על חדר שינה רגוע ומסודר.'],
+   ['Study', 'חדר עבודה', 'A quiet room for work or reading that welcomes guests overnight.', 'חדר שקט לעבודה או לקריאה, שמארח גם אורחים ללילה.'],
+   ['Study desk', 'פינת העבודה', 'A desk by the window for focused work in daylight.', 'שולחן ליד החלון לעבודה מרוכזת באור יום.'],
+   ['Guest bedroom', 'חדר אורחים', 'Guests get their own door to the terrace.', 'לאורחים דלת משלהם אל המרפסת.'],
+   ['Guest bedroom', 'חדר אורחים', 'A comfortable room for guests or a grown child.', 'חדר נוח לאורחים או לילד בוגר.'],
+   ['The second roof terrace', 'מרפסת הגג השנייה', 'A second, quieter terrace for coffee on the other side of the home.', 'מרפסת שנייה ושקטה יותר לקפה בצד השני של הבית.'],
+   ['Bathroom', 'חדר רחצה', 'A bath to unwind at the end of the day.', 'אמבטיה להירגע בסוף היום.'],
+   ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.']]) },
 };
 // Homes shown with their own images instead of their type's: the architect's proposed merge of apartments 33 + 34 in
 // building 3, floor 5 (sheet 'מצב מוצע לאיחוד דירות'; box apt33-34). Not a standard type, so it is named as the merge.
-const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 25.4, outdoor: { en: 'Two balconies', he: 'שתי מרפסות' }, plan: `${PLANS}/M33-34.webp`,
- source: { en: 'Shown: the architect’s proposed merge of apartments 33 + 34 into one 7-room home', he: 'מוצגת: הצעת האדריכל לאיחוד דירות 33 ו־34 לדירת 7 חדרים' },
+// Balconies ≈ 2 × 7.8 × 1.37 m (the sheet gives no balcony area).
+const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor: { en: 'Two balconies', he: 'שתי מרפסות' }, plan: `${PLANS}/M33-34.webp`,
+ source: { en: 'The images show the architect’s proposal to join apartments 33 and 34 into one 7-room home', he: 'ההדמיות מציגות את הצעת האדריכל לאיחוד דירות 33 ו־34 לדירת 7 חדרים' },
  stills: views(`${BASE}/media/m33-34`, [
-  ['Entrance and kitchen', 'הכניסה והמטבח'], ['Kitchen with the island', 'המטבח עם האי'], ['Living room', 'הסלון'], ['Balcony', 'המרפסת'],
-  ['Main bedroom', 'חדר השינה הראשי'], ['Third bedroom', 'חדר שינה שלישי'], ['Children’s room', 'חדר ילדים'], ['Second children’s room (safe room)', 'חדר ילדים שני (ממ״ד)']]) };
+  ['Kitchen', 'מטבח', 'A family kitchen with seats at the island and the balcony right outside.', 'מטבח משפחתי עם מקומות ישיבה ליד האי והמרפסת ממש בחוץ.'],
+  ['Kitchen and hallway', 'המטבח והמסדרון', 'The bedrooms sit in their own wing, away from the busy kitchen.', 'חדרי השינה באגף משלהם, הרחק מהמטבח הפעיל.'],
+  ['Living room', 'סלון', 'A relaxed living room at the end of one long, open space.', 'סלון נינוח בקצה חלל פתוח אחד וארוך.'],
+  ['Balcony', 'מרפסת', 'Two balconies along the whole living space, for meals and evenings outside.', 'שתי מרפסות לאורך כל חלל המגורים, לארוחות ולערבים בחוץ.'],
+  ['Parents’ suite', 'סוויטת הורים', 'A parents’ suite with its own dressing room and bathroom, apart from the children’s wing.', 'סוויטת הורים עם חדר ארונות וחדר רחצה משלה, בנפרד מאגף הילדים.'],
+  ['Third bedroom', 'חדר שינה שלישי', 'A bedroom with its own shower room, good for a teenager or guests.', 'חדר שינה עם חדר מקלחת משלו, מתאים לנער או לאורחים.'],
+  ['Children’s room', 'חדר ילדים', 'A bright children’s room with a desk for homework.', 'חדר ילדים מואר עם שולחן לשיעורי בית.'],
+  ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
 export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-33': MERGE_33_34, '3-34': MERGE_33_34 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
-// images; E is apartment 28's published text (content/projects/habaron-hirsh-1.ts).
+// images. The last paragraph is the note on areas and the illustrative furniture.
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
  C1: { en: [
-  'The entrance opens onto one long, bright living space: the dining table by the tall glass, the living room along a travertine wall, and the kitchen beside them. A wide slider leads out to the balcony over the garden.',
-  'A corridor leads to the private rooms: the main bedroom with its own bathroom, a second bedroom, the safe room furnished as a third bedroom, and a family bathroom.',
-  'Areas follow our tracing of the developer’s sales plan, about 87 m² inside and 10 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
+  'The entrance opens onto one long living space: the dining table by the corner windows, the living room, and the kitchen beside them. A wide sliding door leads out to the balcony.',
+  'A corridor leads to the private rooms: the parents’ suite with its own bathroom, a second bedroom, the safe room furnished as a third bedroom, and a family bathroom.',
+  'Areas are approximate, measured on the developer’s sales plan: about 87 m² inside and a 10 m² balcony. The furniture and finishes shown are one possible design.'],
   he: [
-  'הכניסה נפתחת לחלל מגורים אחד ארוך ומואר: שולחן האוכל ליד הזיגוג הגבוה, הסלון לאורך קיר טרוורטין והמטבח לצידם. דלת הזזה רחבה מובילה למרפסת מעל הגינה.',
-  'מסדרון מוביל לחדרים הפרטיים: חדר השינה הראשי עם חדר רחצה צמוד, חדר שינה שני, הממ״ד המרוהט כחדר שינה שלישי וחדר רחצה משפחתי.',
-  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־87 מ״ר פנים ו־10 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
+  'הכניסה נפתחת לחלל מגורים אחד ארוך: שולחן האוכל ליד חלונות הפינה, הסלון והמטבח לצידם. דלת הזזה רחבה מובילה אל המרפסת.',
+  'מסדרון מוביל לחדרים הפרטיים: סוויטת ההורים עם חדר רחצה צמוד, חדר שינה שני, הממ״ד המרוהט כחדר שינה שלישי וחדר רחצה משפחתי.',
+  'השטחים משוערים, לפי מדידה על תוכנית המכר של היזם: כ־87 מ״ר פנים ומרפסת של 10 מ״ר. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] },
  B1: { en: [
-  'The entrance leads straight into the living room and the dining table, with the kitchen in its own corner and the balcony along the whole front.',
-  'Off the hall are the main bedroom with its own bathroom, the safe room furnished as a children’s room, and a family bathroom.',
-  'Areas follow our tracing of the developer’s sales plan, about 62 m² inside and 11 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
+  'The entrance leads straight into the living room and dining area. The kitchen sits in its own corner, and the balcony runs along the whole front of the home.',
+  'Off the hall are the parents’ suite with its own bathroom, the safe room furnished as a children’s room, and a family bathroom.',
+  'Areas are approximate, measured on the developer’s sales plan: about 62 m² inside and a 9.7 m² balcony. The furniture and finishes shown are one possible design.'],
   he: [
-  'הכניסה מובילה ישר לסלון ולפינת האוכל, המטבח בפינה משלו והמרפסת לאורך כל החזית.',
-  'מהמבואה נכנסים לחדר השינה הראשי עם חדר רחצה צמוד, לממ״ד המרוהט כחדר ילדים ולחדר רחצה משפחתי.',
-  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־62 מ״ר פנים ו־11 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
+  'הכניסה מובילה ישר לסלון ולפינת האוכל. המטבח בפינה משלו, והמרפסת לאורך כל חזית הדירה.',
+  'מהמבואה נכנסים לסוויטת ההורים עם חדר רחצה צמוד, לממ״ד המרוהט כחדר ילדים ולחדר רחצה משפחתי.',
+  'השטחים משוערים, לפי מדידה על תוכנית המכר של היזם: כ־62 מ״ר פנים ומרפסת של 9.7 מ״ר. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] },
  E: { en: [
-  'The entrance opens straight into one long, bright space: the dining table under a paper pendant, the living room by the wide glass, and the kitchen along the side wall. A wide slider leads out to the balcony, about 1.25 m deep, facing the garden trees of Ramat Aviv.',
-  'A corridor leads to the family bathroom, the safe room furnished as a study, and the main bedroom with its own bathroom. Areas follow the developer’s sales plan, about 64 m² inside and 9.7 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
+  'The entrance opens into one bright space: the dining table, the living room by the wide windows, and the kitchen along the side wall. A wide sliding door leads out to the balcony.',
+  'A corridor leads to the family bathroom, the safe room furnished as a study, and the main bedroom with its own bathroom.',
+  'Areas follow the developer’s sales plan: about 64 m² inside and a 9.7 m² balcony. The furniture and finishes shown are one possible design.'],
   he: [
-  'הכניסה נפתחת ישר לחלל אחד ארוך ומואר: שולחן האוכל מתחת לפנס נייר, הסלון ליד הזיגוג הרחב והמטבח לאורך הקיר הצדדי. דלת הזזה רחבה מובילה למרפסת בעומק של כ־1.25 מ׳ מול עצי הגינה של רמת אביב.',
-  'מסדרון מוביל לחדר הרחצה המשפחתי, לממ״ד המרוהט כחדר עבודה ולחדר השינה הראשי עם חדר רחצה צמוד. השטחים לפי תוכנית המכר של היזם, כ־64 מ״ר פנים ו־9.7 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
+  'הכניסה נפתחת לחלל מואר אחד: שולחן האוכל, הסלון ליד החלונות הרחבים והמטבח לאורך הקיר הצדדי. דלת הזזה רחבה מובילה אל המרפסת.',
+  'מסדרון מוביל לחדר הרחצה המשפחתי, לממ״ד המרוהט כחדר עבודה ולחדר השינה הראשי עם חדר רחצה צמוד.',
+  'השטחים לפי תוכנית המכר של היזם: כ־64 מ״ר פנים ומרפסת של 9.7 מ״ר. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] },
 };
 const ABOUT_33_34 = { en: [
-  'The architect’s proposal joins apartments 33 and 34 into one seven-room home. An open living room, dining and kitchen about 15 m long runs along two balconies.',
-  'One wing holds the main suite with a walk-in wardrobe and its own bathroom, a laundry and a safe room as a dressing and work room. The other wing holds a children’s room, a third bedroom with its own shower room, a family bathroom and a second safe room as a children’s bedroom. A guest WC is by the entrance.',
-  'This is an option shown on the architect’s sheet, not a standard type. Areas follow our tracing of that sheet, about 145 m² inside and two balconies of about 12.7 m² each. The furniture and finishes shown are one way to live in the home.'],
+  'The architect proposes joining apartments 33 and 34 into one seven-room home. The living room, dining area and kitchen form one long open space along two balconies.',
+  'One wing holds the parents’ suite with a dressing room and its own bathroom, a laundry room, and a safe room used as a work room. The other wing has a children’s room, a third bedroom with its own shower room, a family bathroom and a second safe room as a children’s room. A guest toilet is by the entrance.',
+  'This is an option on the architect’s sheet, not a standard apartment type. Areas are approximate, measured on that sheet: about 145 m² inside and about 21 m² of balconies. The furniture and finishes shown are one possible design.'],
  he: [
-  'הצעת האדריכל מאחדת את דירות 33 ו־34 לבית אחד בן שבעה חדרים. סלון, פינת אוכל ומטבח פתוחים באורך של כ־15 מ׳ לאורך שתי מרפסות.',
-  'באגף אחד יחידת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד כחדר ארונות ועבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
-  'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס רגיל. השטחים לפי השרטוט שלנו של הגיליון, כ־145 מ״ר פנים ושתי מרפסות של כ־12.7 מ״ר כל אחת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] };
+  'האדריכל מציע לאחד את דירות 33 ו־34 לבית אחד בן שבעה חדרים. הסלון, פינת האוכל והמטבח יוצרים חלל פתוח אחד ארוך לאורך שתי מרפסות.',
+  'באגף אחד סוויטת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד המשמש כחדר עבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
+  'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס דירה רגיל. השטחים משוערים, לפי מדידה על הגיליון: כ־145 מ״ר פנים וכ־21 מ״ר מרפסות. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] };
 export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images.
 export const FILMS_READY = false;
@@ -171,47 +212,47 @@ export const mediaOf = (u: Unit): HomeMedia => { const m = UNIT_MEDIA[u.id] ?? M
 export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.length > 0 || !!m.film; };
 
 // The buildings in photographs: AI stills made on our 3D model of the architects' drawings (GPT Image from clay guides,
-// building/stills on the box), the first one wide.
+// building/stills on the box), the first one wide. The article below gives each one its title and sentence.
 export const STILLS: Still[] = [
- { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings and their garden courts', he: 'שלושת הבניינים וחצרות הגינה' } },
- { src: `${BASE}/stills/reading_corner.webp`, label: { en: 'The corner of Reading Street', he: 'הפינה עם רחוב רדינג' } },
- { src: `${BASE}/stills/court.webp`, label: { en: 'The garden court between the buildings', he: 'חצר הגינה בין הבניינים' } },
+ { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings on HaBaron Hirsh Street', he: 'שלושת הבניינים ברחוב הברון הירש' } },
+ { src: `${BASE}/stills/reading_corner.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
+ { src: `${BASE}/stills/court.webp`, label: { en: 'Landscaped areas between the buildings', he: 'השטחים המגוננים בין הבניינים' } },
  { src: `${BASE}/stills/street_ends.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
- { src: `${BASE}/stills/balconies.webp`, label: { en: 'Sun balconies, fins and wood panels', he: 'מרפסות שמש, רפפות ופנלי עץ' } },
+ { src: `${BASE}/stills/balconies.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
 ];
 
-// "The buildings": an article, as on the Rua da Lapa page. Figures, the wide aerial, then one block per still.
+// "The buildings": an article, as on the Rua da Lapa page. Figures, then one block per still (title + one sentence).
 export const ARTICLE = {
  kicker: { en: 'The buildings', he: 'הבניינים' },
- title: { en: 'Three white buildings among the gardens of Ramat Aviv', he: 'שלושה בניינים לבנים בין הגינות של רמת אביב' },
- lead: { en: 'Built in place of the old blocks on HaBaron Hirsh Street, three identical buildings stand in a row, each with a garden court beside it. White plaster, deep balconies, shading fins and warm wood.', he: 'במקום הבלוקים הישנים ברחוב הברון הירש עומדים שלושה בניינים זהים בשורה, ולצד כל אחד חצר גינה. טיח לבן, מרפסות עמוקות, רפפות הצללה ועץ חם.' },
+ title: { en: 'Three new buildings with landscaped areas between them', he: 'שלושה בניינים חדשים ושטחים מגוננים ביניהם' },
+ lead: { en: 'BARON replaces the old blocks on HaBaron Hirsh Street with three new buildings of ground plus seven floors. Most homes run the full depth of the building, with windows on both sides.', he: 'BARON מחליף את הבניינים הישנים ברחוב הברון הירש בשלושה בניינים חדשים בני קרקע ושבע קומות. רוב הדירות חוצות את הבניין לכל עומקו, עם חלונות בשני הצדדים.' },
  figures: [
   { v: '3', k: { en: 'buildings', he: 'בניינים' } }, { v: '134', k: { en: 'homes', he: 'דירות' } },
   { v: '8', k: { en: 'floors, ground + 7', he: 'קומות, קרקע + 7' } }, { v: '2–4', k: { en: 'rooms', he: 'חדרים' } },
  ],
  blocks: [
   { img: 1, title: { en: 'On the corner of Reading Street', he: 'בפינת רחוב רדינג' },
-   body: { en: 'Building 1 opens the row at the corner of Reading Street. Its long garden façade carries the sun balconies, screened by grey aluminium fins and warmed by wood panels beside the windows.', he: 'בניין 1 פותח את השורה בפינת רחוב רדינג. בחזית הגינה הארוכה שלו מרפסות השמש, מוצלות ברפפות אלומיניום אפורות ומחוממות בפנלי עץ לצד החלונות.' } },
-  { img: 2, title: { en: 'Two garden courts', he: 'שתי חצרות גינה' },
-   body: { en: 'Between the buildings lie two green courts, about 18 to 20 metres wide, with paths, lawns and young trees. Every home runs through its building, from a garden on one side to the street trees on the other.', he: 'בין הבניינים שתי חצרות ירוקות ברוחב של כ־18 עד 20 מטר, עם שבילים, מדשאות ועצים צעירים. כל דירה חוצה את הבניין, מגינה בצד אחד אל עצי הרחוב בצד השני.' } },
-  { img: 4, title: { en: 'Sun balconies', he: 'מרפסות שמש' },
-   body: { en: 'Each home has a deep balcony with a frameless glass railing. The fins give shade and privacy without closing the view, and the top floor keeps three penthouses with roof terraces and pergolas.', he: 'לכל דירה מרפסת עמוקה עם מעקה זכוכית ללא מסגרת. הרפפות נותנות צל ופרטיות בלי לסגור את הנוף, ובקומה העליונה שלושה פנטהאוזים עם מרפסות גג ופרגולות.' } },
+   body: { en: 'Building 1 stands at the corner of HaBaron Hirsh and Reading streets, at the start of the row.', he: 'בניין 1 עומד בפינת הרחובות הברון הירש ורדינג, בתחילת השורה.' } },
+  { img: 2, title: { en: 'Landscaped areas', he: 'שטחים מגוננים' },
+   body: { en: 'Paths through the landscaped areas connect the spaces between the buildings.', he: 'שבילים בשטחים המגוננים מחברים בין המרחבים שבין הבניינים.' } },
+  { img: 4, title: { en: 'Balconies', he: 'מרפסות' },
+   body: { en: 'The balconies extend the living areas outdoors, with room for a table and chairs.', he: 'המרפסות ממשיכות את אזורי המגורים החוצה, עם מקום לשולחן וכיסאות.' } },
   { img: 3, title: { en: 'On HaBaron Hirsh Street', he: 'ברחוב הברון הירש' },
-   body: { en: 'The white street ends of the three buildings face HaBaron Hirsh, a quiet residential street of Ramat Aviv Alef, a short walk from Tel Aviv University and the Ramat Aviv Mall.', he: 'החזיתות הלבנות של שלושת הבניינים פונות לרחוב הברון הירש, רחוב מגורים שקט ברמת אביב א׳, במרחק הליכה קצר מאוניברסיטת תל אביב ומקניון רמת אביב.' } },
+   body: { en: 'The buildings face HaBaron Hirsh Street in Ramat Aviv Alef, a short walk from the Ramat Aviv Mall and Tel Aviv University.', he: 'הבניינים פונים לרחוב הברון הירש ברמת אביב א׳, במרחק הליכה קצר מקניון רמת אביב ומאוניברסיטת תל אביב.' } },
  ],
 };
 
 export const PROJECT = {
  brand: 'BARON', city: { en: 'Tel Aviv', he: 'תל אביב' },
  title: { en: 'Three buildings in Ramat Aviv Alef', he: 'שלושה בניינים ברמת אביב א׳' },
- lead: { en: 'Three identical white buildings stand side by side on HaBaron Hirsh Street, with a garden court between each pair. Every home runs through the building, from the garden on one side to the street trees on the other.', he: 'שלושה בניינים לבנים זהים עומדים זה לצד זה ברחוב הברון הירש, ובין כל שניים חצר גינה. כל דירה חוצה את הבניין, מהגינה בצד אחד אל עצי הרחוב בצד השני.' },
+ // the hero's supporting line under the title, with the invitation to choose a building
+ lead: { en: 'New homes of 2 to 4 rooms on HaBaron Hirsh Street. Choose a building to see its apartments.', he: 'דירות חדשות של 2 עד 4 חדרים ברחוב הברון הירש. בחרו בניין כדי לראות את הדירות שבו.' },
  facts: [
-  { k: { en: 'Buildings', he: 'בניינים' }, v: { en: '3, identical', he: '3, זהים' } },
+  { k: { en: 'Buildings', he: 'בניינים' }, v: { en: '3', he: '3' } },
   { k: { en: 'Homes', he: 'דירות' }, v: { en: '134', he: '134' } },
   { k: { en: 'Floors', he: 'קומות' }, v: { en: 'Ground + 7', he: 'קרקע + 7' } },
   { k: { en: 'Homes per floor', he: 'דירות בקומה' }, v: { en: '6, and 3 penthouses on top', he: '6, ו־3 פנטהאוזים בקומה העליונה' } },
   { k: { en: 'Rooms', he: 'חדרים' }, v: { en: '2 to 4', he: '2 עד 4' } },
-  { k: { en: 'Parking', he: 'חניה' }, v: { en: 'Two basement levels', he: 'שני מפלסי מרתף' } },
  ],
  people: [
   { k: { en: 'Developer', he: 'יזם' }, v: { en: 'Villar Ramat Aviv · Nachman Group', he: 'וילאר רמת אביב · קבוצת נחמן' } },
@@ -222,6 +263,7 @@ export const PROJECT = {
   { src: `${BASE}/brand/nachman.png`, alt: 'Nachman Group', w: 112, h: 36 },
  ],
  place: { en: 'HaBaron Hirsh St, corner of Reading St, Ramat Aviv Alef, Tel Aviv', he: 'רחוב הברון הירש פינת רדינג, רמת אביב א׳, תל אביב' },
+ placeLead: { en: 'Shopping, Tel Aviv University, a museum and Yarkon Park are all close by.', he: 'קניות, אוניברסיטת תל אביב, מוזיאון ופארק הירקון נמצאים בקרבת מקום.' },
  mapQuery: 'HaBaron Hirsh 3, Tel Aviv',
  // straight-line distances from the site, measured on OpenStreetMap (place/map.json), rounded
  near: [
@@ -236,5 +278,5 @@ export const PROJECT = {
   { en: 'Einstein', he: 'איינשטיין', at: [1091, 40], r: -8 }, { en: 'Haim Levanon', he: 'חיים לבנון', at: [1000, 1010], r: 60 },
   { en: 'Namir Rd', he: 'דרך נמיר', at: [350, 494], r: 80 },
  ] as { en: string; he: string; at: [number, number]; r: number }[],
- disclaimer: { en: 'A preview, not an offer to sell. The buildings are shown as a simplified model; interiors are AI-assisted illustrations of a possible design. Numbers and types follow the developer’s sales charts, which are not final and are subject to the building permit. Confirm every detail with the developer.', he: 'תצוגה מקדימה ולא הצעה למכירה. הבניינים מוצגים כמודל פשוט; הפנים הם המחשות של עיצוב אפשרי בסיוע בינה מלאכותית. המספרים והטיפוסים לפי טבלאות המכר של היזם, שאינן סופיות וכפופות להיתר הבנייה. יש לאמת כל פרט מול היזם.' },
+ disclaimer: { en: 'For illustration only, not an offer to sell. The images show one possible design; the final buildings and apartments may differ. Apartment numbers, types and areas follow the developer’s sales charts and plans, which are not final and are subject to the building permit. Please confirm every detail with the developer.', he: 'להמחשה בלבד ואינו מהווה הצעה למכירה. ההדמיות מציגות עיצוב אפשרי אחד, והבניינים והדירות בפועל עשויים להיות שונים. מספרי הדירות, הטיפוסים והשטחים לפי טבלאות ותוכניות המכר של היזם, שאינן סופיות וכפופות להיתר הבנייה. יש לאמת כל פרט מול היזם.' },
 };

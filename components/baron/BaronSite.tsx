@@ -19,7 +19,7 @@ import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
 import ApartmentPage from '@/components/apartment/ApartmentPage';
 import type { ApartmentPageData } from '@/content/apartment-page';
-import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, family, hasVisuals, isMirror, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
+import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, family, hasVisuals, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
 import { baronText, type BaronText } from './strings';
 import s from './baron.module.css';
 
@@ -349,6 +349,7 @@ export default function BaronSite() {
     <div className={s.heroFoot}>
      <div className={s.wrap}>
       <h1 className={s.heroTitle}>{T(PROJECT.title)}</h1>
+      <p className={s.heroLead}>{T(PROJECT.lead)}</p>
       <div className={s.index}>
        {BUILDINGS.map((b, i) => <button key={b.n} type="button" className={s.idx} style={{ '--i': i } as React.CSSProperties} data-on={lit === b.n || undefined} onClick={() => open(b.n)}
         onPointerEnter={() => setHoverB(b.n)} onPointerLeave={() => setHoverB(null)} onFocus={() => setHoverB(b.n)} onBlur={() => setHoverB(null)}>
@@ -375,8 +376,7 @@ export default function BaronSite() {
      {ARTICLE.blocks.map((b, i) => <article key={b.title.en} className={s.block} data-flip={i % 2 ? '' : undefined}>
       <figure className={s.blockImg}>
        <motion.div {...wipe}><img src={STILLS[b.img].src} alt={T(STILLS[b.img].label)} loading="lazy" /></motion.div>
-       <figcaption className={s.caption}>{T(STILLS[b.img].label)}</figcaption>
-      </figure>
+             </figure>
       <motion.div className={s.blockText} {...reveal1}><h3>{T(b.title)}</h3><p>{T(b.body)}</p></motion.div>
      </article>)}
     </div>
@@ -385,7 +385,7 @@ export default function BaronSite() {
 
    {/* ---------------- the place */}
    <section className={`${s.wrap} ${s.section}`}>
-    <motion.header className={s.placeHead} {...reveal1}><p className={s.kicker}>{t.place}</p><h2 className={s.display}>{T(PROJECT.place)}</h2></motion.header>
+    <motion.header className={s.placeHead} {...reveal1}><p className={s.kicker}>{t.place}</p><h2 className={s.display}>{T(PROJECT.place)}</h2><p className={s.placeLead}>{T(PROJECT.placeLead)}</p></motion.header>
     <div className={s.placeGrid}>
      <SitePlan t={t} hover={hoverB} onHover={setHoverB} onPick={fromBelow} />
      <figure className={s.mapBox}>
@@ -505,7 +505,7 @@ function pageData(u: Unit, t: BaronText, T: (l: L) => string): ApartmentPageData
  const m = mediaOf(u), fam = family(u.type), b = BUILDINGS.find(x => x.n === u.building)!;
  const both = (f: (tt: BaronText) => string) => ({ en: f(baronText.en), he: f(baronText.he) });
  const about = aboutOf(u);
- const imgs = m.stills.map(x => ({ src: x.src, label: x.label }));
+ const imgs = m.stills.map(x => ({ src: x.src, label: x.label, desc: x.desc }));
  return {
   v: 1, slug: `habaron-hirsh-1-3-5-${u.id}`, langs: ['en', 'he'], theme: 'habaron', published: '2026-11-30', downloads: false,
   building: { name: b.address, address: b.address, developer: T(PROJECT.people[0].v), architects: T(PROJECT.people[1].v), logos: PROJECT.logos, disclaimer: PROJECT.disclaimer },
@@ -548,7 +548,7 @@ function BuildingPanel({ b, t, T, onList }: { b: BuildingNo; t: BaronText; T: (l
 function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: boolean; t: BaronText; T: (l: L) => string; onClose: () => void; onFull: (on: boolean) => void }) {
  const lang = useLang();
  const et = explorerText[lang];
- const m = mediaOf(u);
+ const m = useMemo(() => mediaOf(u), [u]); // stable, so the gallery keeps its place when the panel re-renders
  const fam = family(u.type);
  const media: ResolvedMedia = useMemo(() => ({
   film: m.film ? { src: playable(m.film.src), poster: m.film.poster, note: t.wip, noteHe: t.wip } : { src: '', poster: '' },
@@ -561,6 +561,8 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
   outdoorArea: m.outdoorArea ?? 0, exposure: '', label: '', plan: m.plan ?? '', description: '', sourceUnits: '', about: [],
  };
  const [tab, setTab] = useState<Tab>(m.film ? 'film' : m.stills.length ? 'images' : m.plan ? 'plan' : 'images');
+ const [img, setImg] = useState(0);
+ const desc = tab === 'images' ? m.stills[img]?.desc : undefined;
  const [planOpen, setPlanOpen] = useState(false);
  const tabs: { value: Tab; icon: typeof Play; label: string }[] = [
   { value: 'film', icon: Play, label: et.tabs.film }, { value: 'images', icon: Images, label: et.tabs.images },
@@ -592,13 +594,12 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
    <div className={es.mediaWrap} data-tab={tab}>
     {tab === 'plan' && !m.plan
      ? <div className={es.mediaPanel}><div className={es.comingSoon}><span className={es.sampleTag}>{et.comingSoonTag}</span><p>{t.planSoon}</p></div></div>
-     : <MediaPanel tab={tab} residence={residence} media={media} specs={[]} onExpandPlan={() => setPlanOpen(true)} />}
+     : <MediaPanel tab={tab} residence={residence} media={media} specs={[]} onExpandPlan={() => setPlanOpen(true)} onImage={setImg} />}
    </div>
    <div className={s.homeFoot}>
     <KeyPlan u={u} t={t} />
     <div className={s.homeNotes}>
-     {m.source && <p className={s.muted}>{T(m.source)}.{isMirror(u.type) ? ` ${t.mirror}` : ''}</p>}
-     {!m.source && isMirror(u.type) && <p className={s.muted}>{t.mirror}</p>}
+     {desc && <p className={s.imgDesc} aria-live="polite">{T(desc)}</p>}
      {u.floor === 7 && <p className={s.muted}>{t.penthouse}</p>}
     </div>
    </div>

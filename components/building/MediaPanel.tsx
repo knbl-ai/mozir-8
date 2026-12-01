@@ -82,12 +82,13 @@ function FilmView({ film, placeholder }: { film: ResolvedMedia['film']; placehol
  </div>;
 }
 
-function GalleryView({ images, placeholder }: { images: ResolvedMedia['images']; placeholder: boolean }) {
+function GalleryView({ images, placeholder, onImage }: { images: ResolvedMedia['images']; placeholder: boolean; onImage?: (i: number) => void }) {
  const t = explorerText[useLang()];
  const [state, setState] = useState({ index: 0, direction: 1, set: images });
  if (state.set !== images) setState({ index: 0, direction: 1, set: images }); // a different home's pictures start at the first
  const index = Math.min(state.index, images.length - 1);
  const go = (next: number, direction: number) => setState(v => ({ ...v, index: (next + images.length) % images.length, direction }));
+ useEffect(() => { onImage?.(index); }, [index, images, onImage]); // the page may show the image's description outside the picture
  const shown = useDecodedSrc(images[index].src);
  const strip = useRef<HTMLDivElement>(null);
  useEffect(() => { strip.current?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }, [index]);
@@ -112,14 +113,14 @@ function GalleryView({ images, placeholder }: { images: ResolvedMedia['images'];
  </div>;
 }
 
-export default function MediaPanel({ tab, residence, media, specs, onExpandPlan }: { tab: MediaTab; residence: Residence; media: ResolvedMedia; specs: Spec[]; onExpandPlan: () => void }) {
+export default function MediaPanel({ tab, residence, media, specs, onExpandPlan, onImage }: { tab: MediaTab; residence: Residence; media: ResolvedMedia; specs: Spec[]; onExpandPlan: () => void; onImage?: (i: number) => void }) {
  const t = explorerText[useLang()];
  return <div className={s.mediaPanel} id="apartment-preview" role="tabpanel" aria-labelledby={`media-${tab}-tab`}>
   <AnimatePresence initial={false} mode="popLayout">
    <motion.div key={tab} className={s.mediaLayer} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: DUR.quick, ease: EASE }}>
     {tab === 'plan' && <PlanView src={residence.plan} title={residence.shortTitle} onExpand={onExpandPlan} />}
     {tab === 'film' && (media.film.src ? <FilmView film={media.film} placeholder={media.placeholder.film} /> : <ComingSoon kind="film" />)}
-    {tab === 'images' && (media.images.length ? <GalleryView images={media.images} placeholder={media.placeholder.images} /> : <ComingSoon kind="images" />)}
+    {tab === 'images' && (media.images.length ? <GalleryView images={media.images} placeholder={media.placeholder.images} onImage={onImage} /> : <ComingSoon kind="images" />)}
     {tab === 'model' && !media.model && <ComingSoon kind="model" />}
     {tab === 'model' && media.model && <div className={s.modelView}><ResidenceModel src={media.model} defaultOrbit={media.modelOrbit} levels={media.modelLevels} stage={media.modelStage} outdoorOrbit={media.modelOutdoorOrbit} poster={media.modelPoster} /><SampleTag show={media.placeholder.model}>{t.sampleModel}</SampleTag></div>}
     {tab === 'about' && <article className={s.aboutView}>

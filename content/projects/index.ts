@@ -2,7 +2,7 @@ import { frontViewMedia } from './front-view-media';
 import { rearViewMedia } from './rear-view-media';
 import { gardenMedia } from './garden-media';
 import type { Lang } from '@/lib/i18n';
-export type MediaImage = { src: string; label: string; labelHe?: string; labelPt?: string; labelEl?: string; labelEs?: string };
+export type MediaImage = { src: string; label: string; desc?: string; labelHe?: string; labelPt?: string; labelEl?: string; labelEs?: string };
 // Everything a buyer can look at for one home. Any field left out falls back a level:
 // apartment → residence type → the project's shared (placeholder) set.
 // A home over several floors: one model per view (both floors, then each floor), switched in the 3D tab.

@@ -22,7 +22,7 @@ export type ApartmentPageData = {
  building: { name: Text; address: Text; developer?: string; architects?: string; logos?: { src: string; alt: string; w: number; h: number }[]; disclaimer?: Text };
  home: { id: string; rooms: number; area: number; outdoorArea: number; floor: Text; title: Text; shortTitle: Text; tagline: Text; outdoor: Text;
   exposure: Text; label: Text; description: Text; about: { en: string[]; he?: string[]; pt?: string[]; el?: string[]; es?: string[] } };
- media: { film?: { src: string; poster: string; res: FilmRes; seconds?: number }; films?: FilmCut[]; images: { src: string; label: Text }[]; plan: string;
+ media: { film?: { src: string; poster: string; res: FilmRes; seconds?: number }; films?: FilmCut[]; images: { src: string; label: Text; desc?: Text }[]; plan: string;
   model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string; zip?: { src: string; bytes?: number };
   // About on scroll (components/apartment/AboutStory): the stills placed beside the About paragraphs, kept out of the gallery
   aboutImages?: { src: string; label: Text }[] };
@@ -93,7 +93,7 @@ export function toMedia(d: ApartmentPageData, lang: Lang, cut?: string, autoplay
   : m.film
   ? { src: m.film.src, poster: m.film.poster, autoplay, ...(lowRes(d) ? { note: LOW_RES.en(m.film.res), noteHe: LOW_RES.he(m.film.res), notePt: LOW_RES.pt(m.film.res), noteEl: LOW_RES.el(m.film.res) } : {}) }
   : { src: '', poster: '' };
- const images: MediaImage[] = m.images.map(i => ({ src: i.src, label: pick(i.label, lang) }));
+ const images: MediaImage[] = m.images.map(i => ({ src: i.src, label: pick(i.label, lang), ...(i.desc ? { desc: pick(i.desc, lang) } : {}) }));
  return { film, images, model: m.model ?? '', modelPoster: m.modelPoster, modelOrbit: m.modelOrbit ?? '28deg 52deg 100%',
   modelOutdoorOrbit: m.modelOutdoorOrbit, modelStage: 'paper', placeholder: { film: false, images: false, model: false } };
 }

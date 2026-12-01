@@ -154,7 +154,8 @@
 .tags[data-on] .tag:not([data-on]) { opacity: .45; }
 
 .heroFoot { position: absolute; z-index: 2; inset: auto 0 0 0; pointer-events: none; }
-.heroTitle { font-size: var(--d1); max-width: 17ch; margin-bottom: clamp(24px, 4vh, 44px); text-shadow: 0 1px 30px rgba(8, 12, 10, .35); }
+.heroTitle { font-size: var(--d1); max-width: 17ch; margin-bottom: 14px; text-shadow: 0 1px 30px rgba(8, 12, 10, .35); }
+.heroLead { max-width: 46ch; margin-bottom: clamp(24px, 4vh, 40px); font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 18px rgba(8, 12, 10, .45); }
 .index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; border-top: 1px solid rgba(255, 255, 255, .34); pointer-events: auto; }
 .idx { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; padding: 20px 20px 24px 0; border: 0; background: none; color: #fff; text-align: start; cursor: pointer; }
 .idx + .idx { padding-inline-start: 24px; border-inline-start: 1px solid rgba(255, 255, 255, .22); }
@@ -171,7 +172,7 @@
 /* ---------------------------------------------------------------- the opening: one sequence, once the photo is in.
    The photo settles from a slight zoom; the header comes down; the numerals arrive and their leaders drop to the roofs;
    the title rises; the index line is drawn and its entries follow. Nothing moves for reduced motion. */
-.page:not([data-ready]) :is(.header, .heroStage, .tags, .heroTitle, .index) { opacity: 0; }
+.page:not([data-ready]) :is(.header, .heroStage, .tags, .heroTitle, .heroLead, .index) { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
  .page[data-ready] .heroStage { animation: inFade 1.6s ease both; }
  .page[data-ready] .heroSvg > image { transform-box: fill-box; transform-origin: 50% 55%; animation: inSettle 2.8s cubic-bezier(.16, .8, .2, 1) both; }
@@ -180,6 +181,7 @@
  .page[data-ready] .tagLine { transform-origin: top; animation: inDrop .7s cubic-bezier(.6, 0, .2, 1) calc(1.15s + var(--i) * .16s) both; }
  .page[data-ready] .tagDot { animation: inPop .5s var(--ease) calc(1.75s + var(--i) * .16s) both; }
  .page[data-ready] .heroTitle { animation: inRise 1.1s var(--ease) .7s both; }
+ .page[data-ready] .heroLead { animation: inRise 1.1s var(--ease) .8s both; }
  .page[data-ready] .index { animation: inLine 1s cubic-bezier(.6, 0, .2, 1) 1.2s both; }
  .page[data-ready] .index:dir(rtl) { animation-name: inLineRtl; }
  .page[data-ready] :is(.idx > span, .cue) { animation: inRise .8s var(--ease) calc(1.6s + var(--i, 3) * .12s) both; }
@@ -227,6 +229,7 @@
 
 /* ---------------------------------------------------------------- the place: a site plan and a map, both drawn */
 .placeHead .display { font-size: var(--d2); max-width: 24ch; }
+.placeLead { margin-top: 20px; max-width: 52ch; color: var(--ink-2); }
 .placeGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; margin-top: clamp(40px, 5vw, 72px); }
 .sitePlan { grid-column: 1 / span 5; display: flex; flex-direction: column; }
 .mapBox { grid-column: 6 / span 7; display: flex; flex-direction: column; }
@@ -465,6 +468,7 @@
 .homeNotes { display: grid; gap: 4px; color: var(--ink-2); }
 .homeNotes b { color: var(--ink); font-weight: 600; }
 .muted { color: var(--ink-3); font-size: 13px; }
+.imgDesc { color: var(--ink); font-size: 15px; line-height: 1.5; max-width: 52ch; }
 .key { display: flex; align-items: center; gap: 14px; }
 .key svg { width: 116px; height: auto; display: block; }
 .keyCell { fill: none; stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
