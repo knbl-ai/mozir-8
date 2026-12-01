@@ -93,7 +93,7 @@ const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
-  film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1.glb`, modelPoster: `${BASE}/media/models/c1-poster.webp`,
+  film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1-r4.glb`, modelPoster: `${BASE}/media/models/c1-r4-poster.webp`,
   source: shown('apartment 36', 1), stills: [
   still(C1_DIR, 'view-01', ['Living and dining', 'סלון ופינת אוכל', 'One open, bright space for family dinners and evenings on the sofa.', 'חלל פתוח ומואר אחד לארוחות משפחתיות ולערבים על הספה.']),
   still(C1_DIR, 'view-02', ['Dining area', 'פינת אוכל', 'A table for eight by the corner windows, with daylight on two sides.', 'שולחן לשמונה ליד חלונות הפינה, עם אור יום משני צדדים.']),
