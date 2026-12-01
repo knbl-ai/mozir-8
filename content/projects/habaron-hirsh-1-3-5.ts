@@ -82,39 +82,37 @@ export type HomeMedia = {
  film?: { src: string; poster: string }; model?: string; modelPoster?: string;
 };
 const PLANS = `${BASE}/media/plans`;
-const balcony: L = { en: 'Sun balcony', he: 'מרפסת שמש' };
+const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
   film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1.glb`, modelPoster: `${BASE}/media/models/c1-poster.webp`,
   source: { en: 'Shown: apartment 36, building 1', he: 'מוצגת: דירה 36, בניין 1' }, stills: [
-  ...views(C1_DIR, [
-   ['Living and dining', 'סלון ופינת אוכל'], ['Dining by the tall glass', 'פינת האוכל ליד הזיגוג הגבוה'],
-   ['The TV wall and the hallway', 'קיר הטלוויזיה והמסדרון'], ['Kitchen', 'המטבח'], ['Living room', 'הסלון'],
-   ['Second bedroom', 'חדר שינה שני'], ['Hallway to the bedrooms', 'המסדרון אל חדרי השינה'], ['Family bathroom', 'חדר הרחצה המשפחתי'],
-   ['Safe room, furnished as a guest room', 'הממ״ד, מרוהט כחדר אורחים'], ['Guest room (safe room)', 'חדר אורחים (ממ״ד)'],
-   ['Main bedroom', 'חדר השינה הראשי']]),
-  still(C1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
+  still(C1_DIR, 'view-01', 'Living and dining', 'סלון ופינת אוכל'), still(C1_DIR, 'view-02', 'Dining area by the corner windows', 'פינת האוכל ליד חלונות הפינה'),
+  still(C1_DIR, 'balcony-r2', 'Balcony', 'המרפסת'), still(C1_DIR, 'view-03', 'Living room, the TV wall and the hallway', 'הסלון, קיר הטלוויזיה והמסדרון'),
+  still(C1_DIR, 'view-04', 'Kitchen', 'המטבח'), still(C1_DIR, 'view-05', 'Living room', 'הסלון'),
+  still(C1_DIR, 'view-06', 'Bedroom', 'חדר שינה'), still(C1_DIR, 'view-10', 'Safe room as a bedroom', 'ממ״ד כחדר שינה'),
+  still(C1_DIR, 'view-11', 'Parents’ suite', 'סוויטת הורים')] },
  B1: { area: 62, outdoorArea: 10.9, outdoor: balcony, plan: `${PLANS}/B1.webp`,
   film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` },
   source: { en: 'Shown: apartment 20, building 3', he: 'מוצגת: דירה 20, בניין 3' }, stills: [
-  ...views(B1_DIR, [
-   ['Living and dining', 'סלון ופינת אוכל'], ['Dining by the balcony', 'פינת אוכל מול המרפסת'], ['Kitchen', 'המטבח'],
-   ['The balcony over the trees', 'המרפסת מעל העצים'], ['From the balcony into the living room', 'מהמרפסת אל הסלון'],
-   ['Living room toward the entrance', 'הסלון לכיוון הכניסה'], ['Living room', 'הסלון'], ['Children’s room', 'חדר ילדים'],
-   ['Children’s room, the bed', 'חדר הילדים, המיטה'], ['Family bathroom', 'חדר הרחצה המשפחתי'], ['Main bedroom', 'חדר השינה הראשי']]),
-  still(B1_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
+  still(B1_DIR, 'living-r2', 'Living and dining', 'סלון ופינת אוכל'), still(B1_DIR, 'dining-r2', 'Dining by the balcony', 'פינת האוכל מול המרפסת'),
+  still(B1_DIR, 'kitchen-r2', 'Kitchen', 'המטבח'), still(B1_DIR, 'balcony-r2', 'Balcony', 'המרפסת'),
+  still(B1_DIR, 'view-05', 'Dining and living, toward the TV wall', 'פינת האוכל והסלון, לכיוון קיר הטלוויזיה'),
+  still(B1_DIR, 'living-sofa-r2', 'Living room facing the balcony', 'הסלון מול המרפסת'),
+  still(B1_DIR, 'view-08', 'Safe room as a children’s room', 'ממ״ד כחדר ילדים'), still(B1_DIR, 'view-09', 'Safe room, the bed', 'הממ״ד, המיטה'),
+  still(B1_DIR, 'view-11', 'Parents’ suite', 'סוויטת הורים')] },
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
   film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
   source: { en: 'Shown: apartment 28, building 1', he: 'מוצגת: דירה 28, בניין 1' }, stills: [
   still(E_DIR, 'g-entry', 'Dining and living', 'פינת אוכל וסלון'), still(E_DIR, 'g-kitchen', 'Kitchen', 'מטבח'),
-  still(E_DIR, 'v-balcony', 'Sun balcony', 'מרפסת השמש'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
+  still(E_DIR, 'v-balcony', 'Balcony', 'המרפסת'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
   still(E_DIR, 'v-safe', 'Study (safe room)', 'חדר עבודה (ממ״ד)'), still(E_DIR, 'v-bath', 'Bathroom', 'חדר רחצה'),
   still(E_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
  F: { area: 77.5, outdoorArea: 9.8, outdoor: balcony, plan: `${PLANS}/F.webp`,
   source: { en: 'Shown: apartment 27, building 1', he: 'מוצגת: דירה 27, בניין 1' }, stills: views(F_DIR, [
    ['Living and dining', 'סלון ופינת אוכל'], ['Dining table for six', 'שולחן אוכל לשישה'], ['Living room', 'הסלון'],
-   ['Living room toward the kitchen', 'הסלון לכיוון המטבח'], ['Sun balcony', 'מרפסת השמש'], ['From the kitchen to the living room', 'מהמטבח אל הסלון'],
+   ['Living room toward the kitchen', 'הסלון לכיוון המטבח'], ['Balcony', 'המרפסת'], ['From the kitchen to the living room', 'מהמטבח אל הסלון'],
    ['Kitchen', 'המטבח'], ['Guest room (safe room)', 'חדר אורחים (ממ״ד)'], ['Family bathroom', 'חדר הרחצה המשפחתי'],
    ['Bedroom', 'חדר שינה'], ['Main bedroom', 'חדר השינה הראשי'], ['Main bedroom’s bathroom', 'חדר הרחצה של חדר השינה הראשי']]) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
@@ -127,52 +125,46 @@ export const MEDIA: Record<string, HomeMedia> = {
 };
 // Homes shown with their own images instead of their type's: the architect's proposed merge of apartments 33 + 34 in
 // building 3, floor 5 (sheet 'מצב מוצע לאיחוד דירות'; box apt33-34). Not a standard type, so it is named as the merge.
-const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 25.4, outdoor: { en: 'Two sun balconies', he: 'שתי מרפסות שמש' }, plan: `${PLANS}/M33-34.webp`,
+const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 25.4, outdoor: { en: 'Two balconies', he: 'שתי מרפסות' }, plan: `${PLANS}/M33-34.webp`,
  source: { en: 'Shown: the architect’s proposed merge of apartments 33 + 34 into one 7-room home', he: 'מוצגת: הצעת האדריכל לאיחוד דירות 33 ו־34 לדירת 7 חדרים' },
  stills: views(`${BASE}/media/m33-34`, [
-  ['Entrance and kitchen', 'הכניסה והמטבח'], ['Kitchen with the island', 'המטבח עם האי'], ['Living room', 'הסלון'], ['Sun balcony', 'מרפסת השמש'],
+  ['Entrance and kitchen', 'הכניסה והמטבח'], ['Kitchen with the island', 'המטבח עם האי'], ['Living room', 'הסלון'], ['Balcony', 'המרפסת'],
   ['Main bedroom', 'חדר השינה הראשי'], ['Third bedroom', 'חדר שינה שלישי'], ['Children’s room', 'חדר ילדים'], ['Second children’s room (safe room)', 'חדר ילדים שני (ממ״ד)']]) };
 export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-33': MERGE_33_34, '3-34': MERGE_33_34 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images; E is apartment 28's published text (content/projects/habaron-hirsh-1.ts).
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
  C1: { en: [
-  'The entrance opens onto one long, bright living space: the dining table by the tall glass, the living room along a travertine wall, and the kitchen beside them. A wide slider leads out to the sun balcony over the garden.',
+  'The entrance opens onto one long, bright living space: the dining table by the tall glass, the living room along a travertine wall, and the kitchen beside them. A wide slider leads out to the balcony over the garden.',
   'A corridor leads to the private rooms: the main bedroom with its own bathroom, a second bedroom, the safe room furnished as a third bedroom, and a family bathroom.',
-  'Areas follow our tracing of the developer’s sales plan, about 87 m² inside and 10 m² of balcony. The furniture and finishes shown are one way to live in the home, in the Oak & Travertine style.'],
+  'Areas follow our tracing of the developer’s sales plan, about 87 m² inside and 10 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
   he: [
-  'הכניסה נפתחת לחלל מגורים אחד ארוך ומואר: שולחן האוכל ליד הזיגוג הגבוה, הסלון לאורך קיר טרוורטין והמטבח לצידם. דלת הזזה רחבה מובילה למרפסת השמש מעל הגינה.',
+  'הכניסה נפתחת לחלל מגורים אחד ארוך ומואר: שולחן האוכל ליד הזיגוג הגבוה, הסלון לאורך קיר טרוורטין והמטבח לצידם. דלת הזזה רחבה מובילה למרפסת מעל הגינה.',
   'מסדרון מוביל לחדרים הפרטיים: חדר השינה הראשי עם חדר רחצה צמוד, חדר שינה שני, הממ״ד המרוהט כחדר שינה שלישי וחדר רחצה משפחתי.',
-  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־87 מ״ר פנים ו־10 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית, בסגנון אלון וטרוורטין.'] },
+  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־87 מ״ר פנים ו־10 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
  B1: { en: [
-  'The entrance leads straight into the living room and the dining table, with the kitchen in its own corner and the sun balcony along the whole front.',
+  'The entrance leads straight into the living room and the dining table, with the kitchen in its own corner and the balcony along the whole front.',
   'Off the hall are the main bedroom with its own bathroom, the safe room furnished as a children’s room, and a family bathroom.',
-  'Areas follow our tracing of the developer’s sales plan, about 62 m² inside and 11 m² of balcony. The furniture and finishes shown are one way to live in the home, in the Oak & Travertine style.'],
+  'Areas follow our tracing of the developer’s sales plan, about 62 m² inside and 11 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
   he: [
-  'הכניסה מובילה ישר לסלון ולפינת האוכל, המטבח בפינה משלו ומרפסת השמש לאורך כל החזית.',
+  'הכניסה מובילה ישר לסלון ולפינת האוכל, המטבח בפינה משלו והמרפסת לאורך כל החזית.',
   'מהמבואה נכנסים לחדר השינה הראשי עם חדר רחצה צמוד, לממ״ד המרוהט כחדר ילדים ולחדר רחצה משפחתי.',
-  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־62 מ״ר פנים ו־11 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית, בסגנון אלון וטרוורטין.'] },
+  'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־62 מ״ר פנים ו־11 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
  E: { en: habaronHome.about, he: habaronHome.he.about },
 };
 const ABOUT_33_34 = { en: [
-  'The architect’s proposal joins apartments 33 and 34 into one seven-room home. An open living room, dining and kitchen about 15 m long runs along two sun balconies.',
+  'The architect’s proposal joins apartments 33 and 34 into one seven-room home. An open living room, dining and kitchen about 15 m long runs along two balconies.',
   'One wing holds the main suite with a walk-in wardrobe and its own bathroom, a laundry and a safe room as a dressing and work room. The other wing holds a children’s room, a third bedroom with its own shower room, a family bathroom and a second safe room as a children’s bedroom. A guest WC is by the entrance.',
-  'This is an option shown on the architect’s sheet, not a standard type. Areas follow our tracing of that sheet, about 145 m² inside and two balconies of about 12.7 m² each. The furniture and finishes shown are one way to live in the home, in the Oak & Travertine style.'],
+  'This is an option shown on the architect’s sheet, not a standard type. Areas follow our tracing of that sheet, about 145 m² inside and two balconies of about 12.7 m² each. The furniture and finishes shown are one way to live in the home.'],
  he: [
-  'הצעת האדריכל מאחדת את דירות 33 ו־34 לבית אחד בן שבעה חדרים. סלון, פינת אוכל ומטבח פתוחים באורך של כ־15 מ׳ לאורך שתי מרפסות שמש.',
+  'הצעת האדריכל מאחדת את דירות 33 ו־34 לבית אחד בן שבעה חדרים. סלון, פינת אוכל ומטבח פתוחים באורך של כ־15 מ׳ לאורך שתי מרפסות.',
   'באגף אחד יחידת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד כחדר ארונות ועבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
-  'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס רגיל. השטחים לפי השרטוט שלנו של הגיליון, כ־145 מ״ר פנים ושתי מרפסות של כ־12.7 מ״ר כל אחת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית, בסגנון אלון וטרוורטין.'] };
+  'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס רגיל. השטחים לפי השרטוט שלנו של הגיליון, כ־145 מ״ר פנים ושתי מרפסות של כ־12.7 מ״ר כל אחת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] };
 export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images.
 export const FILMS_READY = false;
 export const mediaOf = (u: Unit): HomeMedia => { const m = UNIT_MEDIA[u.id] ?? MEDIA[family(u.type)] ?? { stills: [] }; return FILMS_READY ? m : { ...m, film: undefined }; };
 export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.length > 0 || !!m.film; };
-
-// The interior style shared by the produced homes (data/projects/…/_shared/style/style.md, "Oak & Travertine Calm").
-export const STYLE = {
- name: { en: 'Oak & Travertine', he: 'אלון וטרוורטין' },
- line: { en: 'Pale oak, cream plaster and honed travertine, softened by bouclé and warm hidden light.', he: 'אלון בהיר, טיח שמנת וטרוורטין מוברש, מרוככים בבד בוקלה ובתאורה חמה נסתרת.' },
-};
 
 // The buildings in photographs: AI stills made on our 3D model of the architects' drawings (GPT Image from clay guides,
 // building/stills on the box), the first one wide.
