@@ -76,7 +76,9 @@ type Cap = [title: string, titleHe: string, desc: string, descHe: string];
 // Images re-edited with the light grey metal-bar balcony rail (Hadar, 2026-12-01: C1 rail, no glass rails anywhere): '-r3' copies.
 const RAIL_R3 = new Set(['c1/view-01', 'c1/view-02', 'c1/balcony-r2', 'c1/view-05', 'f/view-01', 'f/view-02', 'f/view-03', 'f/view-05', 'f/view-07', 'f/view-11',
  'h/view-01', 'h/view-02', 'h/view-04', 'h/view-05', 'h/view-06', 'h/view-12', 'h/view-14', 'm33-34/view-01', 'm33-34/view-02', 'm33-34/view-03', 'm33-34/view-04']);
-const r3 = (dir: string, name: string) => (RAIL_R3.has(`${dir.split('/media/')[1]}/${name}`) ? `${name}-r3` : name);
+// Living/dining images with lighter, slimmer furniture and the dining chairs tucked in (Hadar, 2026-12-01, all apartments): '-r4' files.
+const SLIM_R4: Record<string, string> = { 'b1/dining-r2': 'dining-r4', 'b1/living-r2': 'living-r4', 'b1/living-sofa-r2': 'living-sofa-r4', 'b1/view-05': 'view-05-r4', 'c1/view-01': 'view-01-r4', 'c1/view-02': 'view-02-r4', 'c1/view-03': 'view-03-r4', 'c1/view-05': 'view-05-r4', 'e/balcony-r2': 'balcony-r4', 'e/living-r2': 'living-r4', 'f/view-01': 'view-01-r4', 'f/view-02': 'view-02-r4', 'f/view-03': 'view-03-r4', 'f/view-04': 'view-04-r4', 'f/view-05': 'view-05-r4', 'f/view-06': 'view-06-r4', 'h/view-01': 'view-01-r4', 'h/view-02': 'view-02-r4', 'h/view-03': 'view-03-r4', 'm33-34/view-03': 'view-03-r4' };
+const r3 = (dir: string, name: string) => { const k = `${dir.split('/media/')[1]}/${name}`; return SLIM_R4[k] ?? (RAIL_R3.has(k) ? `${name}-r3` : name); };
 const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${r3(dir, name)}.webp`, label: { en, he }, desc: { en: d, he: dh } });
 // The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
