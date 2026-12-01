@@ -4,7 +4,6 @@
 // show real images only where an apartment has been produced (C1, B1, E) and a placeholder everywhere else.
 // Unit numbers, types and room counts: the developer's floor charts (source/floor-charts/building-{1,3,5}.jpg, 2026-11-24).
 
-import { habaronHome } from './habaron-hirsh-1';
 
 export type L = { en: string; he: string };
 export const BASE = '/projects/habaron-hirsh-1-3-5';
@@ -74,7 +73,7 @@ export type Still = { src: string; label: L };
 const still = (dir: string, name: string, en: string, he: string): Still => ({ src: `${dir}/${name}.webp`, label: { en, he } });
 // The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
 const views = (dir: string, labels: [string, string][]): Still[] => labels.map(([en, he], i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, en, he));
-const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28';
+const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are our traces of those plans (≈).
 export type HomeMedia = {
@@ -105,10 +104,10 @@ export const MEDIA: Record<string, HomeMedia> = {
   film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
   source: { en: 'Shown: apartment 28, building 1', he: 'מוצגת: דירה 28, בניין 1' }, stills: [
-  still(E_DIR, 'g-entry', 'Dining and living', 'פינת אוכל וסלון'), still(E_DIR, 'g-kitchen', 'Kitchen', 'מטבח'),
-  still(E_DIR, 'v-balcony', 'Balcony', 'המרפסת'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
-  still(E_DIR, 'v-safe', 'Study (safe room)', 'חדר עבודה (ממ״ד)'), still(E_DIR, 'v-bath', 'Bathroom', 'חדר רחצה'),
-  still(E_DIR, 'top', 'The whole home from above', 'כל הדירה ממבט על')] },
+  // BARON's own copies of apartment 28's views: light-wood kitchen and the metal-bar balcony rail (Hadar, 2026-12-01).
+  still(E2_DIR, 'living-r2', 'Dining and living', 'פינת אוכל וסלון'), still(E2_DIR, 'kitchen-r2', 'Kitchen', 'המטבח'),
+  still(E2_DIR, 'balcony-r2', 'Balcony', 'המרפסת'), still(E_DIR, 'v-master', 'Main bedroom', 'חדר השינה הראשי'),
+  still(E_DIR, 'v-safe', 'Safe room as a study', 'ממ״ד כחדר עבודה'), still(E_DIR, 'v-bath', 'Bathroom', 'חדר רחצה')] },
  F: { area: 77.5, outdoorArea: 9.8, outdoor: balcony, plan: `${PLANS}/F.webp`,
   source: { en: 'Shown: apartment 27, building 1', he: 'מוצגת: דירה 27, בניין 1' }, stills: views(F_DIR, [
    ['Living and dining', 'סלון ופינת אוכל'], ['Dining table for six', 'שולחן אוכל לשישה'], ['Living room', 'הסלון'],
@@ -150,7 +149,12 @@ export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
   'הכניסה מובילה ישר לסלון ולפינת האוכל, המטבח בפינה משלו והמרפסת לאורך כל החזית.',
   'מהמבואה נכנסים לחדר השינה הראשי עם חדר רחצה צמוד, לממ״ד המרוהט כחדר ילדים ולחדר רחצה משפחתי.',
   'השטחים לפי השרטוט שלנו של תוכנית המכר של היזם, כ־62 מ״ר פנים ו־11 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
- E: { en: habaronHome.about, he: habaronHome.he.about },
+ E: { en: [
+  'The entrance opens straight into one long, bright space: the dining table under a paper pendant, the living room by the wide glass, and the kitchen along the side wall. A wide slider leads out to the balcony, about 1.25 m deep, facing the garden trees of Ramat Aviv.',
+  'A corridor leads to the family bathroom, the safe room furnished as a study, and the main bedroom with its own bathroom. Areas follow the developer’s sales plan, about 64 m² inside and 9.7 m² of balcony. The furniture and finishes shown are one way to live in the home.'],
+  he: [
+  'הכניסה נפתחת ישר לחלל אחד ארוך ומואר: שולחן האוכל מתחת לפנס נייר, הסלון ליד הזיגוג הרחב והמטבח לאורך הקיר הצדדי. דלת הזזה רחבה מובילה למרפסת בעומק של כ־1.25 מ׳ מול עצי הגינה של רמת אביב.',
+  'מסדרון מוביל לחדר הרחצה המשפחתי, לממ״ד המרוהט כחדר עבודה ולחדר השינה הראשי עם חדר רחצה צמוד. השטחים לפי תוכנית המכר של היזם, כ־64 מ״ר פנים ו־9.7 מ״ר מרפסת. הריהוט והגמרים המוצגים הם אפשרות אחת לחיות בבית.'] },
 };
 const ABOUT_33_34 = { en: [
   'The architect’s proposal joins apartments 33 and 34 into one seven-room home. An open living room, dining and kitchen about 15 m long runs along two balconies.',
