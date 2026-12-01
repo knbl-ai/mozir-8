@@ -21,7 +21,7 @@
  --max: 1440px;
  --rhythm: clamp(96px, 12vw, 176px);
  --bar-h: 76px;
- --side-w: clamp(540px, 50vw, 980px);
+ --side-w: clamp(540px, 50vw, max(980px, calc((100vh - 500px) * 1.78 + 80px))); /* half the screen; on very wide, short screens limited so the 16:9 gallery still fits the height */
  --ease: cubic-bezier(.22, 1, .36, 1);
  --font: var(--baron-font, system-ui, sans-serif);
  --d1: clamp(38px, 4.8vw, 80px);
