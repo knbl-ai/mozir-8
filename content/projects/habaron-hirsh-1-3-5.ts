@@ -249,7 +249,7 @@ export const ARTICLE = {
 
 export const PROJECT = {
  brand: 'BARON', city: { en: 'Tel Aviv', he: 'תל אביב' },
- title: { en: 'A floral island in the heart of Tel Aviv', he: 'אי פורח בלב תל אביב' },
+ title: { en: 'A floral island in the heart of Tel Aviv', he: 'אי שקט בלב תל אביב' },
  // the hero's supporting line under the title, with the invitation to choose a building
  lead: { en: 'Welcome to BARON, a distinctive residential complex in the heart of Ramat Aviv, on HaBaron Hirsh Street. It brings a rare mix of pastoral calm and easy city living, with the feel of a village in the middle of the city.', he: 'ברוכים הבאים ל"הברון" – מתחם מגורים ייחודי בלב רמת אביב, ברחוב הברון הירש. הפרויקט מציע שילוב נדיר בין שקט פסטורלי לאורבניות נוחה, עם תחושה של מושב בלב העיר.' },
  facts: [
