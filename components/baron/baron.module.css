@@ -44,11 +44,11 @@
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* the wordmark voice */
-.lbl, .kicker, .btn, .link, .lang button, .tagName, .idxName, .idxMeta, .figure dt, .caption, .near dt, .near dd span, .credits dt,
+.lbl, .btn, .link, .lang button, .tagName, .idxName, .idxMeta, .figure dt, .caption, .near dt, .near dd span, .credits dt,
 .back, .switchBtn span, .stageName, .hint, .drawerTab, .floorLabel, .legend, .pinned, .planCap, .mapMark text, .bPanelFacts dt, .city, .cue {
  font-size: 11px; line-height: 1.4; font-weight: 600; font-stretch: 125%; letter-spacing: .2em; text-transform: uppercase;
 }
-.page:dir(rtl) :is(.lbl, .kicker, .btn, .link, .tagName, .idxName, .idxMeta, .figure dt, .caption, .near dt, .credits dt, .back, .stageName, .hint, .drawerTab, .floorLabel, .legend, .pinned, .planCap, .bPanelFacts dt, .city, .cue) {
+.page:dir(rtl) :is(.lbl, .btn, .link, .tagName, .idxName, .idxMeta, .figure dt, .caption, .near dt, .credits dt, .back, .stageName, .hint, .drawerTab, .floorLabel, .legend, .pinned, .planCap, .bPanelFacts dt, .city, .cue) {
  font-size: 13px; letter-spacing: .06em; font-weight: 500;
 }
 /* display */
@@ -197,8 +197,6 @@
 
 /* ---------------------------------------------------------------- the buildings: an article */
 .section { padding-top: var(--rhythm); }
-.kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--ink-2); }
-.kicker::before { content: ''; width: 36px; height: 1px; background: var(--orange); }
 .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
 .head > div { grid-column: 1 / span 7; }
 .head .display { font-size: var(--d1); }
