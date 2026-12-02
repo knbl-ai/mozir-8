@@ -107,7 +107,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(C1_DIR, 'view-10', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room doubles as a quiet third bedroom.', 'הממ״ד משמש גם כחדר שינה שלישי ושקט.']),
   still(C1_DIR, 'view-11', ['Parents’ suite', 'סוויטת הורים', 'A private retreat for the parents, with its own bathroom.', 'פינה פרטית להורים, עם חדר רחצה משלה.'])] },
  B1: { area: 62, outdoorArea: 9.7, outdoor: balcony, plan: `${PLANS}/B1.webp`,
-  film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` },
+  film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/b1-r1.glb`, modelPoster: `${BASE}/media/models/b1-r1-poster.webp`,
   source: shown('apartment 20', 3), stills: [
   still(B1_DIR, 'living-r2', ['Living and dining', 'סלון ופינת אוכל', 'An open living and dining space that flows straight out to the balcony.', 'חלל מגורים ואוכל פתוח שממשיך ישר אל המרפסת.']),
   still(B1_DIR, 'dining-r2', ['Dining by the balcony', 'פינת אוכל ליד המרפסת', 'Meals by the open slider, one step from the balcony.', 'ארוחות ליד דלת ההזזה הפתוחה, צעד אחד מהמרפסת.']),
