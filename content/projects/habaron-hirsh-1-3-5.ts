@@ -95,7 +95,7 @@ const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
-  film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1-r4.glb`, modelPoster: `${BASE}/media/models/c1-r4-poster.webp`,
+  film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1-r5.glb`, modelPoster: `${BASE}/media/models/c1-r5-poster.webp`,
   source: shown('apartment 36', 1), stills: [
   still(C1_DIR, 'view-01', ['Living and dining', 'סלון ופינת אוכל', 'One open, bright space for family dinners and evenings on the sofa.', 'חלל פתוח ומואר אחד לארוחות משפחתיות ולערבים על הספה.']),
   still(C1_DIR, 'view-02', ['Dining area', 'פינת אוכל', 'A table for eight by the corner windows, with daylight on two sides.', 'שולחן לשמונה ליד חלונות הפינה, עם אור יום משני צדדים.']),
@@ -229,30 +229,29 @@ export const STILLS: Still[] = [
 
 // "The buildings": an article, as on the Rua da Lapa page. Figures, then one block per still (title + one sentence).
 export const ARTICLE = {
- kicker: { en: 'The buildings', he: 'הבניינים' },
- title: { en: 'Three new buildings with landscaped areas between them', he: 'שלושה בניינים חדשים ושטחים מגוננים ביניהם' },
- lead: { en: 'BARON replaces the old blocks on HaBaron Hirsh Street with three new buildings of ground plus seven floors. Most homes run the full depth of the building, with windows on both sides.', he: 'BARON מחליף את הבניינים הישנים ברחוב הברון הירש בשלושה בניינים חדשים בני קרקע ושבע קומות. רוב הדירות חוצות את הבניין לכל עומקו, עם חלונות בשני הצדדים.' },
+ title: { en: 'A high-standard residential complex in Ramat Aviv', he: 'מתחם מגורים מושלם בסטנדרט גבוה ברמת אביב' },
+ lead: { en: 'The project has three eight-storey buildings with careful design and a high level of finish. Homes range from 2, 3 and 4 rooms to spacious penthouses, all with a rich, comfortable specification. There are only two apartments on each floor, for maximum privacy and a sense of exclusivity. Every apartment also comes with a private storage room and underground parking.', he: 'הפרויקט כולל שלושה בניינים בני שמונה קומות, עם עיצוב מוקפד ורמת גימור גבוהה. במתחם מגוון דירות: 2, 3, ו-4 חדרים לצד דירות פנטהאוז מפוארות, כולן עם מפרט עשיר ונוח. בכל קומה נמצאות שתי דירות בלבד, מה שמבטיח פרטיות מרבית ותחושת יוקרה. בנוסף, לכל דירה מוצמדים מחסן פרטי וחניה תת-קרקעית לנוחות מקסימלית.' },
  figures: [
   { v: '3', k: { en: 'buildings', he: 'בניינים' } }, { v: '134', k: { en: 'homes', he: 'דירות' } },
   { v: '8', k: { en: 'floors, ground + 7', he: 'קומות, קרקע + 7' } }, { v: '2–4', k: { en: 'rooms', he: 'חדרים' } },
  ],
  blocks: [
-  { img: 1, title: { en: 'On the corner of Reading Street', he: 'בפינת רחוב רדינג' },
-   body: { en: 'Building 1 stands at the corner of HaBaron Hirsh and Reading streets, at the start of the row.', he: 'בניין 1 עומד בפינת הרחובות הברון הירש ורדינג, בתחילת השורה.' } },
-  { img: 2, title: { en: 'Landscaped areas', he: 'שטחים מגוננים' },
-   body: { en: 'Paths through the landscaped areas connect the spaces between the buildings.', he: 'שבילים בשטחים המגוננים מחברים בין המרחבים שבין הבניינים.' } },
-  { img: 4, title: { en: 'Balconies', he: 'מרפסות' },
-   body: { en: 'The balconies extend the living areas outdoors, with room for a table and chairs.', he: 'המרפסות ממשיכות את אזורי המגורים החוצה, עם מקום לשולחן וכיסאות.' } },
-  { img: 3, title: { en: 'On HaBaron Hirsh Street', he: 'ברחוב הברון הירש' },
-   body: { en: 'The buildings face HaBaron Hirsh Street in Ramat Aviv Alef, a short walk from the Ramat Aviv Mall and Tel Aviv University.', he: 'הבניינים פונים לרחוב הברון הירש ברמת אביב א׳, במרחק הליכה קצר מקניון רמת אביב ומאוניברסיטת תל אביב.' } },
+  { img: 1, title: { en: 'Prime location', he: 'פריים לוקיישן' },
+   body: { en: 'The complex stands on the corner of HaBaron Hirsh and Reading streets, in the beating heart of Ramat Aviv.', he: 'הקומפלקס ממוקם בפינת הרחובות הברון הירש ורדינג, בלב הפועם של רמת אביב.' } },
+  { img: 2, title: { en: 'Nature in the heart of the city', he: 'טבע בלב העיר' },
+   body: { en: 'The ease of the city, combined with the calm of nature.', he: 'שילוב מושלם בין הנוחות של העיר ובין הפסטורליות של הטבע.' } },
+  { img: 4, title: { en: 'A rich specification and careful design', he: 'מפרט עשיר ועיצוב מוקפד' },
+   body: { en: 'Only two apartments per floor, each with a private storage room and underground parking, for privacy, good looks and everyday comfort.', he: 'שתי דירות בלבד בקומה לצד מחסן פרטי וחניה תת-קרקעית, מעניקים פרטיות, אסתטיקה ונוחות מקסימלית.' } },
+  { img: 3, title: { en: 'Luxury you feel in every detail', he: 'יוקרה שמרגישים בכל פרט' },
+   body: { en: 'A new standard of living, with careful design, an exceptional level of finish and a rich specification made for everyday life at home.', he: 'סטנדרט חדש של איכות חיים עם עיצוב מוקפד, רמת גימור יוצאת דופן ומפרט עשיר המותאם לחוויית מגורים מושלמת.' } },
  ],
 };
 
 export const PROJECT = {
  brand: 'BARON', city: { en: 'Tel Aviv', he: 'תל אביב' },
- title: { en: 'Your next home in Ramat Aviv', he: 'הבית הבא שלכם ברמת אביב' },
+ title: { en: 'A floral island in the heart of Tel Aviv', he: 'אי פורח בלב תל אביב' },
  // the hero's supporting line under the title, with the invitation to choose a building
- lead: { en: 'Discover new apartments with private balconies and landscaped spaces between the buildings.', he: 'גלו דירות חדשות עם מרפסות פרטיות ושטחים מגוננים בין הבניינים.' },
+ lead: { en: 'Welcome to BARON, a distinctive residential complex in the heart of Ramat Aviv, on HaBaron Hirsh Street. It brings a rare mix of pastoral calm and easy city living, with the feel of a village in the middle of the city.', he: 'ברוכים הבאים ל"הברון" – מתחם מגורים ייחודי בלב רמת אביב, ברחוב הברון הירש. הפרויקט מציע שילוב נדיר בין שקט פסטורלי לאורבניות נוחה, עם תחושה של מושב בלב העיר.' },
  facts: [
   { k: { en: 'Buildings', he: 'בניינים' }, v: { en: '3', he: '3' } },
   { k: { en: 'Homes', he: 'דירות' }, v: { en: '134', he: '134' } },
@@ -268,8 +267,8 @@ export const PROJECT = {
   { src: `${BASE}/brand/villar.png`, alt: 'Villar', w: 112, h: 52 },
   { src: `${BASE}/brand/nachman.png`, alt: 'Nachman Group', w: 112, h: 36 },
  ],
- place: { en: 'HaBaron Hirsh St, corner of Reading St, Ramat Aviv Alef, Tel Aviv', he: 'רחוב הברון הירש פינת רדינג, רמת אביב א׳, תל אביב' },
- placeLead: { en: 'Shopping, Tel Aviv University, a museum and Yarkon Park are all close by.', he: 'קניות, אוניברסיטת תל אביב, מוזיאון ופארק הירקון נמצאים בקרבת מקום.' },
+ place: { en: 'The quiet of a village, with the pace of Ramat Aviv', he: 'שקט כמו במושב - עם הקצב של רמת אביב' },
+ placeLead: { en: 'Enjoy a green, pastoral setting without giving up anything the city has to offer.', he: 'ליהנות מאווירה ירוקה ופסטורלית מבלי לוותר על שום דבר שיש לעיר להציע.' },
  mapQuery: 'HaBaron Hirsh 3, Tel Aviv',
  // straight-line distances from the site, measured on OpenStreetMap (place/map.json), rounded
  near: [

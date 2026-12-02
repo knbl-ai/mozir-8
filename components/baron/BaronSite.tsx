@@ -366,7 +366,7 @@ export default function BaronSite() {
    {/* ---------------- the buildings: an article (as on the Rua da Lapa page) */}
    <section id="project" className={`${s.wrap} ${s.section}`}>
     <motion.header className={s.head} {...reveal1}>
-     <div><p className={s.kicker}>{T(ARTICLE.kicker)}</p><h2 className={s.display}>{T(ARTICLE.title)}</h2></div>
+     <div><h2 className={s.display}>{T(ARTICLE.title)}</h2></div>
      <p className={s.headLead}>{T(ARTICLE.lead)}</p>
     </motion.header>
     <dl className={s.figures}>
@@ -385,7 +385,7 @@ export default function BaronSite() {
 
    {/* ---------------- the place */}
    <section className={`${s.wrap} ${s.section}`}>
-    <motion.header className={s.placeHead} {...reveal1}><p className={s.kicker}>{t.place}</p><h2 className={s.display}>{T(PROJECT.place)}</h2><p className={s.placeLead}>{T(PROJECT.placeLead)}</p></motion.header>
+    <motion.header className={s.placeHead} {...reveal1}><h2 className={s.display}>{T(PROJECT.place)}</h2><p className={s.placeLead}>{T(PROJECT.placeLead)}</p></motion.header>
     <div className={s.placeGrid}>
      <SitePlan t={t} hover={hoverB} onHover={setHoverB} onPick={fromBelow} />
      <figure className={s.mapBox}>
