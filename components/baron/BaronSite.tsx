@@ -1,7 +1,7 @@
 'use client';
 // BARON Tel Aviv (HaBaron Hirsh 1-3-5): the three buildings as they stand → one building that turns → its homes.
 // Hero: one still of the three buildings (hero.json: a box and a roof anchor per building, 2048×1152 space).
-// Building: a ring of 120 frames of one building (all three are identical; frames.json: per frame the outline of every
+// Building: a ring of 360 frames (1° each) of one building (all three are identical; frames.json: per frame the outline of every
 // unit slot and the building's box, 1600×900 space). Frame 0 looks from the hero's direction, so the zoom from the hero
 // lands on the same view of the chosen building. Beside the building, the home panel is the shared apartment widget
 // (components/building: facts, Film / Images / Plan / 3D tabs, MediaPanel), laid out like the apartment pages (apt-package).
@@ -46,7 +46,7 @@ const ringMode = (): { video?: string; stride: number } => {
  const safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|FxiOS|Android/.test(ua);
  const force = new URLSearchParams(window.location.search).get('ring');
  const video = force ? force === 'video' : !(ios || safari);
- return video ? { video: playable(RING.video), stride: 4 } : { stride: 1 };
+ return video ? { video: playable(RING.video), stride: 12 } : { stride: 3 }; // 360 views: 30 previews until the video is in; 120 pictures without it
 };
 const readParams = () => {
  try {
@@ -82,7 +82,7 @@ export default function BaronSite() {
  useEffect(() => { if (ring?.count) setMode(ringMode()); }, [ring?.count]);
  const frames = useMemo(() => ring?.frames ?? [], [ring]);
  const sources = useMemo(() => (mode ? frames.map(f => `${RING.dir}/${f.src}`) : []), [frames, mode]);
- const engine = useFrameSequence(sources, 0, 1, { aspect: RH / RW, maxWidth: RW, turnPerWidth: 240, inertia: 420, video: mode?.video, stride: mode?.stride ?? 1, onVideoFail: () => setMode({ stride: 1 }) });
+ const engine = useFrameSequence(sources, 0, 1, { aspect: RH / RW, maxWidth: RW, turnPerWidth: 240, inertia: 420, video: mode?.video, stride: mode?.stride ?? 1, onVideoFail: () => setMode({ stride: 3 }) });
  const engineRef = useRef(engine);
  engineRef.current = engine;
  const frame = frames[engine.displayed];
@@ -424,7 +424,7 @@ export default function BaronSite() {
 
     <div className={s.stageCol}>
      <div className={s.stage} tabIndex={building ? 0 : -1} aria-label={t.stage}
-      onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHint(false); engine.step(e.key === 'ArrowRight' ? -2 : 2); } }}
+      onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHint(false); engine.step(e.key === 'ArrowRight' ? -6 : 6); } }}
       onPointerDown={e => { if (e.button !== 0 || (e.target as HTMLElement).closest('[data-ui]')) return; press.current = { x: e.clientX, moved: false }; engine.beginDrag(e.clientX); e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={e => {
        if (!press.current) { if (!engine.moving && !(e.target as HTMLElement).closest('[data-ui]')) { const sl = slotAt(e.clientX, e.clientY); const u = building && sl ? unitAt(building, sl) : undefined; hoverUnit(u?.id ?? null); } return; }
@@ -461,8 +461,8 @@ export default function BaronSite() {
       </div>
       <AnimatePresence>{hint && building && !busy && !active && <motion.p key="hint" className={s.hint} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .5, delay: .6, ease: EASE }}><MoveHorizontal size={16} strokeWidth={1.4} aria-hidden />{t.drag}</motion.p>}</AnimatePresence>
       <div className={s.turns} data-ui>
-       <button type="button" className={s.sq} aria-label={t.turnLeft} onClick={() => { setHint(false); engine.step(10); }}><ChevronLeft size={18} strokeWidth={1.4} aria-hidden /></button>
-       <button type="button" className={s.sq} aria-label={t.turnRight} onClick={() => { setHint(false); engine.step(-10); }}><ChevronRight size={18} strokeWidth={1.4} aria-hidden /></button>
+       <button type="button" className={s.sq} aria-label={t.turnLeft} onClick={() => { setHint(false); engine.step(30); }}><ChevronLeft size={18} strokeWidth={1.4} aria-hidden /></button>
+       <button type="button" className={s.sq} aria-label={t.turnRight} onClick={() => { setHint(false); engine.step(-30); }}><ChevronRight size={18} strokeWidth={1.4} aria-hidden /></button>
       </div>
 
       {/* the homes by floor: a drawer on the building's side, closed until asked for */}
