@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  title: 'BARON Tel Aviv · HaBaron Hirsh 1-3-5',
  description: 'Three buildings on HaBaron Hirsh Street, Ramat Aviv Alef, Tel Aviv: choose a building, turn it and choose a home.',
  robots: { index: false, follow: false, nocache: true },
- openGraph: { title: 'BARON Tel Aviv', description: 'A floral island in the heart of Tel Aviv: BARON, a distinctive residential complex on HaBaron Hirsh Street in Ramat Aviv.', images: ['/projects/habaron-hirsh-1-3-5/hero2/hero.webp'] },
+ openGraph: { title: 'BARON Tel Aviv', description: 'A floral island in the heart of Tel Aviv: BARON, a distinctive residential complex on HaBaron Hirsh Street in Ramat Aviv.', images: ['/projects/habaron-hirsh-1-3-5/hero3/hero.webp'] },
 };
 
 export default function Page() {
