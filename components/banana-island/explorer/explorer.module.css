@@ -1,0 +1,165 @@
+/* The floor explorer prototypes (?explorer=a|b|c). The page's palette and type (villa.module.css): ivory ground, deep lagoon
+   green, the accent green #2F6B4F (lifted #7FB596 on dark), bone and starch on photographs, Montserrat. One rule for all
+   three: the plan and the picture are on screen together; nothing to scroll to after a choice. */
+.loading{min-height:70vh}
+.hint{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#6C7670;margin:12px 0 0}
+
+/* ---- the floor switch: one segmented control, the floor in hand filled deep green ---- */
+.switch{display:inline-flex;padding:4px;border-radius:999px;background:rgba(19,38,31,.06);border:1px solid rgba(19,38,31,.12);gap:4px}
+.switch button{display:flex;align-items:baseline;gap:10px;padding:10px 20px !important;border-radius:999px;color:#34463F;transition:background .35s ease,color .35s ease}
+.switch button span{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.switch button small{font-size:10px;font-weight:500;letter-spacing:.14em;color:#6C7670;transition:color .35s ease}
+.switch button[aria-selected="true"]{background:#13261F;color:#F4EDE0}
+.switch button[aria-selected="true"] small{color:#7FB596}
+.switch button:not([aria-selected="true"]):hover{background:rgba(19,38,31,.08)}
+.switch button:focus-visible{outline:2px solid #2F6B4F !important;outline-offset:2px}
+.switch[data-tone="dark"]{background:rgba(244,237,224,.12);border-color:rgba(244,237,224,.25)}
+
+/* ---- the plan ---- */
+.plan{display:block;width:100%;height:auto;border-radius:6px;background:#E3D8C6}
+.hit{fill:transparent;cursor:pointer;transition:fill .3s ease,stroke .3s ease}
+.hit:hover{fill:rgba(248,244,236,.16);stroke:rgba(255,246,224,.85);stroke-width:2;vector-effect:non-scaling-stroke}
+.hit[data-on]{fill:rgba(127,181,150,.16);stroke:#FFF6E0;stroke-width:2.6;vector-effect:non-scaling-stroke}
+.dim{fill:rgba(15,28,24,.38);pointer-events:none;transition:d .3s ease}
+.mark{fill:#7FB596;stroke:#F4EDE0;stroke-width:2.5;pointer-events:none;transition:d .25s ease}
+.planLabel{font:600 30px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;fill:#F4EDE0;paint-order:stroke;stroke:rgba(19,38,31,.85);stroke-width:5;pointer-events:none}
+
+/* ---- a cross-fading picture ---- */
+.picture{position:relative;overflow:hidden;background:#E3D8C6}
+.picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fadeIn{animation:xfade .55s ease both}
+@keyframes xfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fadeIn{animation-duration:.01s}}
+
+/* ---- ‹ › ---- */
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(19,38,31,.25) !important;color:#13261F;transition:background .3s ease,color .3s ease}
+.arrows button:hover{background:#13261F;color:#F4EDE0}
+.arrows button:focus-visible{outline:2px solid #2F6B4F !important;outline-offset:2px}
+.arrows svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.arrows[data-dark] button{border-color:rgba(244,237,224,.6) !important;color:#F4EDE0;background:rgba(19,38,31,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.arrows[data-dark] button:hover{background:#F4EDE0;color:#13261F}
+.arrows[data-small] button{width:38px;height:38px}
+
+/* ---- the room's title: icon, name, then m² · floor · picture n of N ---- */
+.title{display:flex;align-items:center;gap:14px;min-width:0}
+.name{margin:0;font-size:clamp(15px,1.3vw,19px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.25}
+.meta{margin:4px 0 0;font-size:10px;font-weight:500;letter-spacing:.16em;color:#6C7670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ==== A · split view ==== */
+.a{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(24px,3vw,48px);align-items:start;margin-top:clamp(28px,3vw,44px)}
+.aLeft{display:grid;gap:18px;align-content:start}
+.aPlan{border-radius:6px;overflow:hidden}
+.aIndex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.aIndex button{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0 !important;text-align:left;border-bottom:1px solid rgba(19,38,31,.1) !important;color:#6C7670;transition:color .25s ease}
+.aIndex span{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aIndex small{font-size:10px;letter-spacing:.06em;color:#9AA39E}
+.aIndex button[aria-current]{color:#13261F}
+.aIndex button[aria-current] span{font-weight:600}
+.aIndex button:hover{color:#13261F}
+.aIndex button:focus-visible{outline:2px solid #2F6B4F !important;outline-offset:2px}
+.aRight{margin:0;position:sticky;top:clamp(16px,3vh,32px)}
+.aPic{aspect-ratio:3/2;border-radius:6px;max-height:calc(100vh - 150px);max-height:calc(100svh - 150px)}
+.aBar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 2px 0}
+/* phone: plan sticky on top, a swipe carousel of the floor's pictures */
+.aPhone{margin-top:20px}
+.aStick{position:sticky;top:0;z-index:3;background:#F8F4EC;padding:10px 0 12px;display:grid;gap:10px;justify-items:center}
+.aStick .switch button{padding:8px 14px !important}
+.aStrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:6px}
+.aStrip::-webkit-scrollbar{display:none}
+.aSlide{flex:0 0 100%;margin:0;scroll-snap-align:start;padding:0 2px}
+.aSlide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.aSlide figcaption{padding:12px 2px 0}
+
+@media (max-width:980px){
+ .a{grid-template-columns:1fr}.aRight{position:static}
+}
+@media (max-width:520px){.switch button{padding:9px 16px !important}.switch button small{display:none}}
+
+/* ==== A, round 5 (admin 12-03): one header line over both columns; expand + edge arrows; the lightbox ==== */
+.a{grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:auto auto;row-gap:16px}
+.aHeadL{grid-column:1;grid-row:1;display:flex;align-items:center}
+.aHeadL .switch{display:flex;width:100%}
+.aHeadL .switch button{flex:1;justify-content:center}
+.aHeadR{grid-column:2;grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:20px;min-width:0}
+.a .aLeft{grid-column:1;grid-row:2}
+.a .aRight{grid-column:2;grid-row:2;position:static}
+.aBar{display:none}
+.stage{position:relative;border-radius:6px;overflow:hidden}
+.edge{position:absolute;z-index:2;top:0;bottom:0;width:min(18%,140px);display:flex;align-items:center;color:#F4EDE0;opacity:0;transition:opacity .3s ease,background .3s ease;cursor:pointer}
+.edge[data-side="l"]{left:0;justify-content:flex-start;padding-left:14px !important;background:linear-gradient(90deg,rgba(10,22,18,.32),rgba(10,22,18,0))}
+.edge[data-side="r"]{right:0;justify-content:flex-end;padding-right:14px !important;background:linear-gradient(270deg,rgba(10,22,18,.32),rgba(10,22,18,0))}
+.edge svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.stage:hover .edge,.lbStage .edge,.edge:focus-visible{opacity:1}
+.edge:focus-visible{outline:2px solid #7FB596 !important;outline-offset:-4px}
+.expand{position:absolute;z-index:3;top:12px;right:12px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#F4EDE0;background:rgba(19,38,31,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(244,237,224,.45) !important;opacity:.85;transition:opacity .3s ease,background .3s ease}
+.expand:hover,.expand:focus-visible{opacity:1;background:rgba(19,38,31,.75)}
+.expand:focus-visible{outline:2px solid #7FB596 !important;outline-offset:2px}
+.expand svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none){.edge{opacity:1;width:22%}.edge svg{width:28px;height:28px}}
+.lb{position:fixed;inset:0;z-index:90;background:#0E1C17;display:grid;grid-template-rows:minmax(0,1fr) auto;animation:xfade .3s ease both;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif}
+.lbStage{position:relative;min-height:0;touch-action:pan-y}
+.lbPic{position:absolute;inset:0;background:transparent}
+.lbPic img{object-fit:contain}
+.lbStage .edge{width:min(22%,220px);background:none}
+.lbStage .edge svg{width:44px;height:44px}
+.lbBar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px clamp(16px,3vw,40px) 18px;color:#F4EDE0}
+.lbBar .meta{color:#A8B7AF}
+.lbBar .icon path:not([class]){stroke:#F4EDE0}
+.lbCount{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;color:#E3D3B2;font-variant-numeric:tabular-nums}
+.lbClose{position:absolute;z-index:3;top:14px;right:14px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#F4EDE0;border:1px solid rgba(244,237,224,.45) !important;background:rgba(244,237,224,.06)}
+.lbClose:hover{background:rgba(244,237,224,.16)}
+.lbClose:focus-visible{outline:2px solid #7FB596 !important;outline-offset:2px}
+.lbClose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.aSlide .stage img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media (max-width:980px){.a{grid-template-columns:1fr}.aHeadL{grid-column:1;grid-row:1}.aHeadR{grid-column:1;grid-row:2}.a .aLeft{grid-column:1;grid-row:3}.a .aRight{grid-column:1;grid-row:4}}
+.lb:focus{outline:none}
+
+/* ==== A, round 6 (admin 12-03: "make this section bigger … take more space right and left"): near full-bleed on desktop,
+   plan 44 % / picture 56 %, the picture ~70 % of the screen's height, everything a size up; the room list fills the
+   column so both columns end level. Phones unchanged. ==== */
+@media (min-width:981px){
+ .a{width:min(96vw,2200px);margin-inline:calc(50% - min(48vw,1100px));grid-template-columns:minmax(0,44fr) minmax(0,56fr);column-gap:clamp(24px,2.2vw,44px);row-gap:18px;margin-top:20px;align-items:stretch}
+ .a .aLeft{display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px;align-content:stretch}
+ .a .aIndex{grid-auto-rows:minmax(0,1fr);align-content:stretch;column-gap:28px}
+ .a .aIndex li{display:flex}
+ .a .aIndex button{grid-template-columns:26px minmax(0,1fr) auto;gap:12px;padding:0 !important;min-height:46px;height:100%}
+ .a .aIndex span{font-size:13px;letter-spacing:.13em}
+ .a .aIndex small{font-size:12px}
+ .a .aPic{aspect-ratio:auto;height:min(72vh,calc((min(96vw,2200px) * .56) * .8));height:min(72svh,calc((min(96vw,2200px) * .56) * .8));max-height:none;border-radius:8px}
+ .a .stage{border-radius:8px}
+ .a .switch{padding:5px}
+ .a .switch button{padding:13px 24px !important}
+ .a .switch button span{font-size:14px}
+ .a .switch button small{font-size:12px}
+ .aHeadR .name{font-size:clamp(18px,1.5vw,24px)}
+ .aHeadR .meta{font-size:12px}
+ .aHeadR .arrows button{width:54px;height:54px}
+ .aHeadR .arrows svg{width:22px;height:22px}
+ .a .expand{width:50px;height:50px;top:16px;right:16px}
+ .a .expand svg{width:21px;height:21px}
+ .a .edge svg{width:42px;height:42px}
+}
+@media (min-width:981px){.a .aIndex button svg{width:24px;height:24px}}
+
+/* ==== A, round 7 (admin 12-03: "too big, make it smaller"): halfway — 85vw (max 1800px), the picture ~59vh, the UI ~+10 % ==== */
+@media (min-width:981px){
+ .a{width:min(85vw,1800px);margin-inline:calc(50% - min(42.5vw,900px));column-gap:clamp(22px,2vw,36px);row-gap:16px}
+ .a .aPic{height:min(59vh,calc((min(85vw,1800px) * .56) * .78));height:min(59svh,calc((min(85vw,1800px) * .56) * .78))}
+ .a .aIndex{column-gap:24px}
+ .a .aIndex button{grid-template-columns:24px minmax(0,1fr) auto;gap:11px;min-height:40px}
+ .a .aIndex button svg{width:22px;height:22px}
+ .a .aIndex span{font-size:12px}
+ .a .aIndex small{font-size:11px}
+ .a .switch{padding:4px}
+ .a .switch button{padding:11px 22px !important}
+ .a .switch button span{font-size:13px}
+ .a .switch button small{font-size:11px}
+ .aHeadR .name{font-size:clamp(16px,1.4vw,21px)}
+ .aHeadR .meta{font-size:11px}
+ .aHeadR .arrows button{width:50px;height:50px}
+ .aHeadR .arrows svg{width:21px;height:21px}
+ .a .expand{width:46px;height:46px;top:14px;right:14px}
+ .a .expand svg{width:19px;height:19px}
+ .a .edge svg{width:38px;height:38px}
+}
