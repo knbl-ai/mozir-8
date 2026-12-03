@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Banana Island villa, website hero END frame = Scrolling-1 take1 1080p frame 0217 (H3 camera, lens 24).
+       Horizontal architectural edges (boundary-wall coping, facade base, forecourt planter parapet, office canopy front, staff-wing parapet,
+       front volume parapet rectangle, upper volume parapets), each snapped to frame 0217's own edge and least-squares fitted to its edge
+       pixels (data-rms = residual in px). Draw in data-order. Title zone (top 22%, centre 60%) and button zone (bottom 18%, centre 30%) clear. -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+  <line id="h01" data-order="1" data-kind="wall-coping" data-rms="0.78" x1="1308.1" y1="655.9" x2="1637.8" y2="154.6" />
+  <line id="h02" data-order="2" data-kind="facade-base" data-rms="1.35" x1="1079.8" y1="847.9" x2="1399.5" y2="420.2" />
+  <line id="h03" data-order="3" data-kind="planter" data-rms="0.74" x1="84.3" y1="799.1" x2="670.7" y2="1028.0" />
+  <line id="h04" data-order="4" data-kind="planter" data-rms="1.36" x1="2.3" y1="866.1" x2="111.4" y2="795.4" />
+  <line id="h05" data-order="5" data-kind="planter" data-rms="0.85" x1="766.7" y1="885.0" x2="906.2" y2="733.2" />
+  <line id="h06" data-order="6" data-kind="canopy" data-rms="0.75" x1="391.7" y1="512.6" x2="605.2" y2="573.5" />
+  <line id="h07" data-order="7" data-kind="staff-wing" data-rms="0.66" x1="956.4" y1="885.5" x2="1170.4" y2="609.3" />
+  <line id="h08" data-order="8" data-kind="front-parapet" data-rms="0.66" x1="470.1" y1="314.7" x2="1170.8" y2="480.6" />
+  <line id="h09" data-order="9" data-kind="front-parapet" data-rms="0.84" x1="480.5" y1="325.7" x2="707.4" y2="237.6" />
+  <line id="h10" data-order="10" data-kind="front-parapet" data-rms="0.63" x1="694.3" y1="239.7" x2="946.3" y2="295.2" />
+  <line id="h11" data-order="11" data-kind="front-parapet" data-rms="1.27" x1="1208.7" y1="430.6" x2="1279.0" y2="362.3" />
+  <line id="h12" data-order="12" data-kind="upper-parapet" data-rms="0.49" x1="790.9" y1="292.5" x2="1072.5" y2="352.9" />
+  <line id="h13" data-order="13" data-kind="upper-parapet" data-rms="0.60" x1="989.7" y1="313.7" x2="1277.8" y2="372.4" />
+  <line id="h14" data-order="14" data-kind="upper-parapet" data-rms="0.50" x1="1167.6" y1="244.6" x2="1367.3" y2="274.6" />
+  </g>
+</svg>
