@@ -12,7 +12,7 @@ import v from './villa.module.css';
 type Geo = { drives: { id: string; name: string; min: number }[] };
 const captions = (geo: Geo): Cap[] => [
  { at: [.25, 2.6], html: '<p data-s="eb">Ikoyi · Lagos</p><p data-s="big">On the Lagos Lagoon</p><span data-s="rule"></span><p data-s="line">Banana Island, a man-made island off Ikoyi. The villa’s garden ends at the water.</p>' },
- { at: [3.5, 6.4], html: `<p data-s="eb">From the villa · by car</p><p data-s="big">Lagos, close by</p><span data-s="rule"></span><ul data-s="rows">${geo.drives.map(d => `<li><b>about ${d.min} min</b><i>${d.name}</i></li>`).join('')}</ul><p data-s="note">Free-flow times on OpenStreetMap roads</p>` },
+ { at: [3.5, 6.4], html: `<p data-s="eb">From the villa · by car</p><p data-s="big">Lagos, close by</p><span data-s="rule"></span><ul data-s="rows">${geo.drives.map(d => `<li><b>${d.name}</b><i>about ${d.min} min</i></li>`).join('')}</ul><p data-s="note">Free-flow times on OpenStreetMap roads</p>` },
 ];
 
 export default function LocationMap({ top }: { top: Tone }) {

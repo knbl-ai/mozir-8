@@ -757,3 +757,6 @@
 /* + the end-frame hold (Hero.tsx holdPx: 110vh, phones 90vh) */
 .heroStage{height:1010vh}
 @media (max-width:760px){.heroStage{height:790vh}}
+
+/* the drive list (admin 12-03): the place as the big line, the minutes small below; one line each on desktop */
+@media (min-width:1100px){.mapStory{width:min(500px,36vw)}.mapStory [data-s="rows"] b{white-space:nowrap;font-size:clamp(15px,1.2vw,19px)}}
