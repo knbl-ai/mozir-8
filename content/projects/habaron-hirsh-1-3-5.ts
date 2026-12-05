@@ -10,7 +10,7 @@ export const BASE = '/projects/habaron-hirsh-1-3-5';
 // The hero is the photoreal aerial (stills/aerial); each building's exact outline in it is a SAM 3 mask (fal, box-prompted,
 // nearer buildings win where they overlap): m{n}.png for the highlight, ids.png (B1 red, B3 green, B5 blue, half size) for
 // pointing at one.
-export const HERO = { image: `${BASE}/hero3/hero.webp`, data: `${BASE}/hero3/hero.json`, mask: (n: number) => `${BASE}/hero3/m${n}.png`, ids: `${BASE}/hero3/ids.png` };
+export const HERO = { image: `${BASE}/hero4/hero.webp`, data: `${BASE}/hero4/hero.json`, mask: (n: number) => `${BASE}/hero4/m${n}.png`, ids: `${BASE}/hero4/ids.png` };
 export const RING = { data: `${BASE}/ring-hq/frames.json`, video: `${BASE}/ring-hq/ring.mp4`, dir: `${BASE}/ring-hq` };
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
