@@ -17,7 +17,7 @@
      "area": null,
      "icon": "door",
      "images": [
-      "s1-forecourt-r3b"
+      "s1-forecourt-facade-v3"
      ],
      "rect": [
       197.3,
@@ -274,7 +274,7 @@
      "area": "75.4 m²",
      "icon": "car",
      "images": [
-      "x-s0-start-cars"
+      "x-s0-start-cars-v3b"
      ],
      "rect": [
       15.9,

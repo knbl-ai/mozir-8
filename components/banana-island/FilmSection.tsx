@@ -2,35 +2,38 @@
 // 2 · The film, on the deep band (Solaire's FilmSection, one cut): the credit and the line on top, the villa in figures, the
 // film in a fine-edged 16:9 frame. Media contract: film/<FILM>.mp4 + film/<FILM>.jpg (poster). A HEAD request decides
 // whether the player or the designed empty frame shows.
-// The final film (12-03): nigeria-film-v1-1080p48 (pipeline/signature/film/nigeria/renders; 1080p, 48 fps, 99.1 s, with sound)
+// The final film, v2 (admin 12-06: the facade re-takes): nigeria-film-v2-1080p48 (pipeline/signature/film/nigeria/renders; 1080p,
+// 48 fps, 100.6 s, with sound): new S15 aerial, S0 drone and S1 (forecourt → charcoal pivot door → hall → slider → pool), S1 1.5 s
+// longer than v1's, so every chapter after it is 1.5 s later. A new file name, so no day-cached v1 is served (v1 stays in the bucket).
 // The poster is the film's opening (admin 12-03: "first frame of video to be thumbnail"): frame 0 is black (fade from black
 // to 0.44 s, the title card building until ~1 s), so it is the frame at 1.0 s, the S15 aerial with the full title card:
-// film/nigeria-film-v1-1080p48-first.jpg (ffmpeg -ss 1.0 -frames:v 1 -q:v 2). Chapters: CHAPTERS below.
+// film/nigeria-film-v2-1080p48-first.jpg (ffmpeg -ss 1.0 -frames:v 1 -q:v 2). Chapters: CHAPTERS below.
 import { useEffect, useRef, useState } from 'react';
 import { FACTS, MEDIA, PROJECT } from './content';
 import { Slot } from './Parts';
 import { Icon, Motif, Stitch } from './Brand';
 import v from './villa.module.css';
 
-const FILM = 'film/nigeria-film-v1-1080p48';
-const DUR = 99.12;   // the film's length (index.html #root)
+const FILM = 'film/nigeria-film-v2-1080p48';
+const DUR = 100.62;   // the film's length (index.html #root)
 // Chapters under the film (admin 12-03: "icons under video similar to oystra and solaire + navigate in timeline"; the
 // pattern is Oystra's FilmSection .fsChapters). Times are the shot starts of pipeline/signature/film/nigeria/index.html;
 // names are the film's own on-screen labels (compositions/motion.html .nm) where one exists ("Arrival" has none: the title
 // card and the drone to the carport). [start s, name, icon]
 const CHAPTERS: [number, string, string][] = [
  [0, 'Arrival', 'car'],                       // opening title + S0 drone, "Parking"
- [8.04, '1st floor', 'floor1'],               // S1 forecourt → front door → hall along the patio
- [18.0, 'The pool terrace', 'pool'],          // S1's pool deck (label at 18.46) + S8 "On the Lagos Lagoon"
- [27.58, 'Family living', 'sofa'],            // S2 family wing, past the kitchens
- [35.0, 'Cinema', 'screen'],                  // S2 cinema (label at 35.19)
- [41.62, 'Dining room', 'dining'],            // dining still + S3 "Living room" with the piano
- [48.62, 'Guest bedroom', 'bed'],             // S4 "Ante room" → "Guest bedroom"
- [59.62, 'Office', 'desk'],                   // the office still
- [62.62, 'Up to the 2nd floor', 'stairs'],    // the floor change + S5 stairs, landing, "The lagoon, from the terrace"
- [77.62, 'Master bedroom', 'bed'],            // S11
- [85.12, 'Gym', 'gym'],                       // S6 "Gym", S7 "Family lounge"
- [91.12, 'Evenings by the water', 'sun'],     // S17 to the end card
+ [8.04, '1st floor', 'floor1'],               // S1 forecourt → front door (opens ~13.3 s) → hall → dining → slider (~20 s)
+ [22.0, 'The pool terrace', 'pool'],          // v2: S1 steps out onto the pool deck (label at 22.50) + S8 "On the Lagos Lagoon"
+ [29.08, 'Family living', 'sofa'],            // S2 family wing, past the kitchens
+ [36.5, 'Cinema', 'screen'],                  // S2 cinema (label at 36.92)
+ [43.12, 'Dining room', 'dining'],            // S16 dining + "Living room" with the piano
+ [50.12, 'Guest bedroom', 'bed'],             // S4 "Ante room" → "Guest bedroom"
+ [61.12, 'Office', 'desk'],                   // the office clip
+ [64.12, 'Up to the 2nd floor', 'stairs'],    // the floor change + S5 stairs, landing, "The lagoon, from the terrace"
+ [79.12, 'Master bedroom', 'bed'],            // S11
+ [86.62, 'Gym', 'gym'],                       // S6 "Gym", S7 "Family lounge"
+ [92.62, 'Evenings by the water', 'sun'],     // S17 to the end card
+ // (v2, 12-06: every time after S1's start is v1's + 1.5 s, except the pool terrace: v1 18.0 → 22.0, where the new S1 reaches the deck)
 ];
 // Under the chapters, Oystra's two lists (FilmSection .fsPanels: "For residents" / "The homes"): a line icon, a title, a
 // small caps line, hairlines between. Figures only from the sheets as the film shows them (build_motion.py labels and
@@ -40,14 +43,15 @@ const CHAPTERS: [number, string, string][] = [
 // explorer has the rooms). Sources: A101 / A102 sheet titles ("CONCEPTUAL GROUND FLOOR PLAN- 620 M2", "CONCEPTUAL FIRST FLOOR
 // PLAN- 480 M2"; the page calls them 1st and 2nd floor), A101 "540 M2 Outdoor area" and pool 1600 × 500; apartment.yaml (the
 // plot's east end borders the Lagos Lagoon); bedrooms counted in plan.json: guest bedroom (1st floor) + two master bedrooms
-// 41.7 and 42.9 m² + bedrooms 1 and 2 (2nd floor) = 5; the staff quarters (BQ) are not counted. Times: the film's chapters.
+// 41.7 and 42.9 m² + bedrooms 1 and 2 (2nd floor) = 5; the staff quarters (BQ) are not counted. Times: the film's chapters
+// (film v2: the S8 lagoon shot starts at 26.04 s).
 const GROUNDS: [string, string, string, number | null][] = [
- ['lagoon', 'On the Lagos Lagoon', 'Banana Island, Lagos · waterfront plot', 24.54],
- ['pool', 'Pool terrace', '540 m² outdoor · pool 16 × 5 m', 18.0],
+ ['lagoon', 'On the Lagos Lagoon', 'Banana Island, Lagos · waterfront plot', 26.04],
+ ['pool', 'Pool terrace', '540 m² outdoor · pool 16 × 5 m', 22.0],
 ];
 const HOUSE: [string, string, string, number | null][] = [
- ['floors', 'Two floors', '1st floor 620 m² · 2nd floor 480 m²', 62.62],
- ['bed', 'Five bedrooms', 'Two master suites with private terraces', 77.62],
+ ['floors', 'Two floors', '1st floor 620 m² · 2nd floor 480 m²', 64.12],
+ ['bed', 'Five bedrooms', 'Two master suites with private terraces', 79.12],
 ];
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
