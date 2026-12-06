@@ -1,7 +1,7 @@
 'use client';
 // Banana Island Villa (Lagos, RESID-51): a Signature project page on Solaire's anatomy. STRUCTURE (admin 2026-12-03).
 // Top to bottom:
-//   1 hero (drone photograph, name, place) · 2 film (final cut, nigeria-film-v1-1080p48) · (Scrolling-1 placeholder removed 12-03) ·
+//   1 hero (drone photograph, name, place) · 2 film (final cut, nigeria-film-v2-1080p48 since 12-06; v1 before) · (Scrolling-1 placeholder removed 12-03) ·
 //   Scrolling-2 (the flight into the master suite) ·
 //   4 floor plan explorer (1st / 2nd floor, hover a room → its pictures) ·
 //   5 location map story (Banana Island → Lagos drives) · Scrolling-3 (the pool terrace, empty → furnished, with the downloads + enquiry cards over it) · footer.
