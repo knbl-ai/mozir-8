@@ -73,16 +73,14 @@ export const isPenthouse = (u: Unit) => u.floor === 7;
 // checked against the image and the sales plan; no production words, no invented views, orientation or specs.
 export type Still = { src: string; label: L; desc?: L };
 type Cap = [title: string, titleHe: string, desc: string, descHe: string];
-// Images re-edited with the light grey metal-bar balcony rail (Hadar, 2026-12-01: C1 rail, no glass rails anywhere): '-r3' copies.
-const RAIL_R3 = new Set(['c1/view-01', 'c1/view-02', 'c1/balcony-r2', 'c1/view-05', 'f/view-01', 'f/view-02', 'f/view-03', 'f/view-05', 'f/view-07', 'f/view-11',
- 'h/view-01', 'h/view-02', 'h/view-04', 'h/view-05', 'h/view-06', 'h/view-12', 'h/view-14', 'm33-34/view-01', 'm33-34/view-02', 'm33-34/view-03', 'm33-34/view-04']);
-// Living/dining images with lighter, slimmer furniture and the dining chairs tucked in (Hadar, 2026-12-01, all apartments): '-r4' files.
-const SLIM_R4: Record<string, string> = { 'b1/dining-r2': 'dining-r4', 'b1/living-r2': 'living-r4', 'b1/living-sofa-r2': 'living-sofa-r4', 'b1/view-05': 'view-05-r4', 'c1/view-01': 'view-01-r4', 'c1/view-02': 'view-02-r4', 'c1/view-03': 'view-03-r4', 'c1/view-05': 'view-05-r4', 'e/balcony-r2': 'balcony-r4', 'e/living-r2': 'living-r4', 'f/view-01': 'view-01-r4', 'f/view-02': 'view-02-r4', 'f/view-03': 'view-03-r4', 'f/view-04': 'view-04-r4', 'f/view-05': 'view-05-r4', 'f/view-06': 'view-06-r4', 'h/view-01': 'view-01-r4', 'h/view-02': 'view-02-r4', 'h/view-03': 'view-03-r4', 'm33-34/view-03': 'view-03-r4' };
-const r3 = (dir: string, name: string) => { const k = `${dir.split('/media/')[1]}/${name}`; return SLIM_R4[k] ?? (RAIL_R3.has(k) ? `${name}-r3` : name); };
+// Living/dining images of apartment 28 (type E) with lighter, slimmer furniture (Hadar, 2026-12-01): '-r4' files.
+const SLIM_R4: Record<string, string> = { 'e/balcony-r2': 'balcony-r4', 'e/living-r2': 'living-r4' };
+const r3 = (dir: string, name: string) => SLIM_R4[`${dir.split('/media/')[1]}/${name}`] ?? name;
 const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${r3(dir, name)}.webp`, label: { en, he }, desc: { en: d, he: dh } });
-// The client set of interior views (review page "Interior views", 2026-11-30): view-01… in walkthrough order, arrival first.
+// Sandra's client sets of interior views (RESID-45, 2026-12-06; the photographer's shot map, metal-bar balcony rails):
+// view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
-const C1_DIR = `${BASE}/media/c1`, B1_DIR = `${BASE}/media/b1`, F_DIR = `${BASE}/media/f`, H_DIR = `${BASE}/media/h`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -95,29 +93,28 @@ const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
-  film: { src: `${C1_DIR}/film-480p.mp4`, poster: `${C1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/c1-r5.glb`, modelPoster: `${BASE}/media/models/c1-r5-poster.webp`,
-  source: shown('apartment 36', 1), stills: [
-  still(C1_DIR, 'view-01', ['Living and dining', 'סלון ופינת אוכל', 'One open, bright space for family dinners and evenings on the sofa.', 'חלל פתוח ומואר אחד לארוחות משפחתיות ולערבים על הספה.']),
-  still(C1_DIR, 'view-02', ['Dining area', 'פינת אוכל', 'A table for eight by the corner windows, with daylight on two sides.', 'שולחן לשמונה ליד חלונות הפינה, עם אור יום משני צדדים.']),
-  still(C1_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'The living room opens wide to the balcony, a place for morning coffee and evenings outside.', 'הסלון נפתח לרווחה אל המרפסת, מקום לקפה של בוקר ולערבים בחוץ.']),
-  still(C1_DIR, 'view-03', ['Living room and hallway', 'הסלון והמסדרון', 'A calm living room, with the bedrooms set apart down the hallway.', 'סלון רגוע, וחדרי השינה מופרדים בהמשך המסדרון.']),
-  still(C1_DIR, 'view-04', ['Kitchen', 'מטבח', 'A light kitchen open to the living area, so whoever cooks stays part of the conversation.', 'מטבח בהיר הפתוח לאזור המגורים, כך שמי שמבשל נשאר חלק מהשיחה.']),
-  still(C1_DIR, 'view-05', ['Living room', 'סלון', 'A cosy corner for reading or a film, in the light from the windows.', 'פינה נעימה לקריאה או לסרט, באור שמגיע מהחלונות.']),
-  still(C1_DIR, 'view-06', ['Bedroom', 'חדר שינה', 'A bright bedroom with room to sleep, study or work from home.', 'חדר שינה מואר עם מקום לשינה, ללימודים או לעבודה מהבית.']),
-  still(C1_DIR, 'view-10', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room doubles as a quiet third bedroom.', 'הממ״ד משמש גם כחדר שינה שלישי ושקט.']),
-  still(C1_DIR, 'view-11', ['Parents’ suite', 'סוויטת הורים', 'A private retreat for the parents, with its own bathroom.', 'פינה פרטית להורים, עם חדר רחצה משלה.'])] },
+  film: { src: `${BASE}/media/c1/film-480p.mp4`, poster: `${BASE}/media/c1/film-poster.webp` }, model: `${BASE}/media/models/c1-r5.glb`, modelPoster: `${BASE}/media/models/c1-r5-poster.webp`,
+  source: shown('apartment 36', 1), stills: views(C1_DIR, [
+   ['Dining area', 'פינת אוכל', 'A long table by the tall windows, with the balcony just outside.', 'שולחן ארוך ליד החלונות הגבוהים, והמרפסת ממש בחוץ.'],
+   ['Living room and hallway', 'הסלון והמסדרון', 'A calm living room, with the bedrooms set apart down the hallway.', 'סלון רגוע, וחדרי השינה מופרדים בהמשך המסדרון.'],
+   ['Kitchen', 'מטבח', 'A light kitchen open to the living area, so whoever cooks stays part of the conversation.', 'מטבח בהיר הפתוח לאזור המגורים, כך שמי שמבשל נשאר חלק מהשיחה.'],
+   ['Bedroom', 'חדר שינה', 'A bright bedroom with room to sleep, study or work from home.', 'חדר שינה מואר עם מקום לשינה, ללימודים או לעבודה מהבית.'],
+   ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath under the window.', 'חדר רחצה משפחתי עם אמבטיה מתחת לחלון.'],
+   ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room doubles as a quiet third bedroom.', 'הממ״ד משמש גם כחדר שינה שלישי ושקט.'],
+   ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'Room for a bed and a desk by the window, for a child or for guests.', 'מקום למיטה ולשולחן כתיבה ליד החלון, לילד או לאורחים.'],
+   ['Parents’ suite', 'סוויטת הורים', 'A private retreat for the parents, with its own bathroom.', 'פינה פרטית להורים, עם חדר רחצה משלה.']]) },
  B1: { area: 62, outdoorArea: 9.7, outdoor: balcony, plan: `${PLANS}/B1.webp`,
-  film: { src: `${B1_DIR}/film-480p.mp4`, poster: `${B1_DIR}/film-poster.webp` }, model: `${BASE}/media/models/b1-r1.glb`, modelPoster: `${BASE}/media/models/b1-r1-poster.webp`,
-  source: shown('apartment 20', 3), stills: [
-  still(B1_DIR, 'living-r2', ['Living and dining', 'סלון ופינת אוכל', 'An open living and dining space that flows straight out to the balcony.', 'חלל מגורים ואוכל פתוח שממשיך ישר אל המרפסת.']),
-  still(B1_DIR, 'dining-r2', ['Dining by the balcony', 'פינת אוכל ליד המרפסת', 'Meals by the open slider, one step from the balcony.', 'ארוחות ליד דלת ההזזה הפתוחה, צעד אחד מהמרפסת.']),
-  still(B1_DIR, 'kitchen-r2', ['Kitchen', 'מטבח', 'A bright kitchen with its own door to the balcony, so breakfast can move outside.', 'מטבח מואר עם יציאה משלו למרפסת, כך שארוחת הבוקר יכולה לעבור החוצה.']),
-  still(B1_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'A long balcony across the whole home, for meals and evenings outdoors.', 'מרפסת ארוכה לכל אורך הדירה, לארוחות ולערבים בחוץ.']),
-  still(B1_DIR, 'view-05', ['Dining and living', 'פינת אוכל וסלון', 'Dinner and the sofa in one shared space, so the family stays together.', 'ארוחת הערב והספה בחלל משותף אחד, כך שהמשפחה נשארת יחד.']),
-  still(B1_DIR, 'living-sofa-r2', ['Living room', 'סלון', 'A relaxed living room with the balcony always in view.', 'סלון נינוח שהמרפסת תמיד נראית ממנו.']),
-  still(B1_DIR, 'view-08', ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'A children’s room with a desk for homework by the window.', 'חדר ילדים עם שולחן לשיעורי בית ליד החלון.']),
-  still(B1_DIR, 'view-09', ['Children’s room', 'חדר הילדים', 'Storage along one wall leaves the floor free for play.', 'אחסון לאורך קיר אחד משאיר את הרצפה פנויה למשחק.']),
-  still(B1_DIR, 'view-11', ['Parents’ suite', 'סוויטת הורים', 'The parents’ own corner, with a private bathroom and plenty of light.', 'הפינה של ההורים, עם חדר רחצה פרטי והרבה אור.'])] },
+  film: { src: `${BASE}/media/b1/film-480p.mp4`, poster: `${BASE}/media/b1/film-poster.webp` }, model: `${BASE}/media/models/b1-r1.glb`, modelPoster: `${BASE}/media/models/b1-r1-poster.webp`,
+  source: shown('apartment 20', 3), stills: views(B1_DIR, [
+   ['Living and dining', 'סלון ופינת אוכל', 'An open living and dining space that flows straight out to the balcony.', 'חלל מגורים ואוכל פתוח שממשיך ישר אל המרפסת.'],
+   ['Dining by the balcony', 'פינת אוכל ליד המרפסת', 'Meals by the open slider, one step from the balcony.', 'ארוחות ליד דלת ההזזה הפתוחה, צעד אחד מהמרפסת.'],
+   ['Kitchen', 'מטבח', 'A bright kitchen with its own door to the balcony, so breakfast can move outside.', 'מטבח מואר עם יציאה משלו למרפסת, כך שארוחת הבוקר יכולה לעבור החוצה.'],
+   ['Balcony', 'מרפסת', 'A long balcony across the whole home, with room for armchairs and evenings outdoors.', 'מרפסת ארוכה לכל אורך הדירה, עם מקום לכורסאות ולערבים בחוץ.'],
+   ['Dining and living', 'פינת אוכל וסלון', 'Dinner and the sofa in one shared space, so the family stays together.', 'ארוחת הערב והספה בחלל משותף אחד, כך שהמשפחה נשארת יחד.'],
+   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'A children’s room with a desk for homework by the window.', 'חדר ילדים עם שולחן לשיעורי בית ליד החלון.'],
+   ['Children’s room', 'חדר הילדים', 'Storage along one wall leaves the floor free for play.', 'אחסון לאורך קיר אחד משאיר את הרצפה פנויה למשחק.'],
+   ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath, easy for children’s bath time.', 'חדר רחצה משפחתי עם אמבטיה, נוח לשעת הרחצה של הילדים.'],
+   ['Parents’ suite', 'סוויטת הורים', 'The parents’ own corner, with a private bathroom and plenty of light.', 'הפינה של ההורים, עם חדר רחצה פרטי והרבה אור.']]) },
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
   film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
@@ -130,47 +127,47 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(E_DIR, 'v-safe', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A quiet study that also hosts overnight guests.', 'חדר עבודה שקט שמארח גם אורחים ללילה.']),
   still(E_DIR, 'v-bath', ['Bathroom', 'חדר רחצה', 'A family bathroom with a bath for slow evenings, and the laundry close at hand.', 'חדר רחצה משפחתי עם אמבטיה לערבים רגועים, והכביסה בהישג יד.'])] },
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
-  source: shown('apartment 27', 1), stills: views(F_DIR, [
+  source: shown('apartment 33', 1), stills: views(F_DIR, [
    ['Living and dining', 'סלון ופינת אוכל', 'A wide, light-filled space for family life, from breakfast to evening.', 'חלל רחב ומואר לחיי המשפחה, מארוחת הבוקר ועד הערב.'],
-   ['Dining area', 'פינת אוכל', 'A long table by the balcony doors, made for big family meals and guests.', 'שולחן ארוך ליד דלתות המרפסת, לארוחות משפחתיות גדולות ולאורחים.'],
-   ['Living room', 'סלון', 'Movie nights on the sofa while dinner is on the go in the kitchen.', 'ערב סרט על הספה בזמן שארוחת הערב מתבשלת במטבח.'],
+   ['Living room', 'סלון', 'Movie nights on the sofa, with the dining table and the balcony close by.', 'ערב סרט על הספה, עם פינת האוכל והמרפסת בהישג יד.'],
    ['Living room and kitchen', 'הסלון והמטבח', 'From the sofa you stay connected to the kitchen and the table.', 'מהספה נשארים מחוברים למטבח ולשולחן.'],
-   ['Balcony', 'מרפסת', 'A balcony along the living and dining area, easy to take meals outside.', 'מרפסת לאורך הסלון ופינת האוכל, קל להוציא את הארוחה החוצה.'],
+   ['Balcony', 'מרפסת', 'A balcony along the living and dining area, for coffee and evenings outside.', 'מרפסת לאורך הסלון ופינת האוכל, לקפה ולערבים בחוץ.'],
    ['Kitchen and dining', 'מטבח ופינת אוכל', 'The kitchen sits alongside the dining area, keeping cooking and meals close together.', 'המטבח צמוד לפינת האוכל, כך שהבישול והארוחות קרובים זה לזה.'],
-   ['Kitchen', 'מטבח', 'Generous worktops for cooking together, with daylight from the window.', 'משטחי עבודה נדיבים לבישול משותף, עם אור יום מהחלון.'],
    ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A home office that turns into a guest room when needed.', 'משרד ביתי שהופך לחדר אורחים כשצריך.'],
-   ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath and natural light.', 'חדר רחצה משפחתי עם אמבטיה ואור טבעי.'],
    ['Bedroom', 'חדר שינה', 'A calm bedroom with plenty of storage and a tall window.', 'חדר שינה שקט עם הרבה מקום אחסון וחלון גבוה.'],
-   ['Parents’ suite', 'סוויטת הורים', 'A private suite for the parents, with the bathroom right beside the bed.', 'סוויטה פרטית להורים, עם חדר הרחצה ממש ליד המיטה.'],
-   ['En-suite bathroom', 'חדר רחצה צמוד', 'A walk-in shower to start the day, just off the bedroom.', 'מקלחון לפתיחת היום, צמוד לחדר השינה.']]) },
+   ['Parents’ suite', 'סוויטת הורים', 'A private suite for the parents, with the bathroom right beside the bed.', 'סוויטה פרטית להורים, עם חדר הרחצה ממש ליד המיטה.']]) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
   source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
-   ['Living room', 'סלון', 'A light-filled living room with windows on two sides.', 'סלון מוצף אור עם חלונות בשני צדדים.'],
+   ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.'],
    ['Living room and terrace', 'הסלון והמרפסת', 'Open the sliding doors and the living room becomes one with the roof terrace.', 'פותחים את דלתות ההזזה, והסלון ומרפסת הגג הופכים לחלל אחד.'],
+   ['Living room', 'סלון', 'A light-filled living room with windows on two sides.', 'סלון מוצף אור עם חלונות בשני צדדים.'],
+   ['Living room', 'סלון', 'Two sofas facing the big windows, with the roof terrace just outside.', 'שתי ספות מול החלונות הגדולים, ומרפסת הגג ממש בחוץ.'],
    ['Dining area', 'פינת אוכל', 'A long table for hosting, between the kitchen and the sofa.', 'שולחן ארוך לאירוח, בין המטבח לספה.'],
    ['The large roof terrace', 'מרפסת הגג הגדולה', 'Room for dinners outside and lazy afternoons in the seating area.', 'מקום לארוחות ערב בחוץ ולאחר צהריים רגוע בפינת הישיבה.'],
    ['Terrace under the pergola', 'המרפסת מתחת לפרגולה', 'Shaded meals under the pergola, right outside the living room.', 'ארוחות בצל הפרגולה, ממש מחוץ לסלון.'],
    ['Main bedroom', 'חדר השינה הראשי', 'Wake up and step straight out onto the terrace.', 'מתעוררים ויוצאים ישר אל המרפסת.'],
-   ['Main bedroom storage', 'אחסון בחדר השינה הראשי', 'A full wall of wardrobes keeps the bedroom calm and uncluttered.', 'קיר ארונות שלם שומר על חדר שינה רגוע ומסודר.'],
-   ['Study', 'חדר עבודה', 'A quiet room for work or reading that welcomes guests overnight.', 'חדר שקט לעבודה או לקריאה, שמארח גם אורחים ללילה.'],
+   ['Main bedroom', 'חדר השינה הראשי', 'A full wall of wardrobes keeps the bedroom calm and uncluttered.', 'קיר ארונות שלם שומר על חדר שינה רגוע ומסודר.'],
+   ['Reading room', 'חדר קריאה', 'A quiet room for work or reading that welcomes guests overnight.', 'חדר שקט לעבודה או לקריאה, שמארח גם אורחים ללילה.'],
    ['Study desk', 'פינת העבודה', 'A desk by the window for focused work in daylight.', 'שולחן ליד החלון לעבודה מרוכזת באור יום.'],
    ['Guest bedroom', 'חדר אורחים', 'Guests get their own door to the terrace.', 'לאורחים דלת משלהם אל המרפסת.'],
    ['Guest bedroom', 'חדר אורחים', 'A comfortable room for guests or a grown child.', 'חדר נוח לאורחים או לילד בוגר.'],
    ['The second roof terrace', 'מרפסת הגג השנייה', 'A second, quieter terrace for coffee on the other side of the home.', 'מרפסת שנייה ושקטה יותר לקפה בצד השני של הבית.'],
-   ['Bathroom', 'חדר רחצה', 'A bath to unwind at the end of the day.', 'אמבטיה להירגע בסוף היום.'],
-   ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.']]) },
+   ['Bathroom', 'חדר רחצה', 'A bath to unwind at the end of the day.', 'אמבטיה להירגע בסוף היום.']]) },
 };
 // Homes shown with their own images instead of their type's: the architect's proposed merge of apartments 33 + 34 in
 // building 3, floor 5 (sheet 'מצב מוצע לאיחוד דירות'; box apt33-34). Not a standard type, so it is named as the merge.
 // Balconies ≈ 2 × 7.8 × 1.37 m (the sheet gives no balcony area).
 const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor: { en: 'Two balconies', he: 'שתי מרפסות' }, plan: `${PLANS}/M33-34.webp`,
  source: { en: 'The images show the architect’s proposal to join apartments 33 and 34 into one 7-room home', he: 'ההדמיות מציגות את הצעת האדריכל לאיחוד דירות 33 ו־34 לדירת 7 חדרים' },
- stills: views(`${BASE}/media/m33-34`, [
+ stills: views(`${BASE}/media/m33-34/s6`, [
   ['Kitchen', 'מטבח', 'A family kitchen with seats at the island and the balcony right outside.', 'מטבח משפחתי עם מקומות ישיבה ליד האי והמרפסת ממש בחוץ.'],
-  ['Kitchen and hallway', 'המטבח והמסדרון', 'The bedrooms sit in their own wing, away from the busy kitchen.', 'חדרי השינה באגף משלהם, הרחק מהמטבח הפעיל.'],
   ['Living room', 'סלון', 'A relaxed living room at the end of one long, open space.', 'סלון נינוח בקצה חלל פתוח אחד וארוך.'],
+  ['Dining area', 'פינת אוכל', 'A table for eight between the two balcony doors, for big family meals.', 'שולחן לשמונה בין שתי היציאות למרפסת, לארוחות משפחתיות גדולות.'],
   ['Balcony', 'מרפסת', 'Two balconies along the whole living space, for meals and evenings outside.', 'שתי מרפסות לאורך כל חלל המגורים, לארוחות ולערבים בחוץ.'],
+  ['Balcony', 'מרפסת', 'A place to step out for fresh air, a coffee or a phone call.', 'מקום לצאת לאוויר צח, לקפה או לשיחת טלפון.'],
+  ['Balcony', 'מרפסת', 'Armchairs along the balcony, right outside the dining area.', 'כורסאות לאורך המרפסת, ממש מחוץ לפינת האוכל.'],
   ['Parents’ suite', 'סוויטת הורים', 'A parents’ suite with its own dressing room and bathroom, apart from the children’s wing.', 'סוויטת הורים עם חדר ארונות וחדר רחצה משלה, בנפרד מאגף הילדים.'],
+  ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A quiet study with plenty of storage and a desk by the window.', 'חדר עבודה שקט עם הרבה מקום אחסון ושולחן ליד החלון.'],
   ['Third bedroom', 'חדר שינה שלישי', 'A bedroom with its own shower room, good for a teenager or guests.', 'חדר שינה עם חדר מקלחת משלו, מתאים לנער או לאורחים.'],
   ['Children’s room', 'חדר ילדים', 'A bright children’s room with a desk for homework.', 'חדר ילדים מואר עם שולחן לשיעורי בית.'],
   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
