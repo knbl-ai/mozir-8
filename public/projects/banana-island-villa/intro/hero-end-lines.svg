@@ -1,17 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <!-- Banana Island villa, website hero END frame = Scrolling-1 take1 1080p frame 0217 (H3 camera, lens 24).
-       Horizontal architectural edges snapped to frame 0217 (residual 0.5-1.4 px). Lines meeting at a real corner end exactly at their
-       intersection; corner chains are single polylines (front volume parapet, forecourt planter). Draw in data-order.
-       Title zone (top 22%, centre 60%) and button zone (bottom 18%, centre 30%) kept clear. -->
+  <!-- Banana Island villa, website hero END frame = Scrolling-1.facade.v2.take1 1080p frame 0217 (the new facade).
+       Architectural edges detected on frame 0217 itself (LSD seeds, snapped + least-squares fitted to its edge pixels): boundary-wall
+       copings, the breeze-block screen's corner and top edge, the entrance roof's west edge, the white block's west and front edges, the roof's
+       back edge, the two light-well rims, the middle and rear parapets. Corners are exact intersections; nothing crosses.
+       Draw in data-order. Title zone (top 22%, centre 60%) and button zone (bottom 18%, centre 30%) kept clear. -->
   <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <line id="h01" data-order="1" data-kind="wall-coping" x1="1308.1" y1="655.9" x2="1637.8" y2="154.6" />
-  <line id="h02" data-order="2" data-kind="facade-base" x1="1079.8" y1="847.9" x2="1399.5" y2="420.2" />
-  <polyline id="h03" data-order="3" data-kind="planter" points="2.3,866.1 97.6,804.3 644.6,1017.8" />
-  <line id="h04" data-order="4" data-kind="planter" x1="766.7" y1="885.0" x2="906.2" y2="733.2" />
-  <line id="h05" data-order="5" data-kind="canopy" x1="391.7" y1="512.6" x2="605.2" y2="573.5" />
-  <line id="h06" data-order="6" data-kind="staff-wing" x1="956.4" y1="885.5" x2="1170.4" y2="609.3" />
-  <polyline id="h07" data-order="7" data-kind="front-parapet" points="946.3,295.2 699.2,240.8 494.2,320.4 1159.9,478.0 1270.2,370.9 989.7,313.7" />
-  <line id="h08" data-order="8" data-kind="upper-parapet" x1="790.9" y1="292.5" x2="1072.5" y2="352.9" />
-  <line id="h09" data-order="9" data-kind="upper-parapet" x1="1167.6" y1="244.6" x2="1367.3" y2="274.6" />
+  <line id="h01" data-order="1" data-kind="boundary-wall" x1="24.1" y1="721.3" x2="483.8" y2="484.9" />
+  <line id="h02" data-order="2" data-kind="boundary-wall" x1="1215.7" y1="884.6" x2="1356.1" y2="625.8" />
+  <polyline id="h03" data-order="3" data-kind="screen" points="489.2,635.9 481.0,404.5 757.5,273.9" />
+  <line id="h04" data-order="4" data-kind="screen" x1="481.0" y1="404.5" x2="835.4" y2="530.9" />
+  <polyline id="h05" data-order="5" data-kind="white-block" points="942.9,448.4 777.6,575.3 1059.3,682.0" />
+  <line id="h06" data-order="6" data-kind="roof-edge" x1="1018.3" y1="342.4" x2="1289.5" y2="407.9" />
+  <polyline id="h07" data-order="7" data-kind="light-well" points="602.5,436.7 656.7,381.3 732.2,406.1 649.7,452.3 602.5,436.7" />
+  <polyline id="h08" data-order="8" data-kind="light-well" points="764.6,493.6 815.2,430.8 900.8,457.9 826.0,514.0 764.6,493.6" />
+  <line id="h09" data-order="9" data-kind="upper-parapet" x1="1062.9" y1="306.1" x2="1213.8" y2="336.8" />
+  <line id="h10" data-order="10" data-kind="upper-parapet" x1="809.5" y1="241.7" x2="954.5" y2="271.4" />
   </g>
 </svg>

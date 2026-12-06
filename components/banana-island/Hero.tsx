@@ -7,8 +7,9 @@
 // Engine as Scrolling-2/3 (SuiteScroll / PoolScroll): WebP frames on a canvas, eased following, neighbour-frame blend,
 // progressive loading (frame 1 first, then the last, then every 8th, 4th, 2nd, the rest).
 // Media: public/projects/banana-island-villa/intro/manifest.json { frames, dir } + intro/<dir>/0001…NNNN.webp —
-//   now dir "fr" = x910/video/480p/Scrolling-1.v1.take1.mp4 (854 × 480, 24 fps, 217 frames, no end snap).
-//   For the 1080p: export its frames into intro/hd (and intro/md at 1280) and set "dir": "hd" (+ "md": "md") in the manifest.
+//   now dir "v2/hd" (+ "md": "v2/md" at 1280) = x910/video/1080p/Scrolling-1.facade.v2.take1.1080p (the new facade, admin 12-06;
+//   1920 × 1080, 24 fps, 217 frames, no end snap). A new take gets a new folder (v3/…), never the old names: the frames are
+//   cached a day. The old-facade take stays in intro/hd + intro/md.
 // Round 3 (admin 12-03, after Solaire's Opening): the title card sits in the sky of frame 1, above the villa's roofline
 // (~34 % of the height); a centred row of four line icons with short facts draws itself in on load (the actions moved to
 // the end); four captions pop up during the flight, each on its own stretch of scroll, in the frames' calm areas; the
