@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- Banana Island villa, PHONE hero END frame = Scrolling-1.m916.v3.take1 1080p frame 0217 (1080 x 1920, the new facade from above).
+       Edges detected on that frame (LSD seeds, snapped + least-squares fitted to its edge pixels): the east boundary wall copings, the front
+       annex roof, the breeze-block screen corner + top edge, the entrance roof west and back edges, the white block front edge.
+       Corners are exact intersections. Top 38 % (sky, water, end title) and bottom 15 % (credit + actions) kept clear. Draw in data-order. -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <line id="m01" data-order="1" data-kind="boundary-wall" x1="626.0" y1="1627.5" x2="977.7" y2="751.0" />
+  <line id="m02" data-order="2" data-kind="boundary-wall" x1="745.5" y1="1136.2" x2="466.5" y2="1630.1" />
+  <polyline id="m03" data-order="3" data-kind="annex" points="466.6,1119.6 118.0,1477.3 262.9,1595.7 518.7,1261.8" />
+  <polyline id="m04" data-order="4" data-kind="screen" points="179.1,1026.3 153.4,871.3 357.7,770.4 760.4,860.0" />
+  <line id="m05" data-order="5" data-kind="screen" x1="153.4" y1="871.3" x2="607.0" y2="1045.7" />
+  </g>
+</svg>
