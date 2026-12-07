@@ -10,6 +10,10 @@
 //   now dir "v2/hd" (+ "md": "v2/md" at 1280) = x910/video/1080p/Scrolling-1.facade.v2.take1.1080p (the new facade, admin 12-06;
 //   1920 × 1080, 24 fps, 217 frames, no end snap). A new take gets a new folder (v3/…), never the old names: the frames are
 //   cached a day. The old-facade take stays in intro/hd + intro/md.
+// Phones upright (12-07, Parts.tsx usePortrait): intro/manifest.m916.json → intro/m916/v1/{hd,md} = x910/video/1080p/
+//   Scrolling-1.m916.v3.take1.1080p (the same flight framed 9:16: 1080 × 1920 / 720 × 1280, 24 fps, 217 frames, no end snap), so the
+//   portrait screen is filled without cropping a 16:9 frame; its end lines are hero-end-lines.m916.svg (1080 × 1920, detected on its
+//   frame 0217) and its captions sit at the top, in the sky / ceiling / lagoon of the portrait frames.
 // Round 3 (admin 12-03, after Solaire's Opening): the title card sits in the sky of frame 1, above the villa's roofline
 // (~34 % of the height); a centred row of four line icons with short facts draws itself in on load (the actions moved to
 // the end); four captions pop up during the flight, each on its own stretch of scroll, in the frames' calm areas; the
@@ -20,7 +24,7 @@
 // from source/villa/davinci-logo.jpg), turned into one bone tone → public/projects/banana-island-villa/brand/davinci-bone.png.
 import { useEffect, useRef, useState } from 'react';
 import { MEDIA, PROJECT } from './content';
-import { Edge } from './Parts';
+import { Edge, m916Hd, usePortrait } from './Parts';
 import { Icon, Motif, Stitch, Wordmark } from './Brand';
 import HeroLines from './HeroLines';
 import v from './villa.module.css';
@@ -42,13 +46,15 @@ const CAPS: [string, number, number, string, string, 'bl' | 'tl'][] = [
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 // admin 12-03 "make hero shot hold 1 more scroll": after the scrub, ~110vh (phones ~90vh) of pinned scroll on the end frame
 export const holdPx = () => innerHeight * (innerWidth <= 760 ? .9 : 1.1);
-type Manifest = { frames: number; dir?: string; md?: string };
+const H16: [number, number] = [1920, 1080], M916: [number, number] = [1080, 1920];
+type Manifest = { frames: number; dir?: string; md?: string; m916?: boolean };
 
 export default function Hero({ onGo }: { onGo: (id: 'film' | 'floors' | 'enquire') => void }) {
  const root = useRef<HTMLElement>(null);
  const canvas = useRef<HTMLCanvasElement>(null);
  const ui = useRef<HTMLDivElement>(null);
  const [man, setMan] = useState<Manifest | null>(null);
+ const portrait = usePortrait();
  // the end layout: (1) centred, symmetrical (admin 12-03; the ?heroend=2|3 trials removed)
  const endv = '1';
  // the opening's line drawing (sun, rules, icons) plays once, after the fonts are in and two frames have painted, so a
@@ -58,12 +64,18 @@ export default function Hero({ onGo }: { onGo: (id: 'film' | 'floors' | 'enquire
   (document.fonts?.ready ?? Promise.resolve()).then(go, go);
   return () => { gone = true; };
  }, []);
- useEffect(() => { fetch(`${DIR}/manifest.json`).then(r => r.ok ? r.json() : null).then(m => m?.frames > 0 && setMan(m)).catch(() => {}); }, []);
+ useEffect(() => {
+  if (portrait === undefined) return;
+  let gone = false;
+  fetch(`${DIR}/${portrait ? 'manifest.m916.json' : 'manifest.json'}`).then(r => r.ok ? r.json() : null)
+   .then(m => { if (!gone && m?.frames > 0) setMan({ ...m, m916: portrait }); }).catch(() => {});
+  return () => { gone = true; };
+ }, [portrait]);
 
  useEffect(() => {
   const el = root.current, cv = canvas.current, ctx = cv?.getContext('2d');
   if (!el || !cv || !ctx || !man) return;
-  const F = man.frames, SET = `${DIR}/${innerWidth > 900 || !man.md ? man.dir ?? 'fr' : man.md}`;
+  const F = man.frames, SET = `${DIR}/${(man.m916 ? m916Hd() : innerWidth > 900) || !man.md ? man.dir ?? 'fr' : man.md}`;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgs: HTMLImageElement[] = Array.from({ length: F }, () => new Image());
   let cur = 0, target = 0, raf = 0, live = true, shown = -1;
@@ -102,11 +114,11 @@ export default function Hero({ onGo }: { onGo: (id: 'film' | 'floors' | 'enquire
   return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.onload = i.onerror = null; i.src = ''; }); };
  }, [man]);
 
- return <header ref={root} className={v.heroStage} aria-label="Banana Island Villa: scroll to fly in from the lagoon">
+ return <header ref={root} className={v.heroStage} data-m916={man?.m916 || undefined} aria-label="Banana Island Villa: scroll to fly in from the lagoon">
   <div className={v.hero}>
    <canvas ref={canvas} className={v.heroCanvas} width={1920} height={1080} role="img" aria-label="The flight from the Lagos Lagoon to the villa, through the living room and up to the entrance" />
    {/* the end lines: highlight the building as the scrub reaches the entrance view (85 → 100 %) */}
-   <HeroLines stage={root} hold={holdPx} src={`${DIR}/hero-end-lines.svg`} from={.85} to={.995} avoid={`.${v.endName}, .${v.endLine}, .${v.endActs} button, .${v.endCredit}`} />
+   {man && <HeroLines stage={root} hold={holdPx} src={`${DIR}/${man.m916 ? 'hero-end-lines.m916.svg' : 'hero-end-lines.svg'}`} size={man.m916 ? M916 : H16} from={.85} to={.995} avoid={`.${v.endName}, .${v.endLine}, .${v.endActs} button, .${v.endCredit}`} />}
    <div ref={ui} className={v.heroUi}>
     {/* the film's title card (build_motion.py el_title), now in the sky above the roofline */}
     <div className={`${v.heroText} ${v.mark}`} data-reveal>

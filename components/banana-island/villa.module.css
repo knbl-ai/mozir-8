@@ -760,3 +760,9 @@
 
 /* the drive list (admin 12-03): the place as the big line, the minutes small below; one line each on desktop */
 @media (min-width:1100px){.mapStory{width:min(500px,36vw)}.mapStory [data-s="rows"] b{white-space:nowrap;font-size:clamp(15px,1.2vw,19px)}}
+
+/* ==== 12-07 phones upright: the 9:16 takes of Scrolling-1/2/3 (data-m916, Parts.tsx usePortrait) fill the portrait screen; the
+   frames are centred (the 16:9 crops' offsets do not apply); captions move to the calm top of the portrait frames where needed ==== */
+[data-m916] .poolMedia,[data-m916] .heroCanvas{object-position:50% 50%}
+.heroStage[data-m916] .heroCap[data-at]{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}
+.suite[data-m916] .s2Cap[data-at="l"]{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}

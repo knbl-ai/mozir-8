@@ -1,7 +1,19 @@
 'use client';
 // Small shared parts of the villa page (after components/solaire/Parts.tsx): the curved band edge with its fine line, the
-// designed empty media slot and the TODO mark for open questions.
+// designed empty media slot, the TODO mark for open questions and the phone-portrait switch of the three scroll widgets.
+import { useEffect, useState } from 'react';
 import v from './villa.module.css';
+
+// 12-07: phones held upright get the 9:16 takes of Scrolling-1/2/3 (m916 sets) at the page's phone breakpoint; desktop, tablets
+// and phones on their side keep the 16:9 takes. undefined until mounted, so a widget asks for one frame set only.
+export const PORTRAIT_Q = '(max-width: 760px) and (orientation: portrait)';
+export function usePortrait() {
+ const [p, setP] = useState<boolean | undefined>(undefined);
+ useEffect(() => { const m = matchMedia(PORTRAIT_Q), f = () => setP(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+ return p;
+}
+// the 9:16 frame size: hd (1080 × 1920) for big phones (≥ 428 css px wide, Plus / Pro Max), md (720 × 1280) for the rest
+export const m916Hd = () => innerWidth >= 428;
 
 const BANDS = ['M0 0H1000V150C800 214 610 96 400 142S110 236 0 176Z', 'M0 0H1000V104C810 170 600 58 400 100S120 190 0 128Z', 'M0 0H1000V58C820 126 590 18 400 58S130 144 0 80Z'];
 const LINE = 'M1000 58C820 126 590 18 400 58S130 144 0 80';

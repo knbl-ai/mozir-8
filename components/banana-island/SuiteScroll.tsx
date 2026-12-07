@@ -3,16 +3,21 @@
 // bedroom. A pinned full-screen scrub stage like Scrolling-3 (PoolScroll.tsx): the take cut into WebP frames on a canvas,
 // the caption arriving as we land in the room. Admin 12-03: "keep just video": no stills over the take (the still → take
 // hand-off read as a jump cut); the canvas shows frame 1 … the last frame and nothing else.
-// Media (public/projects/banana-island-villa/suite/, from data/projects/Nigeria-Lagoon-Villa):
-//   manifest.json   { "frames": 97 }
-//   hd/0001…0097.webp  x910/video/1080p/Scrolling-2.v1.take1.1080p.webp (1920 × 1080): screens wider than 900 css px
-//   md/0001…0097.webp  x910/video/1080p/Scrolling-2.v1.take1.1080p.1280.webp (1280 × 720): phones and narrow windows
+// Media (public/projects/banana-island-villa/suite/, from data/projects/Nigeria-Lagoon-Villa), a manifest { frames, dir, md }:
+//   manifest.v2.json   (12-07) → v2/hd (1920 × 1080, screens wider than 900 css px) + v2/md (1280 × 720) = x910/video/1080p/
+//     Scrolling-2.v3a.magi2.take1 (MAGI-2, 25 fps, 130 frames): the drone over clean flat roofs → the bedroom seen from the terrace.
+//     Cut to 120 frames: source frames 1–124 without 25/50/75/100 (MAGI-2 repeats one frame each second: a stall in a scrub);
+//     125–130 are a dead hold on the bedroom. A new take gets a new folder and a new manifest name (the frames are cached a day).
+//   manifest.m916.json (12-07, phones upright, Parts.tsx usePortrait) → m916/v1/hd (1080 × 1920, phones ≥ 428 css px) + m916/v1/md
+//     (720 × 1280) = x910/video/1080p/Scrolling-2.m916.v3.magi2.take1 (drone → inside the master bedroom): 126 frames, source 1–128
+//     without the repeats 25 and 74. Its "up" caption sits at the top (the roof slab / ceiling; the bottom is the busy terrace).
+//   manifest.json + hd/ md/ = the v1 take (97 frames), kept for the cached live page; no longer read.
 // Loading is progressive as Scrolling-3: frame 1, the last frame, then every 8th, 4th, 2nd, then the rest.
 // Without a manifest the stage stays empty (deep green).
 // Caption: master suite 42.9 m², its terrace 24.8 m² (sheet A102, content plan).
 import { useEffect, useRef, useState } from 'react';
 import { MEDIA } from './content';
-import { Edge, type Tone } from './Parts';
+import { Edge, m916Hd, usePortrait, type Tone } from './Parts';
 import { Motif } from './Brand';
 import v from './villa.module.css';
 
@@ -34,17 +39,22 @@ export default function SuiteScroll({ top, bottom }: { top: Tone; bottom: Tone }
  const root = useRef<HTMLElement>(null);
  const canvas = useRef<HTMLCanvasElement>(null);
  const bar = useRef<HTMLSpanElement>(null);
- const [N, setN] = useState<number | null | undefined>(undefined);   // undefined: asking; null: no take yet
+ const portrait = usePortrait();
+ // undefined: asking; null: no take yet
+ const [man, setMan] = useState<{ frames: number; dir: string; md: string; m916: boolean } | null | undefined>(undefined);
+ const N = man?.frames;
 
  useEffect(() => {
+  if (portrait === undefined) return;
   let gone = false;
-  fetch(`${DIR}/manifest.json`).then(r => r.ok ? r.json() : null).then(m => { if (!gone) setN(m?.frames > 0 ? m.frames : null); }).catch(() => { if (!gone) setN(null); });
+  fetch(`${DIR}/${portrait ? 'manifest.m916.json' : 'manifest.v2.json'}`).then(r => r.ok ? r.json() : null)
+   .then(m => { if (!gone) setMan(m?.frames > 0 ? { ...m, m916: portrait } : null); }).catch(() => { if (!gone) setMan(null); });
   return () => { gone = true; };
- }, []);
+ }, [portrait]);
 
  useEffect(() => {
-  const el = root.current; if (!el || N === undefined) return;
-  const cv = canvas.current, ctx = cv?.getContext('2d') ?? null, F = N ?? 0;
+  const el = root.current; if (!el || man === undefined) return;
+  const cv = canvas.current, ctx = cv?.getContext('2d') ?? null, F = man?.frames ?? 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgs: HTMLImageElement[] = [];
   let cur = 0, target = 0, raf = 0, live = true, shown = -1, p = 0;
@@ -75,7 +85,7 @@ export default function SuiteScroll({ top, bottom }: { top: Tone; bottom: Tone }
    draw(cur);
    raf = requestAnimationFrame(tick);
   };
-  const SET = `${DIR}/${innerWidth > 900 ? 'hd' : 'md'}`;
+  const SET = `${DIR}/${!man ? '' : (man.m916 ? m916Hd() : innerWidth > 900) ? man.dir : man.md}`;
   const order: number[] = F ? [0, F - 1] : [], seen = new Set(order);
   for (const step of [8, 4, 2, 1]) for (let i = 0; i < F; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
   for (let i = 0; i < F; i++) imgs.push(new Image());
@@ -87,10 +97,10 @@ export default function SuiteScroll({ top, bottom }: { top: Tone; bottom: Tone }
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
   return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
- }, [N]);
+ }, [man]);
 
  const skip = () => { const el = root.current; if (el) scrollTo({ top: el.getBoundingClientRect().bottom + scrollY - innerHeight, behavior: 'smooth' }); };
- return <section ref={root} id="scrolling-2" className={`${v.pool} ${v.suite}`} aria-label="Scrolling-2: the flight over the villa onto the master terrace and into the master suite">
+ return <section ref={root} id="scrolling-2" className={`${v.pool} ${v.suite}`} data-m916={man?.m916 || undefined} aria-label="Scrolling-2: the flight over the villa onto the master terrace and into the master suite">
   <Edge side="top" tone={top} />
   <div className={v.pin}>
    {N ? <canvas ref={canvas} className={v.poolMedia} width={1920} height={1080} role="img" aria-label="The flight over the villa onto the master terrace and into the bedroom" /> : null}
