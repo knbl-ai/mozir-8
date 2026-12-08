@@ -19,6 +19,7 @@ import s from '@/components/habaron/habaron.module.css';
 const TABS: { value: MediaTab; icon: typeof Play }[] = [
  { value: 'film', icon: Play }, { value: 'plan', icon: LayoutPanelLeft }, { value: 'images', icon: Images }, { value: 'model', icon: Box },
 ];
+// A page without a film or a 3D model (images + plan only, e.g. Zemach GAN5) hides those tabs.
 // No About tab and no credit / disclaimer footer on the card (user 2026-11-08, Paros villa): About is the story below
 // the card (AboutStory, reached by scrolling or the cue), on every apartment page.
 
@@ -79,7 +80,7 @@ export default function ApartmentPage({ data }: { data: ApartmentPageData }) {
        <div className={es.factPrice}><dt>{t.price}</dt><dd className={es.factWord}>{t.onRequest}</dd></div>
       </dl>
       <div className={es.tabs}>
-       <SegmentedControl id="media" label={t.homePreview} role="tablist" controls="apartment-preview" fill value={tab} onChange={setTab} options={TABS.map(o => ({ ...o, label: t.tabs[o.value] }))} />
+       <SegmentedControl id="media" label={t.homePreview} role="tablist" controls="apartment-preview" fill value={tab} onChange={setTab} options={TABS.filter(o => o.value === 'film' ? cuts.length > 0 : o.value === 'model' ? Boolean(data.media.model) : true).map(o => ({ ...o, label: t.tabs[o.value] }))} />
       </div>
       <div className={es.mediaWrap} data-tab={tab} data-cuts={tab === 'film' && cuts.length > 1 ? '' : undefined} data-aspect={tab === 'film' && aspect === '9:16' ? 'portrait' : undefined}>
        {tab === 'film' && cuts.length > 1 && <FilmCuts cuts={cuts} value={cut.id} lang={lang} onChange={id => setCut({ id, picked: true })} />}
