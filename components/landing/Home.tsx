@@ -130,6 +130,8 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
       preview={a => <FilmPreview poster="/projects/weizmann-97/poster.webp" film={film('/projects/weizmann-97/film-preview.mp4')} active={a} />} />
      <Project href={withLang('/projects/borges-15', lang)} text={p.heritage} newTab={p.newTab}
       preview={a => <BuildingPreview frames={heritageFrames} active={a} span={0.6} centre={0.5} />} />
+     <Project href={withLang('/banana-island-villa', lang)} text={p.villa} newTab={p.newTab}
+      preview={a => <FilmPreview poster="/projects/banana-island-villa/landing/poster.jpg" film={film("/projects/banana-island-villa/landing/banana-preview-480.mp4")} active={a} />} />
      <Project href={withLang('/klee-8', lang)} text={p.boutique} newTab={p.newTab}
       preview={a => <FilmPreview poster="/projects/klee-8/media/apt-3/v-garden.webp" film={film("/projects/klee-8/media/apt-3/film.mp4")} active={a} />} />
      <Project href={withLang('/studio-oryx', lang)} text={p.furniture} newTab={p.newTab}
