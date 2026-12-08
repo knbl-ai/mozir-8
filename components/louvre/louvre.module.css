@@ -1,0 +1,527 @@
+/* Louvre Abu Dhabi Residences page. The palette is the brochure's and the museum's: gallery-white limestone and warm
+   stone grounds, night ink (the brochure's charcoal), gold lines (the dome's light, the brochure's gold), the turquoise
+   of the museum's water used sparingly. Bands: night (opening) → ink (film) → stone (homes, residence) → stone (location)
+   → ink (footer), joined by curved edges that carry a fine gold line. Variable names kept from the Solaire base. */
+.page{--ivory:#F6F2EB;--sand:#ECE5D9;--stone:#DED4C4;--ink:#1D1B18;--ink-2:#3B3833;--mute:#77716A;--deep:#151412;--deep-2:#211F1C;
+ --brass:#B4975C;--brass-d:#8F7440;--brass-l:#E2C98F;--terra:#A65E3E;--teal:#4F9894;--pearl:#F4EFE6;--mute-dark:#A9A397;--line:#DED4C4;
+ --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--body:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+ --gutter:clamp(16px,5vw,84px);background:var(--ivory);font-family:var(--body);font-size:16px;line-height:1.6;color:var(--ink);overflow-x:clip}
+.page :is(h1,h2,h3,p,dl,dd,figure,ul,ol){margin:0}
+.page :is(ul,ol){padding:0;list-style:none}
+.page button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.page button:focus-visible,.page a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.page img{display:block;width:100%}
+
+/* ---- type ---- */
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-d)}
+.deep .eyebrow{color:var(--brass-l)}
+.title{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(38px,5.4vw,84px);line-height:1.02;text-wrap:balance;margin-top:16px}
+.lede{font-size:clamp(16px,1.2vw,18px);line-height:1.65;max-width:52ch;color:var(--mute);margin-top:22px}
+.deep .lede{color:var(--mute-dark)}
+.rule{display:block;width:clamp(140px,18vw,280px);height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);margin:22px auto 0}
+.page .rule[data-reveal]{transform:scaleX(0);filter:none;transition:opacity .8s ease,transform 1.4s cubic-bezier(.16,.8,.2,1) .25s}
+.page .rule[data-reveal][data-in]{transform:none}
+/* a list item: a serif key word or figure, a small tracked-caps line under it */
+.key{display:block;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.7vw,26px);line-height:1.15;font-variant-numeric:lining-nums}
+.cap{display:block;font-style:normal;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:6px;line-height:1.5}
+.deep .cap{color:var(--mute-dark)}
+/* an open question: quiet, dashed, never mistaken for content */
+.todo{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-style:normal;font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--terra);border:1px dashed rgba(180,104,74,.55);border-radius:999px;padding:4px 12px;line-height:1.4;white-space:normal}
+.todo::before{content:"TODO";font-weight:600;letter-spacing:.2em}
+
+/* ---- bands ---- */
+.wrap{max-width:1500px;margin-inline:auto;padding-inline:var(--gutter)}
+.band{position:relative;padding-block:clamp(110px,12vw,190px) clamp(72px,9vw,140px)}
+.ivoryBand{background:var(--ivory)}
+.sandBand{background:var(--sand)}
+.deep{background:var(--deep);color:var(--pearl)}
+.head{display:grid;justify-items:center;text-align:center;margin-bottom:clamp(40px,5vw,80px)}
+.head .lede{margin-inline:auto}
+
+/* the curved join: stacked translucent bands of the next ground with the brass line along the last one */
+.edge{position:absolute;z-index:3;left:0;width:100%;height:clamp(54px,9.6vw,138px);pointer-events:none;display:block}   /* 12-08: the opaque band only (Parts.tsx Edge) */
+.edge[data-side="top"]{top:-1px}
+.edge[data-side="bottom"]{bottom:-1px;transform:scale(-1,-1)}
+/* lift: the bands rise over the foot of the section above (the film band rising over the opening) */
+.edge[data-lift]{bottom:calc(100% - 1px)}
+.edge[data-tone="ivory"]{fill:var(--ivory)}.edge[data-tone="sand"]{fill:var(--sand)}.edge[data-tone="deep"]{fill:var(--deep)}
+.edgeLine{fill:none !important;stroke:var(--brass);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.edge[data-tone="deep"] .edgeLine{stroke:var(--brass-l)}
+
+/* ---- an empty media slot: calm ivory/sand light, a brass line that draws, the name of what will be here ---- */
+.slot{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;container-type:size;
+ background:radial-gradient(120% 90% at 70% 20%,#FFF8EC 0%,#F6EBDA 38%,#E9DCC6 70%,#DCD0BD 100%)}
+.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(180,151,92,.14));pointer-events:none}
+.slot svg{position:absolute;left:0;right:0;top:58%;width:100%;height:24%;overflow:visible}
+.slot svg path{fill:none;stroke:var(--brass);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.slotIn{position:relative;z-index:1;display:grid;gap:10px;justify-items:center;padding:24px}
+.slotName{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(26px,6cqmin,64px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.slotFile{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.deep .slot{background:radial-gradient(120% 90% at 50% 30%,#3A3326 0%,#221F1A 48%,#141311 100%)}
+.deep .slot::after{background:linear-gradient(180deg,transparent 58%,rgba(230,207,159,.08))}
+.deep .slotName{color:var(--pearl)}.deep .slotFile{color:var(--mute-dark)}
+.deep .slot svg path{stroke:var(--brass-l)}
+/* quiet: a slot under a scroll film's own captions — its label goes small to the top-left corner */
+.slot[data-quiet]{place-items:end}
+.slot[data-quiet] .slotIn{justify-items:end;text-align:right;padding:0 var(--gutter) clamp(90px,14vh,150px);max-width:min(420px,60vw);gap:6px}
+.slot[data-quiet] .slotName{font-size:clamp(17px,1.5vw,22px)}
+
+/* ---- 1 · the opening (placeholder until the frames arrive; the engine comes in step 5) ---- */
+/* the opening is a screen and a half of an edge tall: its picture stays pinned while the film band's curves rise over its foot */
+.opening{position:relative;height:calc(100svh + clamp(90px,16vw,230px))}
+.openPin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.opening .slot{position:absolute;inset:0}
+.hero{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;
+ padding:calc(8vh + env(safe-area-inset-top,0px)) var(--gutter) calc(4vh + env(safe-area-inset-bottom,0px))}
+.heroEye{font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--brass-d)}
+.heroWord{font-family:var(--display);font-weight:400;font-size:clamp(44px,8.4vw,128px);line-height:.95;letter-spacing:.02em;margin-top:.35em;color:var(--ink)}
+.heroWord i{display:block;font-style:normal;font-family:var(--body);font-weight:400;font-size:.15em;letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;margin-top:.7em;color:var(--ink-2)}
+.heroTag{margin-top:18px;display:grid;gap:10px;justify-items:center}
+.heroBot{grid-row:3;display:grid;gap:22px;justify-items:center;width:min(1000px,100%)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0}
+.facts div{padding:0 clamp(12px,2.2vw,30px);border-left:1px solid rgba(14,12,10,.22);display:grid;gap:4px}
+.facts div:first-child{border-left:0}
+.facts dd{font-family:var(--display);font-size:clamp(18px,1.7vw,24px);line-height:1.1;margin:0}
+.facts dt{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px}
+.cta button{font-size:11px !important;font-weight:500;letter-spacing:.26em;text-transform:uppercase}
+.pri{border:1px solid var(--ink) !important;padding:15px 30px !important;transition:background .5s ease,color .5s ease}
+.pri:hover{background:var(--ink) !important;color:var(--ivory) !important}
+.sec{border-bottom:1px solid var(--brass) !important;padding:6px 0 !important}
+.beats{position:absolute;z-index:2;left:var(--gutter);top:50%;translate:0 -50%;display:grid;gap:6px;text-align:left;max-width:240px}
+.beats li{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px}
+.beats b{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:0;color:var(--brass-d);min-width:1.6em}
+@media (max-width:900px){.beats{display:none}}
+@media (max-width:640px){.facts div{flex:1 1 44%;border-left:0}}
+
+/* ---- 2 · film ---- */
+.film{position:relative;display:grid;justify-items:center;padding:clamp(40px,6vw,96px) var(--gutter) clamp(56px,6vw,110px)}   /* 12-08 admin: no big gap under the lists */
+.filmBy{font-size:clamp(12px,1vw,14px);font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--brass-l);padding-left:.34em}
+.filmLine{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(38px,5vw,80px);line-height:1.04;text-wrap:balance;margin-top:18px}
+.filmFacts{width:min(100%,1180px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 clamp(44px,5vw,80px);border-block:1px solid rgba(230,207,159,.22)}
+.filmFacts>div{display:grid;justify-items:center;text-align:center;gap:6px;padding:clamp(18px,2vw,28px) 10px}
+.filmFacts>div+div{border-left:1px solid rgba(230,207,159,.16)}
+.filmFacts dd{font-family:var(--display);font-size:clamp(28px,3vw,48px);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}
+.filmFacts dt{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute-dark)}
+.filmFrame{width:min(100%,calc((100vh - 120px)*16/9));aspect-ratio:16/9;border:1px solid rgba(230,207,159,.3)}
+.filmFrame>*{width:100%;height:100%}
+.chapters{width:min(100%,calc((100vh - 120px)*16/9));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.chapters li{position:relative;padding:16px 10px 4px 0;font-family:var(--display);font-size:clamp(15px,1.15vw,18px);color:#CFC8BB}
+.chapters li::before{content:"";position:absolute;left:0;right:6px;top:0;height:1px;background:rgba(230,207,159,.25)}
+.chapters small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.22em;color:var(--brass-l)}
+.panels{width:min(100%,1180px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);margin-top:clamp(64px,8vw,120px)}
+.panelEye{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-l);padding-bottom:16px;border-bottom:1px solid rgba(230,207,159,.22)}
+.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(230,207,159,.14)}
+.ivoryBand .list li,.sandBand .list li{border-color:var(--line)}
+.list svg{width:34px;height:34px;overflow:visible}
+.list svg path,.icon path{fill:none;stroke:var(--brass-l);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+ stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--i,0)*110ms + .2s)}
+.ivoryBand .list svg path,.sandBand .list svg path{stroke:var(--brass-d)}
+.list li[data-in] svg path{stroke-dashoffset:0}
+@media (max-width:820px){.panels{grid-template-columns:1fr}.filmFacts{grid-template-columns:repeat(2,minmax(0,1fr))}.filmFacts>div:nth-child(3){border-left:0}.filmFacts>div:nth-child(n+3){border-top:1px solid rgba(230,207,159,.16)}
+ .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- 3 / 7 · scroll films (BuildScroll) ---- */
+.scrollFilm{position:relative;height:340vh;background:var(--deep)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.frame{position:absolute;inset:0}
+.frame canvas{display:block;width:100%;height:100%;object-fit:cover}
+.frame .slot{position:absolute;inset:0}
+.captions{position:absolute;z-index:2;left:var(--gutter);bottom:clamp(56px,12vh,140px);display:grid;max-width:min(560px,calc(100% - 2*var(--gutter)))}
+.stage{grid-area:1/1;align-self:end;opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .5s ease,transform .7s cubic-bezier(.16,.8,.2,1),filter .5s ease}
+.stage[data-on]{opacity:1;transform:none;filter:none}
+.stageTitle{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(36px,4.8vw,74px);line-height:1.04;margin-top:12px;text-wrap:balance}
+.stageText{margin-top:14px;color:rgba(255,253,248,.94);max-width:40ch;font-size:clamp(16px,1.25vw,19px)}
+/* 11-30 admin: the words over the film must read. Pearl letters; under them a deep-sea shade that grows out of the
+   lower-left corner and has no edge */
+.captions{color:#FFFDF8;text-shadow:0 1px 2px rgba(14,12,10,.6)}
+.captions .eyebrow{color:#F3E2BF;font-weight:600}
+.captions::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--gutter));bottom:calc(-1*clamp(56px,12vh,140px));width:max(100vw,900px);height:78vh;pointer-events:none;
+ background:radial-gradient(90% 100% at 0% 100%,rgba(7,22,30,.86) 0%,rgba(7,22,30,.7) 30%,rgba(7,22,30,.36) 55%,rgba(7,22,30,0) 78%)}
+.bar{position:absolute;z-index:2;inset:auto 0 0;height:2px;background:rgba(14,12,10,.12)}
+.bar span{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+.skip{position:absolute;z-index:6;right:clamp(16px,2.4vw,40px);bottom:clamp(26px,3.6vh,46px);display:flex;align-items:center;gap:10px;padding:10px 18px !important;
+ border:1px solid rgba(184,149,90,.6) !important;border-radius:999px;background:rgba(248,243,234,.7) !important;font-size:10px !important;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .5s ease,background .4s ease}
+.skip span{color:var(--brass-d)}
+.scrollFilm[data-done] .skip{opacity:0;pointer-events:none}
+
+/* ---- 4 · residence / 5 · homes / 6 · location: placeholders in step 1 ---- */
+.wide{width:min(100%,1500px);margin-inline:auto;padding-inline:var(--gutter)}
+.box{aspect-ratio:16/9;width:100%}
+.boxTall{aspect-ratio:16/10;width:100%}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,56px);align-items:start}
+.split .slot{aspect-ratio:1}
+.split>div:last-child .slot{aspect-ratio:16/9}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+
+
+
+/* ---- 4 · home selector (HomeSelector.tsx): R-15 as the film's V3 axonometric; a floor opens to its plate, homes by type ---- */
+/* 12-08 admin: "it takes too much space — it should look more visually connected to the widget below". The selector now
+   shares the residence tour's box and grid (tour.module.css, Solaire layout): the same max width, side padding, gap and
+   first column (--pw), so its rows stand over the tour's plan and its drawing over the photograph; a gold hairline with
+   the way down joins the two into one "choose a home → see it" unit. */
+.pick{--pad:clamp(16px,2.6vw,48px);--gap:clamp(20px,2.6vw,48px);--pw:clamp(230px,23.5vw,390px);max-width:1640px;margin-inline:auto;padding-inline:var(--pad);
+ display:grid;gap:clamp(16px,2vw,30px)}
+.pickHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px clamp(28px,4vw,72px);margin-bottom:clamp(10px,1.3vw,22px)}   /* 12-08 admin: a little distance to the widget */
+.pickHead .title{font-size:clamp(30px,3.3vw,54px);margin-top:8px}
+.pickHead .lede{margin-top:0;max-width:46ch;font-size:clamp(14px,1.02vw,16px);line-height:1.6}
+.pickCols{display:grid;grid-template-columns:var(--pw) minmax(0,1fr);gap:var(--gap);align-items:center}
+.pickSide{display:grid;gap:clamp(16px,1.8vw,26px);align-content:center}
+.pickRows{border-top:1px solid rgba(154,122,69,.35)}
+.pickRows li{border-bottom:1px solid rgba(154,122,69,.35)}
+.pickRows button{position:relative;display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.2vw,18px);width:100%;padding:clamp(8px,1.1vh,12px) 0 !important;text-align:left;color:var(--mute) !important;transition:color .45s ease}
+.pickRows b{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,38px);line-height:1;font-variant-numeric:lining-nums;transition:color .45s ease,transform .6s cubic-bezier(.16,.8,.2,1)}
+.pickRows span{display:grid;gap:3px}
+.pickRows em{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(17px,1.4vw,22px);line-height:1.1}
+.pickRows i{font-style:normal;font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.pickRows u{width:9px;height:9px;border-radius:50%;border:1px solid var(--brass-d);background:var(--brass-l);opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .5s cubic-bezier(.16,.8,.2,1)}
+/* the row's gold: a wash that sweeps in from the left under the row, and the hairline under it drawing across */
+.pickRows button::before{content:"";position:absolute;inset:0 0 0 -10px;background:linear-gradient(90deg,rgba(226,201,143,.34),rgba(226,201,143,.12) 70%,rgba(226,201,143,0));transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .7s cubic-bezier(.16,.8,.2,1),opacity .5s ease;pointer-events:none;z-index:-1}
+.pickRows button{isolation:isolate}
+.pickRows button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brass-d);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,.8,.2,1)}
+.pickRows button:hover,.pickRows button[data-hot],.pickRows button[data-on]{color:var(--ink) !important}
+.pickRows button[data-hot]::before{transform:none;opacity:1}
+.pickRows button[data-hot] b{color:var(--brass-d);transform:translateX(4px)}
+.pickRows button[data-hot] u,.pickRows button[data-on] u{opacity:1;transform:none}
+.pickRows button[data-hot]::after,.pickRows button[data-on]::after{transform:none}
+/* the key: the four types as V3 tints them, with the count on the floor (or on the three floors), in two columns */
+.pickKey ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px clamp(14px,1.6vw,26px);margin-top:10px}
+.pickKey li{display:grid;grid-template-columns:1.3em 12px minmax(0,1fr);align-items:center;gap:8px}
+.pickKey b{font-family:var(--display);font-weight:400;font-size:clamp(18px,1.4vw,22px);line-height:1;text-align:right;font-variant-numeric:lining-nums;color:var(--ink)}
+.pickKey li i,.pickKeyHero i{display:block;width:12px;height:12px;border:1px solid var(--brass)}
+.pickKey li[data-t="0"] i{background:#DDD3C2}.pickKey li[data-t="1"] i{background:#CFE1DD}.pickKey li[data-t="2"] i{background:#93BDB9}.pickKey li[data-t="3"] i{background:#E2C98F}
+.pickKey span{font-size:9px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);line-height:1.35}
+.pickKey .eyebrow{font-size:10px;letter-spacing:.26em}
+.pickKeyHero{display:flex;align-items:center;gap:8px;margin-top:10px !important;padding-top:9px;border-top:1px solid rgba(154,122,69,.3);font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-d)}
+.pickKeyHero i{margin-left:calc(1.3em + 8px);background:linear-gradient(135deg,#F1DFB2,#E2C98F 55%,#C9AA6C);border:1.4px solid var(--brass-d) !important}
+.pickKeyHero{padding-left:0}
+.stageWrap{display:grid;gap:10px;min-width:0}
+.bstage{position:relative;aspect-ratio:1000/580;width:min(100%,calc(min(50vh,430px)*1.7241));margin-inline:auto}
+.bstage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;user-select:none;-webkit-tap-highlight-color:transparent}
+/* the solids: V3's palette, three wall tones by the afternoon sun, ivory tops with a brass line */
+.so path{stroke-linejoin:round}
+.so{pointer-events:none}   /* the hit bands (.hz) take the pointer, so the moving drawing never does */
+.so path:nth-child(1){fill:#E8DFD0}.so path:nth-child(2){fill:#DCCFBB}.so path:nth-child(3){fill:#CFC0A8}
+.so path:nth-child(4){fill:#FBF9F4;stroke:var(--brass);stroke-width:1;vector-effect:non-scaling-stroke}
+.so[data-k="slab"] path:nth-child(4){stroke-width:.6}
+.so[data-k="pool"] path:nth-child(4){fill:#9CC8C4;stroke:var(--teal)}
+.so[data-k="deck"] path:nth-child(4){fill:#E9DFCB}
+.so path{transition:fill .5s cubic-bezier(.16,.8,.2,1),stroke .5s ease}
+/* the floor pointed at: its band in gold leaf, lit from the sun's side */
+.so[data-hot] path:nth-child(1){fill:#F2DDA8}.so[data-hot] path:nth-child(2){fill:#E4C47F}.so[data-hot] path:nth-child(3){fill:#D2AE68}
+.so[data-hot] path:nth-child(4){fill:#F7EACB;stroke:var(--brass-d)}
+.so[data-hot]{filter:drop-shadow(0 6px 10px rgba(143,116,64,.28))}
+/* the hit bands: invisible, generous, one per floor */
+.hz{fill:transparent;stroke:none;pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the top outline of the floor pointed at draws itself, with a soft light along it */
+.plGlow{fill:none;stroke:var(--brass-d);stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;pointer-events:none;
+ filter:drop-shadow(0 0 3px rgba(255,240,205,.95)) drop-shadow(0 0 7px rgba(226,201,143,.7))}
+.callLine path{fill:none;stroke:var(--brass);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .45s ease,stroke-width .45s ease}
+.callLine circle{fill:var(--ivory);stroke:var(--brass-d);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:fill .45s ease,r .5s cubic-bezier(.16,.8,.2,1)}
+.callLine[data-hot] path{stroke:var(--brass-d);stroke-width:1.6}.callLine[data-hot] circle{fill:var(--brass-l);r:6px}
+.call{position:absolute;display:grid;gap:2px;text-align:left;translate:0 -50%;padding:4px 0 4px 10px !important;white-space:nowrap;color:var(--ink-2) !important;transition:color .45s ease,transform .6s cubic-bezier(.16,.8,.2,1),opacity .45s ease}
+.call b{font-family:var(--display);font-weight:400;font-size:clamp(16px,1.35vw,21px);line-height:1.05}
+.call i{font-style:normal;font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-d)}
+.call:hover,.call[data-hot]{color:var(--ink) !important}
+.call[data-hot]{transform:translateX(6px)}
+.call[data-hot] b{color:var(--brass-d)}
+/* while one floor is previewed, the other two callouts step back */
+.bstage[data-hov] .call:not([data-hot]){opacity:.45 !important}
+/* the plate: corridor and core in stone, level 4's rooms quieter, the homes tinted by type (V3), the home on show gold */
+.plate{-webkit-tap-highlight-color:transparent}
+.plCore{fill:#EEE8DD;stroke:none}
+.plOther{fill:#E9E2D5;stroke:rgba(29,27,24,.14);stroke-width:.6;vector-effect:non-scaling-stroke}
+.plUnit{stroke:var(--brass);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;outline:none;transition:fill .4s ease}
+.plHome[data-t="0"] .plUnit{fill:#DDD3C2}.plHome[data-t="1"] .plUnit{fill:#CFE1DD}.plHome[data-t="2"] .plUnit{fill:#93BDB9}.plHome[data-t="3"] .plUnit{fill:#E2C98F}
+.plHome[data-hero] .plUnit{fill:url(#lv-gold);stroke:var(--brass-d);stroke-width:2.4}
+.plHome[data-t="0"][data-on] .plUnit{fill:#E7DECF}.plHome[data-t="1"][data-on] .plUnit{fill:#DDEAE6}.plHome[data-t="2"][data-on] .plUnit{fill:#A7CAC6}.plHome[data-t="3"][data-on] .plUnit{fill:#EAD5A4}
+.plHome[data-hero][data-on] .plUnit{fill:url(#lv-gold);filter:brightness(1.05)}
+.plBalc{fill:url(#lv-hatch);pointer-events:none}
+/* 12-08 admin: the unit numbers (AG03) inside each home, small Jost tracked figures */
+.plNums{pointer-events:none}
+.plNums text{font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:.16em;fill:var(--ink-2);font-variant-numeric:lining-nums tabular-nums;
+ paint-order:stroke;stroke:rgba(251,248,241,.55);stroke-width:2.2px;stroke-linejoin:round}
+@media (max-width:900px){.plNums text{font-size:20px;letter-spacing:.1em}.bstage .showTag span{font-size:7.5px;letter-spacing:.14em;padding:3px 6px 2px}}
+.plHot{fill:none;stroke:var(--brass-d);stroke-width:2.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,246,226,.95))}
+/* labels pinned to the drawing */
+.showTag,.homeTag{position:absolute;left:0;top:0;pointer-events:none;visibility:hidden;transition:opacity .35s ease}
+.showTag span{display:block;translate:-50% -50%;padding:5px 10px 4px;background:rgba(251,248,241,.9);border:1px solid var(--brass-d);font-size:9.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-d);white-space:nowrap}
+.homeTag{z-index:2}
+.homeTag>div{position:absolute;left:0;bottom:14px;translate:-50% 0;min-width:216px;padding:14px 18px 14px;background:rgba(251,248,241,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ border-top:1.5px solid var(--brass);box-shadow:0 18px 44px -18px rgba(29,27,24,.35);animation:tagIn .35s cubic-bezier(.16,.8,.2,1) both}
+.homeTag>div::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:var(--brass-d)}
+.homeTag[data-below="1"]>div{bottom:auto;top:14px}
+.homeTag[data-below="1"]>div::after{top:auto;bottom:100%}
+@keyframes tagIn{from{opacity:0;transform:translateY(6px)}}
+.homeTag .eyebrow{font-size:9.5px}
+.homeTag .eyebrow em{font-style:normal;color:var(--brass)}
+.homeTagType{font-family:var(--display);font-weight:400;font-size:clamp(21px,1.8vw,27px);line-height:1.08;margin-top:4px !important;white-space:nowrap}
+.homeTag dl{display:flex;gap:22px;margin-top:10px !important;padding-top:9px;border-top:1px solid rgba(143,116,64,.3)}
+.homeTag dt{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.homeTag dd{font-family:var(--display);font-size:19px;line-height:1.2;font-variant-numeric:lining-nums;margin:0}
+.homeTagGo{margin-top:10px !important;font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-d)}
+.homeTag[data-pin]{pointer-events:auto}
+.homeTag .pickGo{margin-top:8px}
+.pickGo{font-size:11px !important;letter-spacing:.24em;text-transform:uppercase;padding:8px 0 !important;border-bottom:1px solid var(--brass-d) !important;transition:color .4s ease}
+.pickGo:hover{color:var(--brass-d) !important}
+.backUp{position:absolute;right:0;top:0;font-size:10.5px !important;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2) !important;padding:6px 0 !important;border-bottom:1px solid var(--brass) !important;animation:tagIn .6s .6s both}
+.backUp:hover{color:var(--brass-d) !important}
+.pickLine{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--brass-d)}
+.pickLine::before,.pickLine::after{content:"";flex:0 1 56px;height:1px;background:var(--brass)}
+/* the join to the tour below: one gold hairline across the shared width, the way down in its middle */
+.pickJoin{display:flex;align-items:center;gap:18px;font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-d);white-space:nowrap}
+.pickJoin::before,.pickJoin::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(180,151,92,.15),var(--brass))}
+.pickJoin::after{background:linear-gradient(90deg,var(--brass),rgba(180,151,92,.15))}
+.plWait{position:absolute;inset:0;display:grid;gap:10px;place-content:center;justify-items:center;text-align:center}
+.homeCard{display:none}
+@media (max-width:900px){
+ .pickHead{grid-template-columns:1fr}
+ .pickJoin{white-space:normal;text-align:center;font-size:9px;letter-spacing:.2em;gap:12px}
+ .pickJoin::before,.pickJoin::after{flex:1 0 24px}
+ .pickCols{grid-template-columns:1fr;gap:18px}
+ .stageWrap{order:-1}
+ .pickSide{gap:20px}
+ .pickRows{display:flex;border-top:0;border-bottom:1px solid var(--line)}.pickRows li{flex:1;border-bottom:0}
+ .pickRows button{grid-template-columns:1fr;justify-items:center;gap:2px;padding:10px 0 !important}.pickRows span i,.pickRows u{display:none}.pickRows b{font-size:28px}.pickRows em{font-size:12px;font-family:var(--body);letter-spacing:.2em;text-transform:uppercase}
+ .bstage{width:100%}
+ .pickKey ul{grid-template-columns:1fr 1fr;gap:8px 12px}.pickKey li{grid-template-columns:1.4em 12px minmax(0,1fr);gap:8px}.pickKey span{font-size:8.5px;letter-spacing:.14em}
+ .pickKeyHero i{margin-left:0}
+ .call b{font-size:15px}.call i{font-size:8.5px;letter-spacing:.18em}
+ .homeTag{display:none}
+ .homeCard{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;gap:10px 18px;padding:14px 16px;background:rgba(251,248,241,.94);border-top:1.5px solid var(--brass);box-shadow:0 14px 34px -20px rgba(29,27,24,.4);animation:tagIn .35s cubic-bezier(.16,.8,.2,1) both}
+ .homeCard .eyebrow em{font-style:normal;color:var(--brass)}
+ .homeCard dl{display:flex;gap:18px}
+ .homeCard dt{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+ .homeCard dd{font-family:var(--display);font-size:18px;line-height:1.2;margin:0}
+ .homeCard>div:first-child{grid-column:1/-1}.homeCard .homeTagType{white-space:normal}
+ .homeCard .pickGo{justify-self:end;margin:0;white-space:nowrap;font-size:10px !important;letter-spacing:.18em}
+}
+@media (prefers-reduced-motion:reduce){.homeTag>div,.backUp{animation:none}.so path,.plUnit,.call,.pickRows button::before,.pickRows b{transition:none}}
+
+
+/* ---- 6 · location map (LocationMap.tsx + mapEngine.ts): a pinned story on a pale sea ---- */
+.map{position:relative;height:460vh;background:var(--sea);--sea:#E3ECE8;--land:#F8F2E7;--coast:#2C4A56;--road:#CBBEA8;--road2:#DED3C1}
+.edge[data-tone="sea"]{fill:color-mix(in srgb,var(--stone) 86%,var(--teal) 14%)}
+.mapPin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 100% at 66% 50%,#EDF3EF 0%,#E3ECE8 55%,#D8E5E1 100%)}
+.mapSvg{position:absolute;inset:0;width:100%;height:100%;--u:10}
+.mapSvg :is(path,circle){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapSvg [data-k="sea"]{fill:transparent}
+.mapSvg [data-k="island"],.mapSvg [data-k="land"]{fill:var(--land)}
+.mapSvg [data-k="coast"]{stroke:var(--coast);stroke-width:calc(var(--u)*1.2px);stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:.75}
+.mapSvg [data-k="rfar"]{stroke:var(--road);stroke-width:calc(var(--u)*1px)}
+.mapSvg [data-k="land"]{stroke:var(--coast);stroke-opacity:.6;stroke-width:calc(var(--u)*1.1px)}
+.mapSvg [data-k="green"]{fill:#E1E7D6}
+.mapSvg [data-k="beach"]{fill:#EFDDB8}
+.mapSvg [data-k="rminor"]{stroke:var(--road2);stroke-width:calc(var(--u)*.8px)}
+.mapSvg [data-k="rmajor"]{stroke:var(--road);stroke-width:calc(var(--u)*1.6px)}
+.mapSvg [data-k="shore"]{stroke:var(--coast);stroke-opacity:.5;stroke-width:calc(var(--u)*1px)}
+.mapSvg [data-k="paths"]{stroke:var(--road2);stroke-width:calc(var(--u)*1px);stroke-dasharray:calc(var(--u)*3px) calc(var(--u)*3px)}
+.mapSvg [data-k="bld"]{fill:#E9E0D0;stroke:#D3C6B1;stroke-width:calc(var(--u)*.6px)}
+.mapSvg [data-k="plot"]{stroke:#9A7A45;stroke-width:calc(var(--u)*1px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="layer"]{stroke:#9A7A45;stroke-width:calc(var(--u)*1.1px);opacity:0}
+.mapSvg [data-k="pool"]{fill:#A8CCC6;stroke:#6F9C98;stroke-width:calc(var(--u)*.8px);opacity:0}
+.mapSvg [data-k="extra"]{fill:#F1E6D2;stroke:#B8955A;stroke-width:calc(var(--u)*.8px);opacity:0}
+.mapSvg [data-k="suite"]{fill:rgba(180,104,74,.5);stroke:#B4684A;stroke-width:calc(var(--u)*1.6px);opacity:0}
+.mapSvg [data-k="wcase"]{stroke:var(--land);stroke-width:calc(var(--u)*7px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="walk"]{stroke:#B8955A;stroke-width:calc(var(--u)*2.6px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="trip"]{stroke:#B8955A;stroke-width:calc(var(--u)*1.6px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="head"]{fill:#FFFDF8;stroke:#9A7A45;stroke-width:calc(var(--u)*1.4px)}
+.mapSvg [data-k="pin"]{fill:#B8955A;stroke:#FFFDF8;stroke-width:calc(var(--u)*2px)}
+.mapSvg [data-k="ring"]{stroke:#B8955A;stroke-width:calc(var(--u)*1px)}
+.mapLabels{position:absolute;inset:0;pointer-events:none}
+.mapLabels>div{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap}
+.mapLabels p{margin:0}
+.mapLabels [data-l="town"]{font-family:var(--display);font-style:normal;font-size:clamp(15px,1.3vw,19px);color:var(--ink-2);translate:10px -50%}
+.mapLabels [data-l="town"]::before{content:"";position:absolute;left:-14px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--ink-2)}
+.mapLabels [data-l="home"]{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-d);translate:16px -50%}
+.mapLabels [data-l="poi"]{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);translate:-50% -50%}
+.mapLabels :is([data-l="walk"],[data-l="trip"]){translate:14px -50%;padding-left:12px;border-left:1px solid var(--brass)}
+.mapLabels :is([data-l="walk"],[data-l="trip"]) p:first-child{font-family:var(--display);font-style:normal;font-size:clamp(16px,1.35vw,20px);line-height:1.1;color:var(--ink)}
+.mapLabels :is([data-l="walk"],[data-l="trip"]) p+p{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.mapLabels :is([data-l="walk"],[data-l="trip"]) b{font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:0;color:var(--brass-d);margin-right:2px}
+.mapLabels [data-left]:is([data-l="walk"],[data-l="trip"]){translate:calc(-100% - 14px) -50%;padding:0 12px 0 0;border-left:0;border-right:1px solid var(--brass);text-align:right}
+.mapLabels [data-left][data-l="town"]{translate:calc(-100% - 10px) -50%}
+.mapLabels [data-left][data-l="town"]::before{left:auto;right:-14px}
+.mapStory{position:absolute;z-index:2;left:var(--gutter);top:50%;width:min(420px,30vw);pointer-events:none}
+.mapStory>div{position:absolute;left:0;top:0;width:100%;translate:0 -50%;visibility:hidden}
+.mapStory p,.mapStory ul{margin:0}
+.mapStory [data-s="eb"]{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-d)}
+.mapStory [data-s="big"]{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(40px,4.4vw,70px);line-height:1.02;margin-top:14px;color:var(--ink);text-wrap:balance}
+.mapStory [data-s="line"]{font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:var(--ink-2);margin-top:16px;max-width:32ch}
+.mapStory [data-s="rows"]{list-style:none;padding:0;margin-top:18px;border-top:1px solid rgba(154,122,69,.35)}
+.mapStory [data-s="rows"] li{padding:12px 0;border-bottom:1px solid rgba(154,122,69,.35)}
+.mapStory [data-s="rows"] b{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:400;font-size:clamp(22px,1.9vw,30px);line-height:1.1;color:var(--ink)}
+.mapStory [data-s="rows"] i{display:block;font-style:normal;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.mapStory [data-s="sw"]{display:inline-block;width:14px;height:14px;background:rgba(180,104,74,.5);border:1.5px solid #B4684A}
+.mapStory [data-s="note"]{font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+.mapStory [data-s="todo"]{display:inline-block;margin-top:16px;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);border:1px dashed rgba(180,104,74,.55);border-radius:999px;padding:4px 12px}
+.mapStory [data-s="todo"]::before{content:"TODO  ";font-weight:600}
+/* 11-30 admin: no line under the map; the furnishing film's wave comes up over the map's foot (no pale gap between) */
+.map .bar{display:none}
+/* 12-08 admin ("fix this gap, but don't create overflow"): the map meets the furnishing film in one join, the map's own
+   sage curving over the top of the picture (ScrollFilm BUILD top="sea"); no cream strip, no wash over the picture. The film
+   rises over the map's foot by the band's flat part, and the map's land fades into its sage just above, on the map's side */
+.map+.scrollFilm{margin-top:calc(-.4*clamp(54px,9.6vw,138px))}
+.map+.scrollFilm::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:calc(100% - 1px);height:clamp(60px,8vw,120px);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--stone) 86%,var(--teal) 14%));pointer-events:none}
+.mapCredit{position:absolute;z-index:2;left:var(--gutter);bottom:10px;font-size:9px;letter-spacing:.08em;color:var(--mute)}
+.map[data-end] .skip{opacity:0;pointer-events:none}
+@media (max-width:760px){
+ .mapStory{top:calc(76px + env(safe-area-inset-top,0px));right:var(--gutter);width:auto}
+ .mapStory>div{translate:0 0}
+ .mapStory [data-s="big"]{font-size:clamp(30px,9vw,42px);margin-top:8px}
+ .mapStory [data-s="line"]{margin-top:8px}
+ .mapStory [data-s="rows"]{margin-top:10px}
+ .mapStory [data-s="rows"] li{padding:7px 0}
+ .mapStory [data-s="rows"] b{font-size:20px}
+}
+
+
+/* the map, 2026-11-30: the world's land, the drives, the flights, Solaire marked large */
+.mapSvg [data-k="world"]{fill:var(--land);stroke:var(--coast);stroke-opacity:.45;stroke-width:calc(var(--u)*.9px)}
+.mapSvg [data-k="drive"]{stroke:#B8955A;stroke-width:calc(var(--u)*2.6px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="flight"]{stroke:#B8955A;stroke-width:calc(var(--u)*2px);stroke-dasharray:1;stroke-dashoffset:1}
+.mapSvg [data-k="place"],.mapSvg [data-k="apt"]{fill:#FFFDF8;stroke:#13303D;stroke-width:calc(var(--u)*1.6px)}
+.mapSvg [data-k="pin"]{fill:#B4684A;stroke:#FFFDF8;stroke-width:calc(var(--u)*2.4px)}
+.mapSvg [data-k="ring"]{stroke:#B4684A;stroke-width:calc(var(--u)*1.6px)}
+.mapLabels [data-l="home"]{translate:18px -50%;padding-left:16px;border-left:2px solid #B4684A}
+/* Solaire as the hero writes it: Fraunces 600, soft, upright; "Residence" in tracked small caps under it */
+.mapLabels [data-l="home"] p:nth-child(1){font-family:var(--display);font-style:normal;font-weight:600;font-size:clamp(36px,3.4vw,54px);line-height:.95;letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.mapLabels [data-l="home"] p:nth-child(2){font-family:var(--body);font-weight:400;font-size:clamp(10px,.8vw,12px);letter-spacing:.62em;text-transform:uppercase;color:var(--ink);margin-top:.6em}
+.mapLabels [data-l="home"] p:nth-child(3){font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#B4684A;margin-top:8px}
+.mapLabels [data-left][data-l="home"]{translate:calc(-100% - 18px) -50%;padding:0 16px 0 0;border-left:0;border-right:2px solid #B4684A;text-align:right}
+/* map labels knock the lines out behind their letters with a halo in the land's colour (a cartographer's halo, not a glow) */
+.mapLabels>div{--halo:#F8F2E7;text-shadow:0 0 2px var(--halo),0 0 3px var(--halo),0 0 5px var(--halo),0 0 8px var(--halo),1px 0 0 var(--halo),-1px 0 0 var(--halo),0 1px 0 var(--halo),0 -1px 0 var(--halo)}
+.mapLabels [data-l="apt"],.mapLabels [data-l="isle"]{--halo:#EDF2EE}
+.mapLabels [data-l="place"],.mapLabels [data-l="apt"]{translate:14px -50%;padding-left:12px;border-left:1px solid var(--brass)}
+.mapLabels [data-l="place"] p:first-child,.mapLabels [data-l="apt"] p:first-child{font-family:var(--display);font-style:normal;font-size:clamp(16px,1.35vw,20px);line-height:1.1;color:var(--ink)}
+.mapLabels [data-l="place"] p+p,.mapLabels [data-l="apt"] p+p{font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.mapLabels [data-l="place"] b,.mapLabels [data-l="apt"] b{font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:0;color:var(--brass-d)}
+.mapLabels [data-left]:is([data-l="place"],[data-l="apt"]){translate:calc(-100% - 14px) -50%;padding:0 12px 0 0;border-left:0;border-right:1px solid var(--brass);text-align:right}
+.mapLabels [data-l="isle"]{translate:10px -50%;font-family:var(--display);font-style:normal;font-size:clamp(18px,1.6vw,24px);color:var(--ink)}
+
+/* ---- 7 · why + enquiry over the furnishing film ---- */
+.why{position:absolute;z-index:2;left:50%;top:clamp(80px,14vh,150px);translate:-50% 0;width:min(92vw,880px);text-align:center;opacity:0;transition:opacity .9s ease}
+.scrollFilm[data-why] .why{opacity:1}
+.whyList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);margin-top:20px}
+.whyList li{display:grid;justify-items:center;gap:8px}
+.whyList .todo{margin-top:6px}
+.why .icon{width:40px;height:40px;overflow:visible}
+.scrollFilm[data-why] .why .icon path{stroke-dashoffset:0}
+.why .icon path{stroke:var(--brass-d)}
+.enquire{position:absolute;z-index:3;right:var(--gutter);top:50%;width:min(440px,calc(100% - 2*var(--gutter)));translate:calc(100% + 8vw) -50%;opacity:0;
+ transition:translate 1.2s cubic-bezier(.16,.8,.2,1),opacity .8s ease;padding:clamp(22px,2.4vw,36px);background:rgba(248,243,234,.9);border:1px solid rgba(184,149,90,.5)}
+.scrollFilm[data-end] .enquire{translate:0 -50%;opacity:1}
+.enquire .title{font-size:clamp(28px,2.8vw,42px)}
+.form{display:grid;gap:14px;margin-top:20px}
+.form label{display:grid;gap:4px}
+.form label span{font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.form em{font-style:normal;letter-spacing:.06em;text-transform:none;color:var(--terra);margin-left:10px}
+.form input{font:inherit;font-family:var(--display);font-size:19px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 0;outline:none;border-radius:0}
+.form input:focus{border-color:var(--brass)}
+.send{justify-self:start;margin-top:6px;border:1px solid var(--ink) !important;padding:13px 28px !important;font-size:11px !important;font-weight:500;letter-spacing:.26em;text-transform:uppercase;transition:background .4s ease,color .4s ease}
+.send:hover{background:var(--ink) !important;color:var(--ivory) !important}
+@media (max-width:820px){.why{top:30vh}.whyList{grid-template-columns:1fr;gap:14px}.enquire{top:auto;bottom:80px;translate:0 40px}.scrollFilm[data-end] .enquire{translate:0 0}}
+
+/* ---- 8 · footer ---- */
+.foot{padding-block:clamp(56px,6vw,96px) 26px}
+.footGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,110px);align-items:start}
+.footName{font-family:var(--display);font-weight:600;font-size:clamp(28px,3vw,44px);line-height:1}
+.footFacts{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px}
+.footFacts dt{font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--mute-dark)}
+.footFacts dd{font-family:var(--display);font-size:clamp(19px,1.6vw,23px);margin-top:4px}
+.small{font-size:12px;line-height:1.7;color:var(--mute-dark);max-width:90ch}
+.footEnd{margin-top:clamp(28px,3.5vw,48px)}
+.footEnd>p{padding-top:18px;border-top:1px solid rgba(230,207,159,.26)}
+@media (max-width:820px){.footGrid,.footFacts{grid-template-columns:1fr}}
+
+/* GENERAL RULE OF THIS PAGE (as Oystra's): every section arrives on scroll. data-reveal rises out of a soft blur, in order
+   (--i); "photo" opens from a cropped window while the picture inside settles; "line" draws its paths. Once. */
+.page [data-reveal]{opacity:0;transform:translateY(34px);filter:blur(10px);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.16,.8,.2,1),filter 1.1s ease;transition-delay:calc(var(--i,0)*110ms)}
+.page [data-reveal][data-in]{opacity:1;transform:none;filter:none}
+.page [data-reveal="photo"]{opacity:1;transform:none;filter:none;clip-path:inset(14% 7% 14% 7%);transition:clip-path 1.7s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+.page [data-reveal="photo"]>*{transform:scale(1.12);transition:transform 2.2s cubic-bezier(.16,.8,.2,1)}
+.page [data-reveal="photo"][data-in]{clip-path:inset(0)}
+.page [data-reveal="photo"][data-in]>*{transform:none}
+.page [data-reveal="line"]{opacity:1;transform:none;filter:none}
+.page [data-reveal="line"] path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .2s}
+.page [data-reveal="line"][data-in] path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.page [data-reveal],.page [data-reveal]>*{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.page [data-reveal="line"] path,.list svg path{stroke-dashoffset:0;transition:none}}
+
+/* the flight of a chosen home up to the residence section: its outline, lifted off the floor plan, in champagne brass */
+.flyer{position:fixed;z-index:60;pointer-events:none;border:1.5px solid var(--brass-d,#9A7A45);border-radius:6px;background:#F3E6CF no-repeat;transform-origin:50% 50%;will-change:transform,left,top;transition:opacity .8s ease}
+
+/* 11-30 admin: "Why Barbados" sits wholly in the ceiling, above the LED cove; the enquiry pane gets a full gallery frame */
+.why{top:clamp(20px,4.2vh,46px)}
+.whyList{margin-top:10px;gap:6px clamp(20px,3vw,48px)}
+.whyList li{gap:4px}
+.whyList .todo{margin-top:2px}
+.why .icon{width:30px;height:30px}
+.why .cap{margin-top:10px !important;font-size:9px}
+.enquire{background:rgba(250,246,238,.94);border:1px solid #B8955A;
+ box-shadow:inset 0 0 0 7px rgba(250,246,238,.94),inset 0 0 0 8px rgba(184,149,90,.55),0 24px 60px -18px rgba(20,30,40,.35)}
+@media (max-width:820px){.why{top:12vh}}
+/* 11-30 admin (red line on the screenshot): the enquiry is a tall pane standing in the room like a sheet of frosted glass,
+   from under the ceiling down to the floor's wave, right of the middle; no small framed card */
+@media (min-width:821px){
+ .enquire{left:52%;right:15%;width:auto;top:9vh;bottom:15vh;translate:0 6vh;display:grid;align-content:center;padding:clamp(28px,4vw,72px);
+  background:rgba(250,246,238,.95);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
+  border:0;box-shadow:inset 0 0 0 10px rgba(250,246,238,.96),inset 0 0 0 11px #B8955A,0 40px 90px -40px rgba(20,30,40,.45)}
+ .scrollFilm[data-end] .enquire{translate:0 0}
+ .enquire .title{font-size:clamp(34px,3.6vw,60px);margin-top:12px}
+ .enquire .form{gap:clamp(16px,2.6vh,30px);margin-top:clamp(22px,4vh,44px)}
+ .enquire .form input{font-size:22px;padding:8px 0}
+ .enquire .send{margin-top:clamp(8px,1.6vh,18px);padding:15px 34px !important}
+ /* readable: darker labels and rules, larger type, a solid button */
+ .enquire .eyebrow{font-size:12px;font-weight:600}
+ .enquire .form label span{font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--ink-2)}
+ .enquire .form input{font-size:24px;border-bottom:1px solid rgba(14,12,10,.45)}
+ .enquire .form input:focus{border-color:var(--brass-d);border-bottom-width:2px}
+ .enquire .send{background:var(--ink) !important;color:var(--ivory) !important;font-size:12px !important;font-weight:600}
+ .enquire .send:hover{background:var(--brass-d) !important;border-color:var(--brass-d) !important}
+}
+
+@media (max-width:820px){.filmFacts dd{font-size:clamp(22px,6.2vw,30px);white-space:normal}}
+/* 12-07 admin: the private-viewing pane moves to the left so the dome (right of the glass) stays clear; translucent frosted
+   glass, still readable: a light veil + strong blur, the text kept on ink */
+@media (min-width:821px){
+ .enquire{left:6%;right:auto;width:min(36vw,560px);top:9vh;bottom:15vh;translate:-6vw 0;
+  background:linear-gradient(160deg,rgba(252,249,243,.70),rgba(246,240,230,.56));
+  -webkit-backdrop-filter:blur(30px) saturate(1.2) brightness(1.04);backdrop-filter:blur(30px) saturate(1.2) brightness(1.04);
+  border:1px solid rgba(143,116,64,.95);
+  box-shadow:inset 0 0 0 9px rgba(255,255,255,.10),inset 0 0 0 10px rgba(143,116,64,.55),inset 0 1px 0 11px rgba(255,255,255,.0),
+   0 30px 80px -28px rgba(24,18,10,.50),0 2px 10px rgba(24,18,10,.10)}
+ .enquire .title{color:var(--deep)}
+ .enquire .form label span{color:var(--ink)}
+ .enquire .form input{border-bottom-color:rgba(14,12,10,.6)}
+ .scrollFilm[data-end] .enquire{translate:0 0}
+ .enquire .form input{background:transparent}
+}
+
+/* 12-08 admin: "fix these labels to appear on empty sky, not crossing bars". The "Why Saadiyat" layer covers the stage
+   as the picture does (object-fit: cover of 16:9), so every item is placed in shares of the picture (Enquiry.tsx PANE,
+   measured on build/hd): each in its own clear pane, in the sky between the window head (10 %) and the horizon. */
+.why{inset:0;top:0;left:0;translate:none;width:auto;container-type:size;pointer-events:none}
+.why>*{--W:max(100cqw,177.778cqh);--H:max(100cqh,56.25cqw);--X0:calc((100cqw - var(--W))/2);--Y0:calc((100cqh - var(--H))/2)}
+.whyHead{position:absolute;left:calc(var(--X0) + var(--W)*.501);top:calc(var(--Y0) + var(--H)*.135);translate:-50% 0;margin:0;white-space:nowrap;
+ font-size:clamp(10px,calc(var(--W)*.0066),14px);font-weight:600;letter-spacing:.32em}
+.whyList{position:static;display:block;margin:0}
+.whyList li{position:absolute;left:calc(var(--X0) + var(--W)*var(--x));top:calc(var(--Y0) + var(--H)*.19);width:calc(var(--W)*var(--w));translate:-50% 0;
+ display:grid;justify-items:center;gap:calc(var(--H)*.008);text-align:center}
+.why .icon{width:clamp(22px,calc(var(--W)*.018),40px);height:clamp(22px,calc(var(--W)*.018),40px)}
+.why .key{font-size:clamp(16px,calc(var(--W)*.0145),30px);line-height:1.08;text-wrap:balance}
+.why .cap{margin-top:calc(var(--H)*.012) !important;font-size:clamp(8.5px,calc(var(--W)*.0058),12px);letter-spacing:.16em;line-height:1.45;color:var(--ink-2);text-wrap:balance}
+/* portrait screens: only the wide middle pane is in view (the picture is cropped to its middle ~26 %): the heading and the
+   four items stand in it, two by two, in the sky */
+@media (max-aspect-ratio:1/1){
+ .whyHead{top:calc(var(--Y0) + var(--H)*.12)}
+ .whyList li{width:calc(var(--W)*.086);top:calc(var(--Y0) + var(--H)*.165)}
+ .whyList li:nth-child(odd){left:calc(var(--X0) + var(--W)*.4535)}
+ .whyList li:nth-child(even){left:calc(var(--X0) + var(--W)*.5495)}
+ .whyList li:nth-child(n+3){top:calc(var(--Y0) + var(--H)*.31)}
+ .why .icon{width:22px;height:22px}
+ .why .key{font-size:16px}
+ .why .cap{font-size:8px;letter-spacing:.12em}
+}

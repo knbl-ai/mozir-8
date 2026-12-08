@@ -1,0 +1,69 @@
+/* 1 · the intro's motion layer (IntroMotion.tsx): gold lines and type over the scroll film, one beat at a time.
+   Colours from the opening (champagne #E8B877 / #FFE2B0); type from the page (--display serif, --body). */
+.svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+
+/* the dome: the cage's law in gold, drawing itself from the centre out on load */
+.cage{will-change:transform,opacity}
+.cage path{fill:none;stroke:#F2CF97;vector-effect:non-scaling-stroke;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1;
+ animation:mgDraw 1.5s cubic-bezier(.55,0,.2,1) both;animation-delay:calc(.2s + var(--d) * 1.5s)}
+.l1 path{stroke-width:1.2;opacity:.8;filter:drop-shadow(0 0 4px rgba(255,214,160,.55))}
+.l1 .sq{stroke-width:.9;animation-delay:calc(.75s + var(--d) * 1.5s)}
+.l2 path{stroke-width:.7;stroke:#E3BE86;opacity:.55;animation-delay:calc(.6s + var(--d) * 1.6s)}
+.l2 .sq{opacity:.4}
+@keyframes mgDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* the water: the horizon from the middle out */
+.hz{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 6px rgba(255,226,180,.8))}
+
+/* mid-screen line, letter by letter with the scroll (--p in, --q out) */
+.mid{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;pointer-events:none;visibility:hidden;
+ --p:0;--q:0;color:#FFF8EE;translate:0 calc(var(--q) * -40px);opacity:calc(1 - var(--q));filter:blur(calc(var(--q) * 8px))}
+.mid::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,120vw);height:min(560px,80vh);translate:-50% -50%;z-index:-1;
+ background:radial-gradient(closest-side,rgba(14,12,10,.55),rgba(14,12,10,.28) 55%,transparent);opacity:min(1,calc(var(--p) * 3))}
+.midEye{display:inline-flex;align-items:center;gap:16px;font-size:11px;font-weight:500;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#F0CF9C;
+ opacity:min(1,calc(var(--p) * 4));text-shadow:0 1px 10px rgba(14,12,10,.7)}
+.midEye::before,.midEye::after{content:"";width:calc(min(1,var(--p) * 2.5) * clamp(28px,4vw,64px));height:1px;background:linear-gradient(90deg,transparent,#E8B877)}
+.midEye::after{background:linear-gradient(270deg,transparent,#E8B877)}
+.midLine{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(46px,7.4vw,124px);line-height:1;letter-spacing:.01em;white-space:nowrap;
+ filter:drop-shadow(0 2px 0 rgba(110,70,25,.3)) drop-shadow(0 10px 30px rgba(14,12,10,.55))}
+.midLine span{display:inline-block;--k:clamp(0,calc(var(--p) * 22 - var(--i) * 1),1);opacity:var(--k);translate:0 calc((1 - var(--k)) * .35em);filter:blur(calc((1 - var(--k)) * 12px));
+ color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(100deg,#FFF9F0 0%,#FCEBD0 35%,#E9C38E 50%,#FCEBD0 65%,#FFF9F0 100%);background-size:900% 100%;
+ background-position:calc(var(--i) * 7% + (1 - var(--p)) * 40%) 0}
+.midSub{display:flex;align-items:center;gap:14px;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#EED3A8;
+ opacity:clamp(0,calc(var(--p) * 3 - 2),1);text-shadow:0 1px 10px rgba(14,12,10,.8)}
+.midSub i{width:4px;height:4px;rotate:45deg;background:#E8B877;display:block}
+
+/* the flight: a measured line from the Louvre to the terrace */
+.flBox{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:calc(12vh + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto 1fr auto;
+ align-items:center;gap:clamp(12px,2vw,28px);pointer-events:none;visibility:hidden;color:#FFF8EE}
+.flA,.flB{font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#F0CF9C;text-shadow:0 1px 10px rgba(14,12,10,.85)}
+.track{position:relative;height:18px;display:block}
+.flLine{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,#E8B877,#FFE2B0 50%,#E8B877);transform-origin:0 50%;transform:scaleX(0);
+ box-shadow:0 0 8px rgba(255,214,160,.7)}
+.track::before,.track::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#E8B877}
+.track::before{left:0}.track::after{right:0}
+.flDot{position:absolute;top:50%;left:0;width:9px;height:9px;border-radius:50%;translate:-50% -50%;background:#FFF3E6;box-shadow:0 0 0 4px rgba(232,184,119,.25),0 0 14px rgba(255,238,223,.95)}
+.flMid{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;display:grid;justify-items:center;gap:4px;white-space:nowrap}
+.flMid b{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,54px);line-height:1;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 18px rgba(14,12,10,.7)}
+.flMid small{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#EED3A8;text-shadow:0 1px 10px rgba(14,12,10,.85)}
+
+/* the residence: a ring drawn round it as the camera circles */
+.ring{fill:none;stroke:#FFE2B0;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,214,160,.85))}
+.dot{fill:#FFF3E6;filter:drop-shadow(0 0 7px rgba(255,238,223,.95))}
+
+/* the index of beats, right edge */
+.idx{position:absolute;z-index:3;right:var(--gutter);top:50%;translate:0 -50%;list-style:none;margin:0;padding:0 0 0 22px;display:grid;gap:18px;pointer-events:none;--fill:0}
+.idx::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:rgba(255,248,238,.22)}
+.idx::after{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#E8B877;transform-origin:50% 0;transform:scaleY(var(--fill));box-shadow:0 0 6px rgba(255,214,160,.8)}
+.idx li{display:grid;gap:2px;font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,248,238,.62);transition:color .6s ease,translate .6s ease;text-shadow:0 1px 2px rgba(14,12,10,.9),0 1px 12px rgba(14,12,10,.9)}
+.idx small{font-family:var(--display);font-size:13px;letter-spacing:.08em;color:rgba(232,184,119,.6);transition:color .6s ease}
+.idx li[data-on]{color:#FFF8EE;translate:4px 0}
+.idx li[data-on] small{color:#F2CF97}
+
+@media (max-width:760px){.idx{display:none}.flA,.flB{font-size:9px;letter-spacing:.2em}.midSub{flex-direction:column;gap:6px}.midSub i{display:none}}
+@media (prefers-reduced-motion:reduce){.cage path{animation:none;stroke-dashoffset:0}}
+:global([data-lines]) .cage{visibility:hidden !important}
+/* 12-07 admin: the index's line ran through its labels (the page's list reset wins over the ol's padding): the gap sits on the items */
+ol.idx{padding:0}
+ol.idx li{padding-left:24px}
+.dot{transition:opacity .3s ease}
