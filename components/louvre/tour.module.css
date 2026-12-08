@@ -1,0 +1,161 @@
+/* The residence tour (ResidenceTour.tsx), ported from Oystra's (components/oystra/tour.module.css) in the Solaire palette.
+   The suite's top-down is 16:9, not square: the "beside" layout gives the plan five parts and the photograph eight. */
+.tour{--pad:clamp(16px,2.6vw,48px);--fit:calc(100vh - 250px);max-width:1840px;margin-inline:auto;padding-inline:var(--pad);display:grid;gap:clamp(28px,3.4vw,56px)}
+.tour .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px;padding-inline:clamp(4px,2vw,36px)}
+.tour .head h2{font-size:clamp(34px,4.4vw,68px);margin-top:10px}
+.tour .rooms{display:flex;flex-wrap:wrap;gap:6px clamp(16px,2vw,30px)}
+.tour .rooms button{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);padding:8px 0;border-bottom:1px solid transparent;transition:color .4s ease,border-color .4s ease}
+.tour .rooms button[data-on]{color:var(--ink);border-color:var(--brass-d)}
+
+/* the plan: the top-down picture, everything but the current room washed with pearl, the room's outline drawn */
+.plan{position:relative;aspect-ratio:1}
+/* the plan arrives by fading only: a blur or a shift would lift it off the pearl it is blended into */
+.tour .plan[data-reveal]{transform:none;filter:none}
+/* the picture's own cream ground is feathered away at the edges, so no square shows on the pearl */
+.plan img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.wash{fill:var(--pearl);fill-opacity:.6;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.wash[data-on]{opacity:1}
+.zone{fill:transparent;stroke:var(--brass-d);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;cursor:pointer}
+.zone[data-on]{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 6px rgba(255,238,223,.9))}
+
+.tour .name{font-family:var(--display);font-style:normal;font-weight:400;line-height:1.05;margin-top:8px}
+.tour .line{margin-top:10px;color:var(--mute);max-width:42ch}
+
+/* the photograph: pictures cross-fade; each one moves slowly for as long as it stays */
+.tour .photo{position:relative;display:block;width:100%;overflow:hidden;cursor:zoom-in;background:var(--stone)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:var(--hold) linear both}
+.tour[data-held] .photo img{animation-play-state:paused}
+/* a room shown as its film take: the camera already moves, so no slow drift on top */
+.photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes settle{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes pan{from{object-position:22% 50%}to{object-position:78% 50%}}
+
+/* one mark per photograph of the room */
+.ticks{display:flex;gap:6px}
+.tour .ticks button{flex:1;max-width:72px;padding:10px 0;cursor:pointer}
+.ticks i{display:block;height:2px;background:rgba(18,48,63,.16);position:relative;overflow:hidden}
+.ticks i::after{content:"";position:absolute;inset:0;background:var(--brass-d);transform-origin:0 50%;transform:scaleX(0)}
+.ticks [data-state="done"] i::after{transform:none}
+.ticks [data-state="now"] i::after{transform:scaleX(var(--p,0))}
+
+/* ---- beside: plan left, photograph right ---- */
+/* The photograph is always shown whole, in its own 16:9 shape, as tall as the plan beside it. So one size rules the
+   section: --plan, the plan's side and the photograph's height. It is the smaller of what the screen's height allows
+   (heading and caption counted) and what its width allows (plan + gap + a 16:9 photograph = 2.7778 × --plan + gap).
+   The section is exactly that wide and sits in the middle of the page, so heading, plan and photograph share edges. */
+.tour[data-layout="beside"]{--gap:clamp(20px,3vw,56px);--plan:max(300px,min(calc(100vh - 370px),calc((100vw - 2*var(--pad) - var(--gap) - 16px)/2.7778)));
+ max-width:calc(var(--plan)*2.7778 + var(--gap) + 2*var(--pad))}
+.tour[data-layout="beside"] .head{padding-inline:0}
+.tour[data-layout="beside"] .stage{display:grid;grid-template-columns:var(--plan) minmax(0,1fr);gap:var(--gap);align-items:start}
+.tour[data-layout="beside"] .side{display:grid;gap:clamp(10px,1.4vw,22px)}
+.tour[data-layout="beside"] .photoCol{display:grid;gap:clamp(10px,1.4vw,22px);min-width:0}
+.tour[data-layout="beside"] .photo{aspect-ratio:16/9}
+.tour[data-layout="beside"] .photo img{animation-name:breathe}
+@keyframes breathe{from{transform:scale(1.03)}to{transform:scale(1)}}
+.tour[data-layout="beside"] .name{font-size:clamp(30px,3.2vw,52px)}
+.tour[data-layout="beside"] .caption{min-height:8.5em}
+.under{display:grid;gap:8px;min-width:0}
+
+/* the strip of photographs to come, as wide as the photograph above it, fading out at its right end */
+.strip{position:relative;display:flex;gap:10px;overflow:hidden;
+ -webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
+.tour .strip button{flex:none;width:clamp(112px,8.6vw,156px);display:grid;gap:6px;text-align:left;cursor:pointer;opacity:.58;transition:opacity .5s ease}
+.tour .strip button:hover,.tour .strip button[data-now]{opacity:1}
+.strip span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}
+.strip img{aspect-ratio:3/2;object-fit:cover;transition:transform .9s cubic-bezier(.16,.8,.2,1)}
+.tour .strip button:hover img{transform:scale(1.04)}
+.strip i{display:block;height:2px;position:relative;overflow:hidden}
+.strip [data-now] i{background:rgba(18,48,63,.16)}
+.strip [data-now] i::after{content:"";position:absolute;inset:0;background:var(--brass-d);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tour .under p{font-size:13px;color:var(--mute)}
+
+/* ---- over: the photograph across the section, the plan as a card on it ---- */
+.tour[data-layout="over"] .photoCol{position:relative}
+.tour[data-layout="over"] .photo{height:max(340px,min(var(--fit),calc((100vw - 2*var(--pad))*.5625)))}
+.tour[data-layout="over"] .photo img{animation-name:settle;animation-timing-function:cubic-bezier(.16,.8,.2,1)}
+.card{position:absolute;left:clamp(12px,1.6vw,28px);bottom:clamp(12px,1.6vw,28px);width:clamp(230px,22vw,400px);padding:10px 16px 8px;background:rgba(246,241,234,.92);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 60px rgba(4,18,28,.28)}
+.card .plan{margin-inline:-8px}
+.card .zone{stroke-width:7}
+.card .caption{min-height:4.6em;margin-top:2px}
+.tour[data-layout="over"] .name{font-size:clamp(22px,1.9vw,32px)}
+.card .eyebrow,.card p:first-child{font-size:10px}
+
+@media (max-width:900px){
+ .tour[data-layout="beside"]{--plan:min(100%,520px);max-width:none}
+ .tour[data-layout="beside"] .stage{grid-template-columns:1fr}
+ .tour[data-layout="beside"] .photoCol{order:-1}
+ .tour[data-layout="over"] .photo{height:62vw}
+ .card{position:static;width:auto;box-shadow:none;background:none;padding:12px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.photo img{animation:none}}
+
+/* the head's right side: the room names (for the home that has photographs) and the way down to the selector */
+.headSide{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px clamp(20px,3vw,48px)}
+.headSide .other:only-child{margin-left:auto}
+.tour .other{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--brass-d);cursor:pointer;transition:color .4s ease,border-color .4s ease}
+.tour .other:hover{color:var(--brass-d)}
+/* a home whose own plan and photographs are still to come: its outline (or the developer's plan) and one quiet picture */
+.outline{position:static !important;display:block;width:100%;height:100%}
+.outline path{fill:var(--sand);stroke:var(--brass);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tour .soon{position:absolute;inset:auto 0 6%;text-align:center;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.wait{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--stone)}
+.wait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wait>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(10px,1.4vw,22px);text-align:center;padding:24px;background:radial-gradient(60% 55% at 50% 50%,rgba(246,241,234,.82),rgba(246,241,234,0) 100%)}
+.tour .waitLine{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(24px,2.8vw,46px);line-height:1.1;max-width:18ch;color:var(--ink)}
+
+/* ---- Solaire: the plan stands upright (9:16) in a narrow column, the photograph takes the rest; the room's name and
+   line sit under the photograph beside the strip (admin 2026-11-30: the lying plan left the column half empty) ---- */
+.tour[data-layout="beside"]{--gap:clamp(20px,2.6vw,48px);--pw:clamp(230px,23.5vw,390px);max-width:1640px}
+.tour[data-layout="beside"] .stage{grid-template-columns:var(--pw) minmax(0,1fr)}
+.plan{aspect-ratio:9/16}
+.plan img{mix-blend-mode:normal;-webkit-mask:none;mask:none;border-radius:4px;object-fit:cover}
+.zone{stroke-width:4}
+.wash{fill:#F8F3EA;fill-opacity:.62}
+.tour .side{align-content:start}
+.below{display:grid;grid-template-columns:minmax(15em,3fr) minmax(0,7fr);gap:clamp(18px,2.4vw,40px);align-items:start}
+.tour[data-layout="beside"] .caption{min-height:0}
+.tour[data-layout="beside"] .below .name{font-size:clamp(26px,2.5vw,40px);margin-top:6px}
+.below .line{margin-top:8px;font-size:15px;line-height:1.5}
+/* a home without photographs yet: its outline on its floor, and a quiet picture */
+.homePlan{position:relative;aspect-ratio:1;display:grid;place-items:center;background:#F1EADF;border-radius:4px}
+.homePlan svg{width:92%;height:88%}
+.homePlan .floor{fill:#FBF8F2;stroke:rgba(154,122,69,.5);stroke-width:.12}
+.homePlan .other{fill:#EFE7DA;stroke:rgba(14,12,10,.18);stroke-width:.08}
+.homePlan .this{fill:#E7CC8E;stroke:#8F7440;stroke-width:.35;stroke-linejoin:round}
+/* a home in production (every home but the one on show): the dome's lattice drawn faintly on sand, a light centre for the
+   words, its type and areas, the way to a private viewing. Nothing reads as missing: it is a designed card */
+.prod{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:radial-gradient(90% 80% at 50% 45%,#FBF8F2 0%,#F1EADF 62%,#E8DFD0 100%);box-shadow:inset 0 0 0 1px rgba(180,151,92,.35)}
+.lattice{position:absolute;inset:0;width:100%;height:100%}
+.lattice line{stroke:#B4975C;stroke-width:.8;stroke-opacity:.55}
+.prod>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(10px,1.2vw,18px);text-align:center;padding:clamp(18px,3vw,48px)}
+.prodLine{max-width:40ch;font-size:clamp(14px,1.05vw,16px);line-height:1.55;color:var(--ink-2)}
+.prodFacts{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,2.6vw,44px);padding-block:clamp(8px,1vw,14px);border-block:1px solid rgba(143,116,64,.3)}
+.prodFacts dt{font-size:9.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.prodFacts dd{margin:2px 0 0;font-family:var(--display);font-size:clamp(17px,1.5vw,23px);line-height:1.2;font-variant-numeric:lining-nums;color:var(--ink)}
+.prod .other{border-color:var(--brass-d)}
+.homePlan .core{fill:#EEE8DD;stroke:none}
+.homePlan .thisBal{fill:#D8B771;opacity:.75}
+.homePlanCap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:9.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+/* the rooms on the top-down: a soft gold veil, the outline drawing itself, the name; pointed at: a preview of the photograph */
+.zone{fill:rgba(226,201,143,0);transition:fill .5s ease}
+.zone[data-on]{fill:rgba(226,201,143,.16)}
+.zone[data-peek]{fill:rgba(226,201,143,.28)}
+.zone:focus-visible{outline:none;fill:rgba(226,201,143,.28)}
+.zoneTag{position:absolute;translate:-50% -50%;max-width:none;display:grid;justify-items:center;gap:5px;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.zoneTag[data-on],.zoneTag[data-peek]{opacity:1}
+.zoneTag[data-side="l"]{translate:-22% -50%;justify-items:start}.zoneTag[data-side="r"]{translate:-78% -50%;justify-items:end}
+.zoneTag span{padding:4px 9px 3px;background:rgba(251,248,241,.92);border:1px solid var(--brass-d);font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-d);white-space:nowrap}
+.zoneTag img{width:clamp(110px,10vw,150px);aspect-ratio:3/2;object-fit:cover;border-radius:2px;box-shadow:0 12px 30px -10px rgba(29,27,24,.5);outline:2px solid #FBF8F1;animation:peekIn .4s cubic-bezier(.16,.8,.2,1) both}
+.zoneTag i{font-style:normal;font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);background:rgba(251,248,241,.85);padding:1px 6px}
+@keyframes peekIn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.zoneTag img{animation:none}}
+@media (max-width:640px){.prod{aspect-ratio:auto;min-height:460px}.prod>div{position:relative;inset:auto;min-height:460px;padding:32px 20px}}
+@media (max-width:900px){.tour[data-layout="beside"] .stage{grid-template-columns:1fr}.below{grid-template-columns:1fr}
+ .tour .side{justify-items:center}.plan,.homePlan{width:min(74%,300px)}}
+
+.stripWait{display:block;aspect-ratio:3/2;background:linear-gradient(135deg,#EFE8DC,#E2D7C5)}
+.photo{position:relative}
