@@ -43,7 +43,7 @@ export type LandingCopy = {
  };
  projects: {
   title: string; lede: string; newTab: string; more: string;
-  tower: ProjectCopy; daycare: ProjectCopy; garden: ProjectCopy; salesGallery: ProjectCopy; openHouse: ProjectCopy; interior: ProjectCopy; penthouse: ProjectCopy; boutique: ProjectCopy; heritage: ProjectCopy; furniture: ProjectCopy;
+  tower: ProjectCopy; daycare: ProjectCopy; garden: ProjectCopy; salesGallery: ProjectCopy; openHouse: ProjectCopy; interior: ProjectCopy; penthouse: ProjectCopy; boutique: ProjectCopy; heritage: ProjectCopy; furniture: ProjectCopy; villa: ProjectCopy;
  };
  footer: { line: string; contact: string; whatsapp: string; whatsappText: string };
  thanks: { kicker: string; title: string; body: (email: string | null) => string; next: string; home: string; projects: string };
@@ -136,18 +136,18 @@ const en: LandingCopy = {
   sig: {
    name: 'Signature', tagline: 'A whole project, told in luxury', open: 'Open the Signature page',
    get: [
-    { name: 'The project page', spec: 'Scroll opening · film · tour', use: 'Your private project site, ready to share', ratio: '16:9' },
-    { name: 'The project film', spec: '79 s · 16:9', use: 'Launch, sales office, YouTube', ratio: '16:9' },
-    { name: 'Highlights', spec: '40 s · 16:9', use: 'Ads, portals, WhatsApp', ratio: '16:9' },
+    { name: 'The project page', spec: 'Scroll opening · film · rooms', use: 'Your private project site, ready to share', ratio: '16:9' },
+    { name: 'The project film', spec: '100 s · 16:9', use: 'Launch, sales office, YouTube', ratio: '16:9' },
+    { name: 'The phone page', spec: 'Scroll widgets · 9:16', use: 'WhatsApp, Stories, buyers on the move', ratio: '9:16' },
    ],
    why: [
-    { title: 'The building, true to the drawings', body: 'Residences, floors and homes from the developer’s layouts.' },
-    { title: 'Every home selectable', body: 'Choose a floor in the lift, then a home on the plan.' },
+    { title: 'The building, true to the drawings', body: 'Floors, rooms and details from the architect’s layouts.' },
+    { title: 'Every room in its place', body: 'The plan, level by level, with the films and stills of each space.' },
     { title: 'Scroll-driven films', body: 'The page moves through the project as the buyer scrolls.' },
     { title: 'The place on the map', body: 'Real roads to every landmark, in minutes.' },
     { title: 'Made by hand', body: 'Directed and approved step by step with you.' },
    ],
-   note: 'Shown with Oystra by Richmind.', all: 'See the full project page',
+   note: 'Shown with Banana Island Villa, Lagos.', all: 'See the full project page',
   },
  },
  styles: {
@@ -174,6 +174,7 @@ const en: LandingCopy = {
   boutique: { kind: 'Boutique building', name: 'N°8 KLEE', body: 'Three homes to step into, a garden duplex floor by floor.', cta: 'Open N°8 KLEE' },
   heritage: { kind: 'Historic building, Lisbon', name: 'Borges 15', body: 'A Lapa house rebuilt from its plans, with a duplex to walk through.', cta: 'Open Borges 15' },
   interior: { kind: 'Interior design, Tel Aviv', name: 'Hayarkon', body: 'A gallery home in teak, limestone and one blue, room by room and material by material.', cta: 'Open Hayarkon' },
+  villa: { kind: 'Signature · Villa, Lagos', name: 'Banana Island Villa', body: 'A whole villa told in luxury: a scroll-driven opening, a 100 s film and every room on its plan.', cta: 'Open Banana Island Villa' },
   furniture: { kind: 'Furniture maker, Cancún', name: 'Studio ORYX', body: 'Ten hand-made pieces placed in one bedroom from its plan, with a film of the room.', cta: 'Open Studio ORYX' },
  },
  footer: { line: 'residence.tech by KNBL', contact: 'info@residence.tech', whatsapp: 'Chat on WhatsApp', whatsappText: 'Hi, I saw residence.tech and I’d like to talk about a project.' },
@@ -275,18 +276,18 @@ const he: LandingCopy = {
   sig: {
    name: 'Signature', tagline: 'פרויקט שלם, מסופר ביוקרה', open: 'לעמוד Signature',
    get: [
-    { name: 'אתר הפרויקט', spec: 'פתיחה בגלילה · סרט · סיור', use: 'אתר פרטי לפרויקט, מוכן לשיתוף', ratio: '16:9' },
-    { name: 'סרט הפרויקט', spec: '79 שנ׳ · 16:9', use: 'השקה, משרד מכירות, YouTube', ratio: '16:9' },
-    { name: 'היילייטס', spec: '40 שנ׳ · 16:9', use: 'מודעות, פורטלים, WhatsApp', ratio: '16:9' },
+    { name: 'אתר הפרויקט', spec: 'פתיחה בגלילה · סרט · חדרים', use: 'אתר פרטי לפרויקט, מוכן לשיתוף', ratio: '16:9' },
+    { name: 'סרט הפרויקט', spec: '100 שנ׳ · 16:9', use: 'השקה, משרד מכירות, YouTube', ratio: '16:9' },
+    { name: 'עמוד הנייד', spec: 'וידג׳טים בגלילה · 9:16', use: 'WhatsApp, סטוריז, קונים בדרכים', ratio: '9:16' },
    ],
    why: [
-    { title: 'הבניין לפי השרטוטים', body: 'בניינים, קומות ודירות מתוכניות היזם.' },
-    { title: 'כל דירה ניתנת לבחירה', body: 'בוחרים קומה במעלית, ואז דירה בתוכנית.' },
+    { title: 'הבניין לפי השרטוטים', body: 'קומות, חדרים ופרטים מתוכניות האדריכל.' },
+    { title: 'כל חדר במקומו', body: 'התוכנית קומה אחר קומה, עם הסרטים והתמונות של כל חלל.' },
     { title: 'סרטים שזזים בגלילה', body: 'העמוד עובר דרך הפרויקט בזמן שהקונה גולל.' },
     { title: 'המקום על המפה', body: 'דרכים אמיתיות לכל נקודת ציון, בדקות.' },
     { title: 'עבודת יד', body: 'בבימוי ובאישור שלכם, שלב אחר שלב.' },
    ],
-   note: 'מוצג עם Oystra של Richmind.', all: 'לעמוד הפרויקט המלא',
+   note: 'מוצג עם Banana Island Villa, לגוס.', all: 'לעמוד הפרויקט המלא',
   },
  },
  styles: {
@@ -313,6 +314,7 @@ const he: LandingCopy = {
   boutique: { kind: 'בניין בוטיק', name: 'N°8 KLEE', body: 'שלוש דירות להיכנס אליהן, ודופלקס גן קומה אחר קומה.', cta: 'ל־N°8 KLEE' },
   heritage: { kind: 'בניין היסטורי, ליסבון', name: 'Borges 15', body: 'בית בלאפה שנבנה מחדש מהתוכניות, עם דופלקס לסיור.', cta: 'לבורז׳ש 15' },
   interior: { kind: 'עיצוב פנים, תל אביב', name: 'הירקון', body: 'בית גלריה בטיק, אבן גיר וכחול אחד, חדר אחר חדר וחומר אחר חומר.', cta: 'להירקון' },
+  villa: { kind: 'Signature · וילה, לגוס', name: 'Banana Island Villa', body: 'וילה שלמה, מסופרת ביוקרה: פתיחה בגלילה, סרט של 100 שניות וכל חדר בתוכנית שלו.', cta: 'ל־Banana Island Villa' },
   furniture: { kind: 'יצרן רהיטים, קנקון', name: 'Studio ORYX', body: 'עשרה רהיטים בעבודת יד, מוצבים בחדר שינה אחד לפי התוכנית, עם סרטון של החדר.', cta: 'ל־Studio ORYX' },
  },
  footer: { line: 'residence.tech by KNBL', contact: 'info@residence.tech', whatsapp: 'דברו איתנו בוואטסאפ', whatsappText: 'היי, ראיתי את residence.tech ואשמח לדבר על פרויקט.' },

@@ -12,14 +12,16 @@ import f from './films.module.css';
 
 const AUTO_MS = 6000;
 const M = '/projects/shirat-hayam/highlights';
-// The ring's cards: the three Apt Highlights styles (each opens its Alma Bay style page). The Signature card (-> /oystra)
-// was taken off the landing 11-29; git history has it, /oystra stays up as an unlisted page.
+// The ring's cards: the three Apt Highlights styles (each opens its Alma Bay style page) and Signature, the luxury package
+// for a whole project, shown with the Banana Island Villa in Lagos (opens its page; the card plays a 9 s phone crop of the film).
 type Card = { slug: string; no: string; name: string; tagline: string; href: string; img: string; video: string; start: number; sig?: boolean };
 const cardsFor = (lang: string, sig: { name: string; tagline: string }): Card[] => [
  ...FILM_STYLES.map(s => ({ slug: s.slug, no: s.no, name: s.name, tagline: s.tagline, href: `/alma-bay/films/${s.slug}?lang=${lang}`,
   img: heMedia(`${M}/card-${s.slug}.jpg`, s.slug, lang), video: heMedia(s.cuts[2].src, s.slug, lang), start: 4 })),
+ { slug: 'signature', no: '04', name: sig.name, tagline: sig.tagline, href: '/banana-island-villa', img: '/projects/banana-island-villa/landing/card-signature.jpg',
+   video: '/projects/banana-island-villa/landing/banana-phone-916.mp4', start: 0, sig: true },
 ];
-const N = FILM_STYLES.length;
+const N = FILM_STYLES.length + 1;
 
 // Landing section (#films, shareable): one home's directed films in three styles on a 3D carousel. The band takes the
 // colour of the style in front; the front card plays its phone cut; clicking it (or "Open") opens the style page in a new tab.
