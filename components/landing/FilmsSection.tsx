@@ -18,7 +18,7 @@ type Card = { slug: string; no: string; name: string; tagline: string; href: str
 const cardsFor = (lang: string, sig: { name: string; tagline: string }): Card[] => [
  ...FILM_STYLES.map(s => ({ slug: s.slug, no: s.no, name: s.name, tagline: s.tagline, href: `/alma-bay/films/${s.slug}?lang=${lang}`,
   img: heMedia(`${M}/card-${s.slug}.jpg`, s.slug, lang), video: heMedia(s.cuts[2].src, s.slug, lang), start: 4 })),
- { slug: 'signature', no: '04', name: sig.name, tagline: sig.tagline, href: '/banana-island-villa', img: '/projects/banana-island-villa/landing/card-signature.jpg',
+ { slug: 'signature', no: '04', name: sig.name, tagline: sig.tagline, href: '/banana-island-villa', img: '/projects/banana-island-villa/landing/card-hero.jpg',
    start: 0, sig: true },   // no film: the card stays on the villa's phone hero
 ];
 const N = FILM_STYLES.length + 1;
