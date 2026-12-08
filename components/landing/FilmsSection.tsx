@@ -13,13 +13,13 @@ import f from './films.module.css';
 const AUTO_MS = 6000;
 const M = '/projects/shirat-hayam/highlights';
 // The ring's cards: the three Apt Highlights styles (each opens its Alma Bay style page) and Signature, the luxury package
-// for a whole project, shown with the Banana Island Villa in Lagos (opens its page; the card plays a 9 s phone crop of the film).
-type Card = { slug: string; no: string; name: string; tagline: string; href: string; img: string; video: string; start: number; sig?: boolean };
+// for a whole project, shown with the Banana Island Villa in Lagos (opens its page; its card is the phone hero of that page).
+type Card = { slug: string; no: string; name: string; tagline: string; href: string; img: string; video?: string; start: number; sig?: boolean };
 const cardsFor = (lang: string, sig: { name: string; tagline: string }): Card[] => [
  ...FILM_STYLES.map(s => ({ slug: s.slug, no: s.no, name: s.name, tagline: s.tagline, href: `/alma-bay/films/${s.slug}?lang=${lang}`,
   img: heMedia(`${M}/card-${s.slug}.jpg`, s.slug, lang), video: heMedia(s.cuts[2].src, s.slug, lang), start: 4 })),
  { slug: 'signature', no: '04', name: sig.name, tagline: sig.tagline, href: '/banana-island-villa', img: '/projects/banana-island-villa/landing/card-signature.jpg',
-   video: '/projects/banana-island-villa/landing/banana-phone-916.mp4', start: 0, sig: true },
+   start: 0, sig: true },   // no film: the card stays on the villa's phone hero
 ];
 const N = FILM_STYLES.length + 1;
 
@@ -30,7 +30,7 @@ export default function FilmsSection() {
  const t = copy[lang].films;
  const CARDS = cardsFor(lang, t.sig);
  const rtl = lang === 'he';
- const [i, setI] = useState(0);
+ const [i, setI] = useState(N - 1);   // opens on Signature, in the centre
  const [copied, setCopied] = useState(false);
  const [seen, setSeen] = useState(false);
  const band = useRef<HTMLDivElement>(null);
