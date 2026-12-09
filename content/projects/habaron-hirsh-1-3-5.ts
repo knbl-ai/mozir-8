@@ -5,6 +5,7 @@
 // Unit numbers, types and room counts: the developer's floor charts (source/floor-charts/building-{1,3,5}.jpg, 2026-11-24).
 
 
+import type { FilmRes } from '@/content/apartment-page';
 export type L = { en: string; he: string };
 export const BASE = '/projects/habaron-hirsh-1-3-5';
 // The hero is the photoreal aerial (stills/aerial); each building's exact outline in it is a SAM 3 mask (fal, box-prompted,
@@ -80,13 +81,13 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // Sandra's client sets of interior views (RESID-45, 2026-12-06; the photographer's shot map, metal-bar balcony rails):
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_DIR = '/projects/habaron-hirsh-1/r2/media/28', E2_DIR = `${BASE}/media/e`;
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W1 = `${BASE}/media/e/w1`;
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
 export type HomeMedia = {
  stills: Still[]; source?: L; plan?: string; rooms?: number; area?: number; outdoorArea?: number; outdoor?: L;
- film?: { src: string; poster: string }; model?: string; modelPoster?: string;
+ film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string;   // res set = a finished film (no WIP note)
 };
 const PLANS = `${BASE}/media/plans`;
 const balcony: L = { en: 'Balcony', he: 'מרפסת' };
@@ -115,17 +116,21 @@ export const MEDIA: Record<string, HomeMedia> = {
    ['Children’s room', 'חדר הילדים', 'Storage along one wall leaves the floor free for play.', 'אחסון לאורך קיר אחד משאיר את הרצפה פנויה למשחק.'],
    ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath, easy for children’s bath time.', 'חדר רחצה משפחתי עם אמבטיה, נוח לשעת הרחצה של הילדים.'],
    ['Parents’ suite', 'סוויטת הורים', 'The parents’ own corner, with a private bathroom and plenty of light.', 'הפינה של ההורים, עם חדר רחצה פרטי והרבה אור.']]) },
+ // Type E = building 3, apartment 28 (box e/, RESID-45 walk test 2026-12-09): the textured 3D model with design furniture,
+ // the client style "Oak & Travertine Calm", GPT Image 2.6 stills (balcony: Nano Banana 3, relit), and the first BARON film
+ // (Happy Wan 1080p + RIFE 48 fps), in walkthrough order. Folder w1 so the cache never serves the older type-E set.
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
-  film: { src: 'https://storage.googleapis.com/knbl-sma/apt3d/site/projects/habaron-hirsh-1/r2/media/28/film-480p.mp4', poster: `${E_DIR}/film-480p-poster.webp` },
+  film: { src: `${E_W1}/film-1080p.mp4`, poster: `${E_W1}/film-poster.webp`, res: '1080p' },
   model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
-  source: shown('apartment 28', 1), stills: [
-  // BARON's own copies of apartment 28's views: light-wood kitchen and the metal-bar balcony rail (Hadar, 2026-12-01).
-  still(E2_DIR, 'living-r2', ['Dining and living', 'פינת אוכל וסלון', 'A bright open space where meals, the sofa and the balcony come together.', 'חלל פתוח ומואר שבו האוכל, הספה והמרפסת מתחברים.']),
-  still(E2_DIR, 'kitchen-r2', ['Kitchen', 'מטבח', 'A light-wood kitchen a few steps from the table, easy for everyday cooking.', 'מטבח בעץ בהיר, צעדים ספורים מהשולחן, נוח לבישול היומיומי.']),
-  still(E2_DIR, 'balcony-r2', ['Balcony', 'מרפסת', 'The living room continues outside, with a place for morning coffee.', 'הסלון ממשיך החוצה, עם מקום לקפה של בוקר.']),
-  still(E_DIR, 'v-master', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a large window and a reading chair.', 'חדר שינה שקט עם חלון גדול וכורסת קריאה.']),
-  still(E_DIR, 'v-safe', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A quiet study that also hosts overnight guests.', 'חדר עבודה שקט שמארח גם אורחים ללילה.']),
-  still(E_DIR, 'v-bath', ['Bathroom', 'חדר רחצה', 'A family bathroom with a bath for slow evenings, and the laundry close at hand.', 'חדר רחצה משפחתי עם אמבטיה לערבים רגועים, והכביסה בהישג יד.'])] },
+  source: shown('apartment 28', 3), stills: [
+  still(E_W1, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
+  still(E_W1, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
+  still(E_W1, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
+  still(E_W1, '04-kitchen', ['Kitchen', 'מטבח', 'A pale-oak kitchen a few steps from the table, made for everyday cooking.', 'מטבח בעץ אלון בהיר, צעדים ספורים מהשולחן, לבישול היומיומי.']),
+  still(E_W1, '05-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with photographs on the wall leads to the private rooms.', 'מסדרון שקט עם צילומים על הקיר מוביל אל החדרים הפרטיים.']),
+  still(E_W1, '06-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
+  still(E_W1, '07-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
+  still(E_W1, '08-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
   source: shown('apartment 33', 1), stills: views(F_DIR, [
    ['Living and dining', 'סלון ופינת אוכל', 'A wide, light-filled space for family life, from breakfast to evening.', 'חלל רחב ומואר לחיי המשפחה, מארוחת הבוקר ועד הערב.'],
@@ -209,9 +214,14 @@ const ABOUT_33_34 = { en: [
   'באגף אחד סוויטת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד המשמש כחדר עבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
   'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס דירה רגיל. השטחים משוערים, לפי מדידה על הגיליון: כ־145 מ״ר פנים וכ־21 מ״ר מרפסות. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] };
 export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
-// The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images.
+// The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images,
+// except the families listed in FILM_FAMILIES (admin-approved films: E, 2026-12-09).
 export const FILMS_READY = false;
-export const mediaOf = (u: Unit): HomeMedia => { const m = UNIT_MEDIA[u.id] ?? MEDIA[family(u.type)] ?? { stills: [] }; return FILMS_READY ? m : { ...m, film: undefined }; };
+const FILM_FAMILIES = new Set(['E']);
+export const mediaOf = (u: Unit): HomeMedia => {
+ const m = UNIT_MEDIA[u.id] ?? MEDIA[family(u.type)] ?? { stills: [] };
+ return FILMS_READY || (!UNIT_MEDIA[u.id] && FILM_FAMILIES.has(family(u.type))) ? m : { ...m, film: undefined };
+};
 export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.length > 0 || !!m.film; };
 
 // The buildings in photographs: AI stills made on our 3D model of the architects' drawings (GPT Image from clay guides,
