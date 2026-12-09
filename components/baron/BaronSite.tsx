@@ -58,7 +58,7 @@ const readParams = () => {
 const lockPage = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
 const nextFrame = () => new Promise<void>(r => requestAnimationFrame(() => r()));
 // The home a building opens on: the apartment that was produced in it, else its first home with a film, else with images.
-const FEATURED: Record<number, string> = { 1: '1-36', 3: '3-20', 5: '5-35' };
+const FEATURED: Record<number, string> = { 1: '1-36', 3: '3-28', 5: '5-35' };   // 3-28 = type E with its film (admin 2026-12-09)
 const featured = (b: BuildingNo): Unit => {
  const us = unitsOf(b);
  return unitById(FEATURED[b]) ?? us.find(u => !!mediaOf(u).film) ?? us.find(hasVisuals) ?? us[0];
@@ -517,7 +517,7 @@ function pageData(u: Unit, t: BaronText, T: (l: L) => string): ApartmentPageData
    description: { en: '' }, about: about ?? { en: [] },
   },
   media: {
-   film: m.film ? { src: playable(m.film.src), poster: m.film.poster, res: '480p' } : undefined,
+   film: m.film ? { src: playable(m.film.src), poster: m.film.poster, res: m.film.res ?? '480p' } : undefined,
    images: imgs, plan: m.plan ?? '', model: m.model, modelPoster: m.modelPoster,
    aboutImages: imgs.slice(1, 4),
   },
@@ -551,7 +551,7 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
  const m = useMemo(() => mediaOf(u), [u]); // stable, so the gallery keeps its place when the panel re-renders
  const fam = family(u.type);
  const media: ResolvedMedia = useMemo(() => ({
-  film: m.film ? { src: playable(m.film.src), poster: m.film.poster, note: t.wip, noteHe: t.wip } : { src: '', poster: '' },
+  film: m.film ? { src: playable(m.film.src), poster: m.film.poster, ...(m.film.res ? {} : { note: t.wip, noteHe: t.wip }) } : { src: '', poster: '' },
   images: m.stills.map(x => ({ src: x.src, label: T(x.label) })),
   model: m.model ?? '', modelPoster: m.modelPoster, modelStage: 'paper',
   placeholder: { film: false, images: false, model: false },
