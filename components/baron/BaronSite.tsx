@@ -7,13 +7,13 @@
 // (components/building: facts, Film / Images / Plan / 3D tabs, MediaPanel), laid out like the apartment pages (apt-package).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Box, ChevronLeft, ChevronRight, Images, LayoutPanelLeft, List, MoveHorizontal, Pin, Play, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Box, Check, ChevronLeft, ChevronRight, Images, LayoutPanelLeft, List, MoveHorizontal, Pin, Play, Share2, X } from 'lucide-react';
 import MediaPanel, { type MediaTab } from '@/components/building/MediaPanel';
 import PlanLightbox from '@/components/building/PlanLightbox';
 import SegmentedControl from '@/components/building/SegmentedControl';
 import { explorerText } from '@/components/building/strings';
 import es from '@/components/building/explorer.module.css';
-import { LANGUAGES, setLang, useLang, usePageLangs } from '@/lib/i18n';
+import { LANGUAGES, LANG_PARAM, setLang, useLang, usePageLangs } from '@/lib/i18n';
 import { useFrameSequence } from '@/components/building/useFrameSequence';
 import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
@@ -51,8 +51,8 @@ const ringMode = (): { video?: string; stride: number } => {
 const readParams = () => {
  try {
   const q = new URLSearchParams(window.location.search), b = Number(q.get('b'));
-  return { b: ([1, 3, 5] as number[]).includes(b) ? b as BuildingNo : null, u: q.get('u') };
- } catch { return { b: null, u: null }; }
+  return { b: ([1, 3, 5] as number[]).includes(b) ? b as BuildingNo : null, u: q.get('u'), inside: q.get('in') === '1' };
+ } catch { return { b: null, u: null, inside: false }; }
 };
 // the page under the building view stays put
 const lockPage = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
@@ -116,8 +116,10 @@ export default function BaronSite() {
   const url = new URL(window.location.href);
   if (building) url.searchParams.set('b', String(building)); else url.searchParams.delete('b');
   if (building && pinned) url.searchParams.set('u', pinned); else url.searchParams.delete('u');
+  // ?in=1: the home is open on its own page ("Step inside"), so a shared link lands inside it
+  if (building && pinned && full) url.searchParams.set('in', '1'); else url.searchParams.delete('in');
   window.history.replaceState(window.history.state, '', url);
- }, [building, pinned]);
+ }, [building, pinned, full]);
 
  // ---- the zoom from the hero into a building, and back
  const heroRef = useRef<HTMLDivElement>(null);
@@ -194,8 +196,8 @@ export default function BaronSite() {
  useEffect(() => {
   if (deep.current || !frames.length) return;
   deep.current = true;
-  const { b, u } = linked.current ?? { b: null, u: null };
-  if (b) { setView(b); lockPage(true); const f = u && unitById(u)?.building === b ? unitById(u)! : featured(b); setPinned(f.id); const bf = best.get(f.slot); if (bf) engine.rotateTo(bf.frame); }
+  const { b, u, inside } = linked.current ?? { b: null, u: null, inside: false };
+  if (b) { setView(b); lockPage(true); const f = u && unitById(u)?.building === b ? unitById(u)! : featured(b); setPinned(f.id); if (inside && hasVisuals(f)) setFull(true); const bf = best.get(f.slot); if (bf) engine.rotateTo(bf.frame); }
  }, [frames.length, best, engine]);
  useEffect(() => () => { lockPage(false); }, []);
  useEffect(() => {
@@ -492,7 +494,7 @@ export default function BaronSite() {
     <div className={s.aptBar}>
      <button type="button" className={s.back} onClick={() => setFull(false)}><ArrowLeft className={s.flipRtl} size={16} strokeWidth={1.6} aria-hidden /><span>{t.stepOut}</span></button>
      <span className={s.aptBarMark} aria-hidden>BAR<span className={s.markO}>O</span>N</span>
-     <Lang label={t.lang} />
+     <div className={s.aptBarEnd}><ShareHome u={active} t={t} /><Lang label={t.lang} /></div>
     </div>
     <ApartmentPage data={pageData(active, t, T)} />
    </motion.div>}</AnimatePresence>
@@ -646,6 +648,23 @@ function KeyPlan({ u, t }: { u: Unit; t: BaronText }) {
 }
 
 // ---------------------------------------------------------------- the language: two words, the chosen one underlined
+// The home's own link (?b=&u=&in=1&lang=): the phone's share sheet where there is one, else copied to the clipboard.
+function ShareHome({ u, t }: { u: Unit; t: BaronText }) {
+ const lang = useLang();
+ const [copied, setCopied] = useState(false);
+ const share = async () => {
+  const url = new URL(window.location.origin + window.location.pathname);
+  url.searchParams.set('b', String(u.building)); url.searchParams.set('u', u.id); url.searchParams.set('in', '1'); url.searchParams.set(LANG_PARAM, lang);
+  const link = url.toString(), title = `BARON · ${t.apt(u.no)}`;
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url: link }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(link); } catch { window.prompt(t.shareCopy, link); return; }
+  setCopied(true); window.setTimeout(() => setCopied(false), 2200);
+ };
+ return <button type="button" className={s.back} onClick={share} aria-live="polite">
+  {copied ? <Check size={16} strokeWidth={1.6} aria-hidden /> : <Share2 size={16} strokeWidth={1.6} aria-hidden />}<span>{copied ? t.shareDone : t.share}</span>
+ </button>;
+}
+
 function Lang({ label }: { label: string }) {
  const lang = useLang(), offered = usePageLangs();
  return <div className={s.lang} role="radiogroup" aria-label={label}>
