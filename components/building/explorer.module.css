@@ -1191,6 +1191,13 @@
    below or beside it (user 2026-10-26, Hayarkon 56). */
 .shell[data-single] .mediaWrap[data-tab='film'] { justify-content: center; }
 .shell[data-single] .mediaWrap[data-tab='film'] .mediaPanel { flex: none; width: 100%; aspect-ratio: 16 / 9; max-height: 100%; }
+/* The player wraps the film: when the height is what limits it, the frame narrows to 16:9 and stays centred, so no empty
+   bands show beside the picture (BARON 2026-12-09). The wrap is a size container so the frame can read its height. */
+@media (min-width: 761px) {
+  .shell[data-single] .mediaWrap[data-tab='film'] { container-type: size; }
+  .shell[data-single] .mediaWrap[data-tab='film'] .mediaPanel { width: min(100%, 100cqh * 16 / 9); margin-inline: auto; }
+  .shell[data-single] .mediaWrap[data-tab='film'][data-cuts] .mediaPanel { width: min(100%, (100cqh - 46px) * 16 / 9); }
+}
 .shell[data-single] .mediaWrap[data-tab='film'] :is(.mediaPanel, .filmView) { background: var(--card); }
 /* More than one film (the switcher row above the player, components/apartment/FilmCuts): the player gives the row its
    height; a vertical reel gets a 9:16 frame centred in the same space. */
