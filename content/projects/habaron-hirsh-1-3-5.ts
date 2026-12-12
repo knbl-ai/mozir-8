@@ -12,7 +12,9 @@ export const BASE = '/projects/habaron-hirsh-1-3-5';
 // nearer buildings win where they overlap): m{n}.png for the highlight, ids.png (B1 red, B3 green, B5 blue, half size) for
 // pointing at one.
 export const HERO = { image: `${BASE}/hero5/hero.webp`, data: `${BASE}/hero5/hero.json`, mask: (n: number) => `${BASE}/hero5/m${n}.png`, ids: `${BASE}/hero5/ids.png` };
-export const RING = { data: `${BASE}/ring-hq/frames.json`, video: `${BASE}/ring-hq/ring.mp4`, dir: `${BASE}/ring-hq` };
+// Ring v126c (RESID-45, 2026-12-12): Sandra's v120 model cut to one building on its own grey plot (cloud render, CAM_orbit_360).
+// The previous ring stays at ring-hq: point these three paths back to switch.
+export const RING = { data: `${BASE}/ring-v126c/frames.json`, video: `${BASE}/ring-v126c/ring.mp4`, dir: `${BASE}/ring-v126c` };
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export type BuildingNo = 1 | 3 | 5;
