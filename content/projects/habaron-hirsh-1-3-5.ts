@@ -13,8 +13,8 @@ export const BASE = '/projects/habaron-hirsh-1-3-5';
 // pointing at one.
 export const HERO = { image: `${BASE}/hero5/hero.webp`, data: `${BASE}/hero5/hero.json`, mask: (n: number) => `${BASE}/hero5/m${n}.png`, ids: `${BASE}/hero5/ids.png` };
 // Ring v126c (RESID-45, 2026-12-12): Sandra's v120 model cut to one building on its own grey plot (cloud render, CAM_orbit_360).
-// 1.2× crop of the same renders (ring-v126c-z12, outlines on the measured façades -47,0 / -16.3,0); ring-v126c and ring-hq stay in the bucket.
-export const RING = { data: `${BASE}/ring-v126c-z12/frames.json`, video: `${BASE}/ring-v126c-z12/ring.mp4`, dir: `${BASE}/ring-v126c-z12` };
+// v127 (12-12): day only, sharper — lens zoom 33.6 mm rendered 2400×1350 → 1600×900, same framing as ring-v126c-z12 so the outlines carry over (-47,0 / -16.3,0); ring-v126c-z12, ring-v126c and ring-hq stay in the bucket.
+export const RING = { data: `${BASE}/ring-v127/frames.json`, video: `${BASE}/ring-v127/ring.mp4`, dir: `${BASE}/ring-v127` };
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export type BuildingNo = 1 | 3 | 5;

@@ -13,6 +13,7 @@ import PlanLightbox from '@/components/building/PlanLightbox';
 import SegmentedControl from '@/components/building/SegmentedControl';
 import { explorerText } from '@/components/building/strings';
 import es from '@/components/building/explorer.module.css';
+import BaronLogo from './BaronLogo';
 import { LANGUAGES, LANG_PARAM, setLang, useLang, usePageLangs } from '@/lib/i18n';
 import { useFrameSequence } from '@/components/building/useFrameSequence';
 import { film } from '@/components/landing/media';
@@ -104,7 +105,34 @@ export default function BaronSite() {
  const [pinned, setPinned] = useState<string | null>(null);
  const [listOpen, setListOpen] = useState(false);
  const [showAvail, setShowAvail] = useState(false);   // the 'Available' toggle: every home with images or film lit on the building
+ const heroTitle = useRef<HTMLHeadingElement>(null);   // the hover figures keep above it
  const [full, setFull] = useState(false);   // "Step inside": the home's widget over the whole screen
+ // Step inside = the home panel itself widens over the building (it follows the grip as it is pulled, then runs out to
+ // the full width on its own) and the full home page takes over once it fills the screen. Back runs it in reverse.
+ const sideRef = useRef<HTMLElement>(null);
+ const [grown, setGrown] = useState(false);   // the page came in from a widened panel (quick fade instead of a rise)
+ const GROW = 'cubic-bezier(.76, 0, .24, 1)';
+ const widen = (px: number, ms = 0) => {
+  const el = sideRef.current; if (!el) return;
+  el.style.transition = ms ? `margin-inline-start ${ms}ms ${GROW}` : 'none';
+  el.style.marginInlineStart = px > 0 ? `${-px}px` : '';
+ };
+ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const stepIn = (u: Unit) => {
+  pick(u);
+  const el = sideRef.current, row = el?.parentElement;
+  if (!el || !row || calm() || getComputedStyle(row).gridTemplateColumns.split(' ').length < 2) { setFull(true); return; }
+  const base = row.clientWidth - (el.getBoundingClientRect().width + (parseFloat(el.style.marginInlineStart) || 0));
+  widen(base, 560);
+  window.setTimeout(() => { setGrown(true); setFull(true); }, 560);
+ };
+ const stepOut = () => {
+  const el = sideRef.current, row = el?.parentElement;
+  setFull(false);
+  if (!el || !row || calm() || getComputedStyle(row).gridTemplateColumns.split(' ').length < 2) { widen(0); return; }
+  const base = row.clientWidth - el.getBoundingClientRect().width;
+  widen(base); requestAnimationFrame(() => requestAnimationFrame(() => widen(0, 520)));
+ };
  const [busy, setBusy] = useState(false);
  const building = view === 'site' ? null : view;
  // a clicked home stays in the panel: pointing at others then only highlights them on the building
@@ -295,7 +323,7 @@ export default function BaronSite() {
    <header className={s.header} data-solid={solid || undefined}>
     <div className={`${s.wrap} ${s.headerIn}`}>
      <a className={s.wordmark} href="#top" aria-label={`${PROJECT.brand} ${T(PROJECT.city)}`}>
-      <span className={s.mark} aria-hidden>BAR<span className={s.markO}>O</span>N</span>
+      <BaronLogo className={s.mark} />
       <span className={s.city}>{T(PROJECT.city)}</span>
      </a>
      <div className={s.headerEnd}>
@@ -339,7 +367,14 @@ export default function BaronSite() {
     <div ref={badge} className={s.cur} data-on={hoverB || undefined} aria-hidden><i /><i /><b /></div>
     {tagPos.filter(q => q.n === hoverB).map(q => {
      const us = unitsOf(q.n), rooms = [...new Set(us.filter(u => u.floor < 7).map(u => u.rooms))].sort((a, b) => a - b);
-     return <div key={q.n} className={s.callout} style={{ left: Math.max(16, Math.min(q.bx + 20, q.w - 300)), top: q.by + q.bh * .3 }} aria-hidden>
+     // beside the building, but always above the headline (the front building would push it down over the title)
+     const want = q.by + q.bh * .3;
+     const fit = (el: HTMLDivElement | null) => {
+      const h1 = heroTitle.current, sec = heroSec.current; if (!el || !h1 || !sec) return;
+      const room = h1.getBoundingClientRect().top - sec.getBoundingClientRect().top - el.offsetHeight - 28;
+      el.style.top = `${Math.max(tagTop + 24, Math.min(want, room))}px`;
+     };
+     return <div key={q.n} ref={fit} className={s.callout} style={{ left: Math.max(16, Math.min(q.bx + 20, q.w - 300)), top: want }} aria-hidden>
       <i className={s.calloutLine} />
       <p className={s.calloutHead}><b className={s.num}>{us.length}</b><span>{t.homesWord}<br />{T(bInfo(q.n).address)}</span></p>
       <dl className={s.calloutRows}>
@@ -351,7 +386,7 @@ export default function BaronSite() {
     })}
     <div className={s.heroFoot}>
      <div className={s.wrap}>
-      <h1 className={s.heroTitle}>{T(PROJECT.title)}</h1>
+      <h1 ref={heroTitle} className={s.heroTitle}>{T(PROJECT.title)}</h1>
       <p className={s.heroLead}>{T(PROJECT.lead)}</p>
       <div className={s.index}>
        {BUILDINGS.map((b, i) => <button key={b.n} type="button" className={s.idx} style={{ '--i': i } as React.CSSProperties} data-on={lit === b.n || undefined} onClick={() => open(b.n)}
@@ -405,7 +440,7 @@ export default function BaronSite() {
    <footer className={s.footer}>
     <div className={s.wrap}>
      <div className={s.footTop}>
-      <span className={s.markSmall}>BAR<span className={s.markO}>O</span>N</span>
+      <BaronLogo variant="full" className={s.markSmall} title={`${PROJECT.brand} ${T(PROJECT.city)}`} />
       <div className={s.footLogos}>{PROJECT.logos.map(l => <img key={l.alt} src={l.src} alt={l.alt} width={l.w} height={l.h} />)}</div>
      </div>
      <div className={s.footBody}>
@@ -492,19 +527,22 @@ export default function BaronSite() {
      </div>
     </div>
 
-    <aside className={s.side} aria-live="polite" onPointerEnter={() => { window.clearTimeout(leaveTimer.current); if (hoverU && !pinned) pick(unitById(hoverU)); }}>
+    <aside ref={sideRef} className={s.side} aria-live="polite" onPointerEnter={() => { window.clearTimeout(leaveTimer.current); if (hoverU && !pinned) pick(unitById(hoverU)); }}>
+     {building && active && mediaOf(active) && (hasVisuals(active) || !!mediaOf(active).plan) && <DragIn label={t.walk} onPull={d => widen(d)} onCancel={() => widen(0, 300)} onEnter={() => stepIn(active)} />}
      {building && (active
       ? <HomePanel key={active.id} u={active} pinned={pinned === active.id} t={t} T={T} onClose={() => pick(undefined)}
-        onFull={on => { if (on) pick(active); setFull(on); }} />
+        onFull={on => { if (on) stepIn(active); else stepOut(); }} onPick={o => { pick(o); const bf = best.get(o.slot); if (bf) engine.rotateTo(bf.frame); }} />
       : <BuildingPanel b={building} t={t} T={T} onList={() => setListOpen(true)} />)}
     </aside>
    </div>
 
    {/* "Step inside": the home on the approved apartment page (components/apartment, as on every pipeline page) */}
-   <AnimatePresence>{full && active && <motion.div key="apt" className={s.aptPage} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ duration: .45, ease: EASE }}>
+   <AnimatePresence>{full && active && <motion.div key="apt" className={s.aptPage}
+    initial={grown ? { opacity: 0 } : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: .2 } }}
+    transition={{ duration: grown ? .25 : .45, ease: EASE }} onAnimationComplete={() => { if (grown) { setGrown(false); widen(0); } }}>
     <div className={s.aptBar}>
-     <button type="button" className={s.back} onClick={() => setFull(false)}><ArrowLeft className={s.flipRtl} size={16} strokeWidth={1.6} aria-hidden /><span>{t.stepOut}</span></button>
-     <span className={s.aptBarMark} aria-hidden>BAR<span className={s.markO}>O</span>N</span>
+     <button type="button" className={s.back} onClick={stepOut}><ArrowLeft className={s.flipRtl} size={16} strokeWidth={1.6} aria-hidden /><span>{t.stepOut}</span></button>
+     <BaronLogo className={s.aptBarMark} />
      <div className={s.aptBarEnd}><ShareHome u={active} t={t} /><Lang label={t.lang} /></div>
     </div>
     <ApartmentPage data={pageData(active, t, T)} />
@@ -558,7 +596,7 @@ function BuildingPanel({ b, t, T, onList }: { b: BuildingNo; t: BaronText; T: (l
 }
 
 // ---------------------------------------------------------------- the home: the shared apartment widget
-function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: boolean; t: BaronText; T: (l: L) => string; onClose: () => void; onFull: (on: boolean) => void }) {
+function HomePanel({ u, pinned, t, T, onClose, onFull, onPick }: { u: Unit; pinned: boolean; t: BaronText; T: (l: L) => string; onClose: () => void; onFull: (on: boolean) => void; onPick: (u: Unit) => void }) {
  const lang = useLang();
  const et = explorerText[lang];
  const m = useMemo(() => mediaOf(u), [u]); // stable, so the gallery keeps its place when the panel re-renders
@@ -610,7 +648,7 @@ function HomePanel({ u, pinned, t, T, onClose, onFull }: { u: Unit; pinned: bool
      : <MediaPanel tab={tab} residence={residence} media={media} specs={[]} onExpandPlan={() => setPlanOpen(true)} onImage={setImg} />}
    </div>
    <div className={s.homeFoot}>
-    <KeyPlan u={u} t={t} />
+    <KeyPlan u={u} t={t} onPick={onPick} />
     <div className={s.homeNotes}>
      {desc && <p className={s.imgDesc} aria-live="polite">{T(desc)}</p>}
      {u.floor === 7 && <p className={s.muted}>{t.penthouse}</p>}
@@ -643,18 +681,50 @@ function FloorList({ b, t, active, pinned, onHover, onPick }: { b: BuildingNo; t
  </div>;
 }
 
+// The grip on the panel's inner edge: pull it toward the building and the panel widens under the finger; a little pull is
+// enough, then it runs out to the whole screen on its own and the home opens (as 'Step inside'). A click or Enter does the same.
+function DragIn({ label, onPull, onCancel, onEnter }: { label: string; onPull: (px: number) => void; onCancel: () => void; onEnter: () => void }) {
+ const start = useRef<{ x: number; id: number; moved: boolean; done: boolean } | null>(null);
+ const [held, setHeld] = useState(false);
+ const sign = () => (document.documentElement.dir === 'rtl' ? 1 : -1);   // toward the building: left, or right in Hebrew
+ const THRESH = 24;
+ const go = () => { const st = start.current; if (st) st.done = true; setHeld(false); onEnter(); };
+ return <button type="button" className={s.dragIn} data-ready={held || undefined} aria-label={label} title={label}
+  onPointerDown={e => { start.current = { x: e.clientX, id: e.pointerId, moved: false, done: false }; setHeld(true); e.currentTarget.setPointerCapture(e.pointerId); }}
+  onPointerMove={e => {
+   const st = start.current; if (!st || st.id !== e.pointerId || st.done) return;
+   const d = Math.max(0, (e.clientX - st.x) * sign()); if (d > 3) st.moved = true;
+   onPull(d); if (d >= THRESH) go();
+  }}
+  onPointerUp={() => { const st = start.current; start.current = null; setHeld(false); if (!st || st.done) return; if (!st.moved) go(); else onCancel(); }}
+  onPointerCancel={() => { start.current = null; setHeld(false); onCancel(); }}>
+  <span className={s.dragGrip} aria-hidden><i /><i /><i /></span>
+  <span className={s.dragLabel} aria-hidden>{label}</span>
+ </button>;
+}
+
 // The home's place in its building: the floors as rows, the street end on the right, as the floor plans are drawn.
-function KeyPlan({ u, t }: { u: Unit; t: BaronText }) {
+function KeyPlan({ u, t, onPick }: { u: Unit; t: BaronText; onPick: (u: Unit) => void }) {
  const W = 240, H = 112, cw = W / 6, ch = H / 8;
+ // this home orange, the building's other available homes (with images or film) green, as the 'Available' toggle shows them
+ const cls = (slot: string) => { if (u.slot === slot) return s.keyOn; const o = unitAt(u.building, slot); return o && hasVisuals(o) ? s.keyAvail : s.keyCell; };
+ // an available home is a button: click (or Enter) opens it, as in the floor list
+ const cell = (slot: string, x: number, y: number, w: number, h: number) => {
+  const o = u.slot === slot ? undefined : unitAt(u.building, slot);
+  if (!o || !hasVisuals(o)) return <rect key={slot} x={x} y={y} width={w} height={h} className={cls(slot)} />;
+  const label = `${t.apt(o.no)}, ${t.floorLong(o.floor)}`;
+  return <rect key={slot} x={x} y={y} width={w} height={h} className={cls(slot)} role="button" tabIndex={0} aria-label={label}
+   onClick={() => onPick(o)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(o); } }}><title>{label}</title></rect>;
+ };
  return <figure className={s.key}>
-  <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} role="img" aria-label={`${t.apt(u.no)}, ${t.floorLong(u.floor)}`}>
+  <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} role="group" aria-label={`${t.apt(u.no)}, ${t.floorLong(u.floor)}`}>
    {Array.from({ length: 8 }, (_, f) => {
     const y = H - (f + 1) * ch;
-    if (f === 7) return [0, 1, 2].map(p => <rect key={`p${p}`} x={W - (p + 1) * cw * 2 + 3} y={y + 1} width={cw * 2 - 6} height={ch - 2} className={u.floor === 7 && u.slot === `f7-p${p}` ? s.keyOn : s.keyCell} />);
-    return Array.from({ length: 6 }, (_, si) => <rect key={`${f}-${si}`} x={W - (si + 1) * cw + 1} y={y + 1} width={cw - 2} height={ch - 2} className={u.floor === f && u.slot === `f${f}-s${si}` ? s.keyOn : s.keyCell} />);
+    if (f === 7) return [0, 1, 2].map(p => cell(`f7-p${p}`, W - (p + 1) * cw * 2 + 3, y + 1, cw * 2 - 6, ch - 2));
+    return Array.from({ length: 6 }, (_, si) => cell(`f${f}-s${si}`, W - (si + 1) * cw + 1, y + 1, cw - 2, ch - 2));
    })}
   </svg>
-  <figcaption>{t.floorLong(u.floor)}</figcaption>
+  <figcaption>{t.floorLong(u.floor)}<span className={s.keyLegend}><i aria-hidden />{t.available}</span></figcaption>
  </figure>;
 }
 
