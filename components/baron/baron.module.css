@@ -316,9 +316,13 @@
 .spot { fill: var(--orange); fill-opacity: 0; stroke: var(--orange-deep); stroke-opacity: 0; stroke-width: 1; cursor: pointer; mix-blend-mode: multiply; transition: fill-opacity .22s var(--ease), stroke-opacity .22s var(--ease); }
 .stage:hover .spot { stroke-opacity: .25; }
 .spot[data-on] { fill-opacity: .5; stroke-opacity: .95; }
-.spot[data-pinned] { fill-opacity: .66; stroke-opacity: 1; stroke-width: 1.6; }
+/* the locked home: plain (not multiply) orange so it shows on the warm wood/stone façade, a firm outline, the rest dimmed (.dim) */
+.spot[data-pinned] { mix-blend-mode: normal; fill-opacity: .62; stroke: var(--orange-deep); stroke-opacity: 1; stroke-width: 2.4; }
+/* 'Available' on: every home with images or film in green (the list's green dot); hover and the locked home stay orange */
+.spot[data-avail]:not([data-on]):not([data-pinned]) { mix-blend-mode: normal; fill: var(--green); fill-opacity: .38; stroke: var(--green); stroke-opacity: .9; stroke-width: 1.4; }
+.dim { fill: var(--ink); opacity: .2; pointer-events: none; transition: opacity .22s var(--ease); }
 .spots[data-moving] .spot { transition: none; }
-.spot[data-on]:not([data-pinned]) { fill-opacity: .32; }
+.spot[data-on]:not([data-pinned]) { mix-blend-mode: normal; fill-opacity: .38; stroke-width: 1.4; }
 .pin { pointer-events: none; }
 .pin line { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .pin circle { fill: var(--ink); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -336,6 +340,11 @@
 .drawerTab { display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--card); color: var(--ink); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
 .drawerTab b { padding-inline-start: 12px; border-inline-start: 1px solid var(--line-2); font-family: var(--baron-la), sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .drawer[data-open] .drawerTab, .drawerTab:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.drawerTabs { display: flex; gap: 8px; }
+.availDot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.drawerTab[data-avail][aria-pressed='true'] { background: var(--green); border-color: var(--green); color: #fff; }
+.drawerTab[data-avail][aria-pressed='true'] .availDot { background: #fff; }
+.drawerTab[data-avail][aria-pressed='true'] b { border-color: rgba(255, 255, 255, .35); }
 .drawer[data-open] .drawerTab b, .drawerTab:hover b { border-color: rgba(255, 255, 255, .3); }
 .drawerBody { width: 372px; max-height: 100%; overflow-y: auto; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--card); }
 .floors { padding: 16px; }
