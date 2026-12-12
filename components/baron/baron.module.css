@@ -83,11 +83,11 @@
 .header { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--bar-h); color: #fff; border-bottom: 1px solid transparent; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
 .headerIn { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .header[data-solid] { background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); border-bottom-color: var(--line); }
-.wordmark { display: flex; align-items: baseline; gap: 16px; color: inherit; text-decoration: none; }
-.mark, .markSmall { font-family: var(--baron-la), sans-serif; font-weight: 600; font-stretch: 125%; letter-spacing: .22em; line-height: 1; direction: ltr; }
-.mark { font-size: 22px; }
-.markSmall { font-size: 22px; }
-.markO { display: inline-block; border-bottom: .11em solid var(--orange); padding-bottom: .07em; margin-bottom: -.18em; }
+.wordmark { display: flex; align-items: center; gap: 16px; color: inherit; text-decoration: none; }
+/* the developer's BARON logo (BaronLogo.tsx, vector, in the text colour) */
+.mark, .markSmall, .aptBarMark { display: block; width: auto; flex: none; direction: ltr; }
+.mark { height: 19px; }
+.markSmall { height: 64px; }
 .city { opacity: .8; }
 .headerEnd { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px); }
 .logos { display: flex; align-items: center; gap: 28px; }
@@ -154,7 +154,7 @@
 .tags[data-on] .tag:not([data-on]) { opacity: .45; }
 
 .heroFoot { position: absolute; z-index: 2; inset: auto 0 0 0; pointer-events: none; }
-.heroTitle { font-size: var(--d1); max-width: 17ch; margin-bottom: 14px; text-shadow: 0 1px 30px rgba(8, 12, 10, .35); }
+.heroTitle { font-size: var(--d1); max-width: min(17ch, 52vw); margin-bottom: 14px; /* stays left of the building figures that open on hover (no overlap, 12-12) */ text-shadow: 0 1px 30px rgba(8, 12, 10, .35); }
 .heroLead { max-width: 46ch; margin-bottom: clamp(24px, 4vh, 40px); font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 18px rgba(8, 12, 10, .45); }
 .index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; border-top: 1px solid rgba(255, 255, 255, .34); pointer-events: auto; }
 .idx { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; padding: 20px 20px 24px 0; border: 0; background: none; color: #fff; text-align: start; cursor: pointer; }
@@ -372,7 +372,31 @@
 .cellEmpty { height: 38px; margin-inline-start: -1px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 6px); }
 
 /* the side: the building before a home is chosen, then the home panel (the shared apartment widget) */
-.side { grid-column: 2; grid-row: 2; min-height: 0; border-inline-start: 1px solid var(--line); background: var(--card); }
+.side { position: relative; z-index: 4; grid-column: 2; grid-row: 2; min-height: 0; border-inline-start: 1px solid var(--line); background: var(--card); box-shadow: -18px 0 40px -28px rgba(0, 0, 0, .35); }   /* z-index: it widens over the building when stepping inside */
+.side:dir(rtl) { box-shadow: 18px 0 40px -28px rgba(0, 0, 0, .35); }
+/* the grip on the panel's inner edge (DragIn): pull toward the building to step inside */
+.dragIn { position: absolute; z-index: 3; top: 50%; inset-inline-start: 0; translate: -50% -50%; display: flex; align-items: center; justify-content: center;
+ width: 22px; height: 76px; padding: 0; border: 1px solid var(--line-2); border-radius: 11px; background: var(--card); color: var(--ink-2);
+ cursor: grab; touch-action: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.dragIn:dir(rtl) { translate: 50% -50%; }
+.dragIn:active { cursor: grabbing; }
+.dragIn:hover, .dragIn:focus-visible, .dragIn[data-ready] { background: var(--ink); border-color: var(--ink); color: #fff; outline: none; }
+.dragGrip { display: grid; gap: 4px; }
+.dragIn[data-ready] .dragGrip { animation: dragNudge .5s var(--ease) infinite alternate; }
+@keyframes dragNudge { to { translate: -3px 0; } }
+.dragIn:dir(rtl)[data-ready] .dragGrip { animation-name: dragNudgeRtl; }
+@keyframes dragNudgeRtl { to { translate: 3px 0; } }
+.dragGrip i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.dragLabel { position: absolute; inset-inline-end: calc(100% + 10px); top: 50%; translate: 0 -50%; padding: 6px 10px; border-radius: var(--r); background: var(--ink); color: #fff; white-space: nowrap;
+ font-size: 10px; font-weight: 600; font-stretch: 125%; letter-spacing: .16em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
+.dragIn:hover .dragLabel, .dragIn:focus-visible .dragLabel, .dragIn[data-ready] .dragLabel { opacity: 1; }
+/* big screens: every tab of the home (film, images, plan, 3D) in one 16:9 frame under the tabs; when the height is what
+   limits it, the frame narrows and keeps 16:9 (the wrap is a size container so the frame can read its height) */
+@media (min-width: 1101px) {
+ .overlay .aptShell.aptShell [class*='mediaWrap'] { container-type: size; justify-content: flex-start; }
+ .overlay .aptShell.aptShell [class*='mediaWrap'] [class*='mediaPanel'] { flex: none; width: min(100%, 100cqh * 16 / 9); height: auto; aspect-ratio: 16 / 9; max-height: none; margin-inline: auto; }
+ .overlay .aptShell.aptShell [class*='mediaWrap'][data-cuts] [class*='mediaPanel'] { width: min(100%, (100cqh - 46px) * 16 / 9); }
+}
 .bPanel { height: 100%; overflow-y: auto; display: flex; flex-direction: column; padding: clamp(28px, 2.8vw, 44px); }
 .bPanelNo { font-size: clamp(64px, 6vw, 104px); }
 .bPanelName { margin-top: 18px; font-size: var(--d2); font-stretch: 125%; letter-spacing: -.02em; line-height: 1.08; }
@@ -393,7 +417,7 @@
 .aptBar .back { justify-self: start; }
 .aptBar .lang { justify-self: end; }
 .aptBarEnd { justify-self: end; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); height: 100%; }
-.aptBarMark { font-family: var(--baron-la), sans-serif; font-size: 18px; font-weight: 600; font-stretch: 125%; letter-spacing: .22em; line-height: 1; direction: ltr; }
+.aptBarMark { height: 16px; justify-self: center; }
 /* the approved apartment page keeps its layout; here it takes this page's type, lines and corners.
    (.page .aptPage.aptPage outranks the shared themes, which are written as .shell[data-theme] .x) */
 .page .aptPage.aptPage > [data-single] {
@@ -483,6 +507,12 @@
 .keyCell { fill: none; stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .keyOn { fill: var(--orange); stroke: var(--orange-deep); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .key figcaption { font-size: 10px; font-weight: 600; font-stretch: 125%; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.keyAvail { fill: var(--green); fill-opacity: .38; stroke: var(--green); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.keyAvail[role='button'] { cursor: pointer; transition: fill-opacity .15s var(--ease); }
+.keyAvail[role='button']:hover { fill-opacity: .8; }
+.keyAvail[role='button']:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2; }
+.keyLegend { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--ink-2); }
+.keyLegend i { width: 8px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--green) 38%, transparent); border: 1px solid var(--green); }
 
 /* ---------------------------------------------------------------- narrower screens */
 @media (max-width: 1240px) {
@@ -511,6 +541,7 @@
  .drawer { top: auto; bottom: 12px; inset-inline: 12px auto; align-items: flex-start; }
  .drawerBody { position: fixed; inset: auto 12px 12px; width: auto; max-height: 60svh; z-index: 5; }
  .side { grid-column: 1; grid-row: 3; border-inline-start: 0; border-top: 1px solid var(--line); }
+ .dragIn { display: none; }
  .aptShell > section { height: auto; }
 }
 @media (max-width: 760px) {
