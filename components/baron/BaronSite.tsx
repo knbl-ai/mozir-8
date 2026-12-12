@@ -103,6 +103,7 @@ export default function BaronSite() {
  const [hoverU, setHoverU] = useState<string | null>(null);
  const [pinned, setPinned] = useState<string | null>(null);
  const [listOpen, setListOpen] = useState(false);
+ const [showAvail, setShowAvail] = useState(false);   // the 'Available' toggle: every home with images or film lit on the building
  const [full, setFull] = useState(false);   // "Step inside": the home's widget over the whole screen
  const [busy, setBusy] = useState(false);
  const building = view === 'site' ? null : view;
@@ -446,9 +447,14 @@ export default function BaronSite() {
        {frames[0] && !engine.firstReady && <img className={s.poster} src={`${RING.dir}/${frames[0].src}`} alt="" draggable={false} />}
        <canvas ref={engine.canvasRef} className={s.canvas} role="img" aria-label={t.stage} />
        {frame && building && !engine.failed && <svg viewBox={`0 0 ${RW} ${RH}`} className={s.spots} data-moving={engine.moving || undefined} aria-hidden>
+        {(() => {   // the locked home stands out: the rest of the building is dimmed a little (one group, so overlaps don't add up)
+         const u = unitById(pinned); if (showAvail || !u || !frame.spots.some(x => x.id === u.slot)) return null;
+         return <g className={s.dim}>{frame.spots.filter(x => x.id !== u.slot).map(x => <polygon key={x.id} points={x.points} />)}</g>;
+        })()}
         {frame.spots.map(sp => {
-         const u = unitAt(building, sp.id); if (!u) return null;
-         return <polygon key={sp.id} data-slot={sp.id} points={sp.points} className={s.spot} data-on={(hoverU === u.id || active?.id === u.id) || undefined} data-pinned={pinned === u.id || undefined} vectorEffect="non-scaling-stroke" />;
+         // a home without images or film is not offered on the building: no outline, no hover, no click (unless picked in the list)
+         const u = unitAt(building, sp.id); if (!u || (!hasVisuals(u) && pinned !== u.id)) return null;
+         return <polygon key={sp.id} data-slot={sp.id} points={sp.points} className={s.spot} data-on={(hoverU === u.id || active?.id === u.id) || undefined} data-pinned={pinned === u.id || undefined} data-avail={(showAvail && hasVisuals(u)) || undefined} vectorEffect="non-scaling-stroke" />;
         })}
         {(() => {   // the pin on the locked home
          const u = unitById(pinned); const sp = u && frame.spots.find(x => x.id === u.slot); if (!sp) return null;
@@ -469,10 +475,15 @@ export default function BaronSite() {
 
       {/* the homes by floor: a drawer on the building's side, closed until asked for */}
       {building && <div className={s.drawer} data-open={listOpen || undefined} data-ui>
-       <button type="button" className={s.drawerTab} aria-expanded={listOpen} onClick={() => setListOpen(o => !o)}>
-        {listOpen ? <X size={15} strokeWidth={1.6} aria-hidden /> : <List size={15} strokeWidth={1.6} aria-hidden />}
-        <span>{t.floors}</span><b>{unitsOf(building).length}</b>
-       </button>
+       <div className={s.drawerTabs}>
+        <button type="button" className={s.drawerTab} data-avail aria-pressed={showAvail} aria-label={t.availableShow} onClick={() => setShowAvail(v => !v)}>
+         <i className={s.availDot} aria-hidden /><span>{t.available}</span><b>{unitsOf(building).filter(hasVisuals).length}</b>
+        </button>
+        <button type="button" className={s.drawerTab} aria-expanded={listOpen} onClick={() => setListOpen(o => !o)}>
+         {listOpen ? <X size={15} strokeWidth={1.6} aria-hidden /> : <List size={15} strokeWidth={1.6} aria-hidden />}
+         <span>{t.floors}</span><b>{unitsOf(building).length}</b>
+        </button>
+       </div>
        <AnimatePresence>{listOpen && <motion.div key="list" className={s.drawerBody} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .35, ease: EASE }}>
         <FloorList b={building} t={t} active={active?.id ?? null} pinned={pinned} onHover={u => { hoverUnit(u?.id ?? null); if (u) reveal(u); }}
          onPick={u => { pick(u); const bf = best.get(u.slot); if (bf) engine.rotateTo(bf.frame); }} />
