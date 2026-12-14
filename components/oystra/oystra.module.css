@@ -703,7 +703,7 @@
  .unfoldStory [data-s="note"]{margin-top:12px;padding-top:10px}
  .unfoldStoryR [data-s="line"]{padding:9px 0;font-size:11.5px !important}
  .unfoldStoryR [data-s="in"]::before{display:none}
- .unfoldStory>[data-s="narrow"][style]{top:-12vh !important}
+ .unfoldStory>[data-s="narrow"][style]{top:-5vh !important}
  .unfoldStory [data-s="trips"],.unfoldStory [data-s="has"]{margin-top:12px}
  .unfoldStory [data-s="trips"] li{grid-template-columns:30px auto;column-gap:14px;padding:9px 0 10px}
  .unfoldStory [data-s="trips"] svg{width:30px;height:30px}
@@ -719,7 +719,7 @@
 }
 /* short phones (360x640 and the like): the lists are tighter so the far places keep clear of them */
 @media (max-width:899px) and (orientation:portrait) and (max-height:720px){
- .unfoldStory>[data-s="narrow"][style]{top:-7vh !important}
+ .unfoldStory>[data-s="narrow"][style]{top:-2vh !important}
  .unfoldStory [data-s="trips"] li{padding:5px 0 6px}
  .unfoldStory [data-s="tnum"] b{font-size:26px}
  .unfoldStory [data-s="trips"] svg{width:26px;height:26px}
@@ -728,3 +728,4 @@
  .unfoldStory [data-s="line"]{font-size:14px;margin-top:8px}
 }
 
+@media (max-width:380px) and (orientation:portrait){.unfoldStory [data-s="eb"]{letter-spacing:.2em}}
