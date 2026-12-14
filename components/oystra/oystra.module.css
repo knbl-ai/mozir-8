@@ -670,3 +670,15 @@
 .fsHas li,.fsPlace,.unfoldStoryR [data-s="line"],.unfoldStory [data-s="has"] li span,.unfoldStory [data-s="tname"]{
  font-family:var(--body) !important;font-style:normal !important;font-weight:500 !important;font-size:clamp(11px,.85vw,13px) !important;letter-spacing:.2em !important;text-transform:uppercase;line-height:1.5 !important;color:#E6DED3 !important}
 .fsPanel svg path,.unfoldStory [data-s="has"] svg path,.unfoldStory [data-s="trips"] svg path{stroke-width:1.1 !important}
+
+/* ==== phones held upright: the 9:16 takes of the dive and the furnishing film (data-m916, portrait.ts) ====
+   The frames are centred; captions stand in the plain parts of the tall frames (the sky / the ceiling at the top, the foot with a
+   scrim over the facade), never in a box. */
+.build[data-m916] .buildFrame canvas{object-position:50% 50%}
+.build[data-m916] .buildText{left:var(--gutter);right:var(--gutter);max-width:none;bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.build[data-m916] .buildText[data-at="t"]{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+.build[data-m916] .buildText[data-at="t"] .buildStage{align-self:start}
+.build[data-m916] .buildStage .roomName{font-size:clamp(30px,9vw,44px);margin-top:10px}
+.build[data-m916] .buildStage .sideLine{font-size:14px;margin-top:10px}
+.build[data-m916][data-film="dive"] .buildFrame::after{background:linear-gradient(180deg,rgba(4,18,28,.62),transparent 34%,transparent 50%,rgba(4,18,28,.7))}
+.build[data-m916][data-film="build"] .buildFrame::after{background:none}

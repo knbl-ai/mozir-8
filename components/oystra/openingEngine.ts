@@ -5,8 +5,15 @@
 // Timings are in seconds of scroll time (one second of scroll time = one second of film).
 const BASE = '/projects/oystra/opening';
 const FRAMES = 344;
+// Phones held upright (≤ 760 px, portrait; portrait.ts) play the 9:16 CONDENSED story instead: 193 frames at 24 fps (public/projects/oystra/opening/m916/v1/{hd,md}):
+// the oyster shell and its pearl → the arch at dawn (take TA, frames 1–97) → the pull-back to the waterfront at blue hour (take TB, 97–193).
+// The hero is not in the frames: after frame 193 the picture cross-fades to the still opening/m916/v1/hero.webp (the same blue-hour view, 1080 × 1920)
+// and holds, with the hero block (emblem, wordmark, two actions) over it. One second of scroll = one second of video; the track is 34 vh per second.
+const M916 = '/projects/oystra/opening/m916/v1';
+const PH_FRAMES = 193;
+const PH_VH_PER_S = 34;
 
-export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => void): () => void {
+export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => void, phone = false): () => void {
   const $ = (s: string, r: ParentNode = root) => r.querySelector(s) as any;
   const $$ = (s: string, r: ParentNode = root) => [...r.querySelectorAll(s)] as any[];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,29 +23,38 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
 
   // ── picture ────────────────────────────────────────────────────────────────
   const cv = $('#cv'), cx = cv.getContext('2d'), track = $('.track');
+  const hd = innerWidth >= 428;   // phones: 1080 × 1920 frames on big screens, 720 × 1280 on the rest
+  if (phone) { cv.width = hd ? 1080 : 720; cv.height = hd ? 1920 : 1280; root.setAttribute('data-m916', ''); }
   const W = cv.width, H = cv.height, dot = $('#dot'), hint = $('#hint'), hero = $('.oyhero'), stage = $('.stage');
   const load = (src: string) => { const i = new Image(); i.decoding = 'async'; i.src = src; return i; };
-  const fr = Array.from({ length: FRAMES }, (_, i) => load(`${BASE}/fr/${String(i + 1).padStart(4, '0')}.webp`));
-  const st: Record<string, HTMLImageElement> = Object.fromEntries(['day', 'golden', 'blue', 'night'].map(k => [`hd-front-${k}`, load(`${BASE}/hd-front-${k}.webp`)]));
+  const NF = phone ? PH_FRAMES : FRAMES;
+  const fr = Array.from({ length: NF }, (_, i) => load(phone ? `${M916}/${hd ? 'hd' : 'md'}/${String(i + 1).padStart(4, '0')}.webp` : `${BASE}/fr/${String(i + 1).padStart(4, '0')}.webp`));
+  const st: Record<string, HTMLImageElement> = phone ? { hero: load(`${M916}/hero.webp`) }
+    : Object.fromEntries(['day', 'golden', 'blue', 'night'].map(k => [`hd-front-${k}`, load(`${BASE}/hd-front-${k}.webp`)]));
   // frames play, then four aligned stills cross-fade from day to night, then the night view holds and drifts closer
   const SEG = [{ t: 'frames', a: 0, b: 151, w: 19 }, { t: 'frames', a: 151, b: FRAMES - 1, w: 24 },
     { t: 'fade', im: ['hd-front-day', 'hd-front-golden', 'hd-front-blue', 'hd-front-night'], w: 8 }, { t: 'hold', im: 'hd-front-night', w: 5 }];
-  const TOTAL = SEG.reduce((s, x) => s + x.w, 0);
+  // phones: the two takes frame by frame (4 s each), then the last frame melts into the hero still (0.5 s), which holds (3 s) under the hero block
+  const SEGP = [{ t: 'frames', a: 0, b: 96, w: 4 }, { t: 'frames', a: 96, b: PH_FRAMES - 1, w: 4 }, { t: 'xf', w: .5 }, { t: 'hold', im: 'hero', w: 3 }];
+  const SEGS = phone ? SEGP : SEG;
+  const TOTAL = SEGS.reduce((s, x) => s + x.w, 0);
   const ok = (i: any) => i && i.complete && i.naturalWidth;
   function put(i: any, alpha = 1, zoom = 1, dy = 0) { if (!ok(i)) return; cx.globalAlpha = alpha; const w = W * zoom, h = H * zoom; cx.drawImage(i, (W - w) / 2, (H - h) / 2 + dy * H, w, h); cx.globalAlpha = 1; }
   const near = (k: number) => { for (let d = 0; d < 60; d++) { if (ok(fr[k - d])) return fr[k - d]; if (ok(fr[k + d])) return fr[k + d]; } return null; };
   let beatsFn: ((sec: number) => void) | null = null;
   function draw(sec: number) {
-    let s = sec, g: any = SEG[SEG.length - 1], u = 1;
-    for (const x of SEG) { if (s <= x.w) { g = x; u = x.w ? s / x.w : 0; break; } s -= x.w; }
+    let s = sec, g: any = SEGS[SEGS.length - 1], u = 1;
+    for (const x of SEGS) { if (s <= x.w) { g = x; u = x.w ? s / x.w : 0; break; } s -= x.w; }
     if (g.t === 'frames') { const f = g.a + u * (g.b - g.a), a = Math.floor(f), b = Math.min(g.b, a + 1); put(near(a)); if (f - a > .01 && ok(fr[b])) put(fr[b], f - a); }
     else if (g.t === 'fade') { const f = u * (g.im.length - 1), a = Math.floor(f), b = Math.min(g.im.length - 1, a + 1); put(st[g.im[a]]); if (f - a > .001) put(st[g.im[b]], smooth(f - a)); }
-    else if (g.t === 'hold') { put(st[g.im], 1, 1 + .08 * u, .035 * u); }
+    else if (g.t === 'xf') { put(near(PH_FRAMES - 1)); put(st.hero, smooth(u)); }
+    else if (g.t === 'hold') { phone ? put(st[g.im]) : put(st[g.im], 1, 1 + .08 * u, .035 * u); }
     dot.style.top = (sec / TOTAL * 113) + 'px'; hint.style.opacity = sec > .3 ? 0 : 1;
     hero.classList.toggle('on', sec >= +hero.dataset.s && sec < +hero.dataset.e);
     if (beatsFn) beatsFn(sec);
   }
   let target = 0, cur = 0, raf = 0;
+  if (phone) track.style.height = `${Math.round(TOTAL * PH_VH_PER_S)}vh`;
   function progress() { const r = track.getBoundingClientRect(), span = r.height - innerHeight; return Math.min(1, Math.max(0, -r.top / span)) * TOTAL; }
   function tick() { if (dead) return; cur += (target - cur) * (reduce ? 1 : .12); if (Math.abs(target - cur) < .002) cur = target; draw(cur); raf = cur === target ? 0 : requestAnimationFrame(tick); }
   function onScroll() { target = progress(); if (!raf) raf = requestAnimationFrame(tick); }
@@ -77,6 +93,7 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
       tl.fromTo($$('path', el), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: .06 }, 0)
         .fromTo($$('span', el), { opacity: 0 }, { opacity: 1, duration: .8, stagger: .16 }, .2); });
 
+    if (!phone) {
     // 1 · surfacing, fast: the emblem clears, the letters rise out of blur and depth, then drift. It leaves before the opening shell reaches it.
     beat($('.b1'), 0, 2.55, (tl, el) => { const ch = split($('.ti', el));
       tl.fromTo($('.emb', el), { clipPath: 'inset(0 100% 0 0)', filter: 'blur(8px)', opacity: 0 }, { clipPath: 'inset(0 0% 0 0)', filter: 'blur(0px)', opacity: 1, duration: .9, ease: 'power2.inOut' }, .05)
@@ -126,15 +143,36 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
     const b9 = $('.b9'), ch9 = split($('.ti', b9)), eb9 = $('.eb', b9);
     tie(45.5, 47.3, 48.2, 48.8, (_p, out, sec) => { const p = clamp((sec - 45.5) / 1.8); show(b9, p, out); eb9.style.opacity = clamp(p * 4);
       ch9.forEach((c, i) => { c.style.opacity = clamp(p * (ch9.length + 4) - i); }); });
+    } else {
+    // ── phones upright: the condensed story, in the plain sky of the tall frames (24 fps: second = frame / 24) ──
+    // 1 · surfacing: the same emblem and headline as the wide opening, at the top over the dark water; gone before the shell rises into it (frame ~61)
+    beat($('.b1'), 0, 2.55, (tl, el) => { const ch = split($('.ti', el));
+      tl.fromTo($('.emb', el), { clipPath: 'inset(0 100% 0 0)', filter: 'blur(8px)', opacity: 0 }, { clipPath: 'inset(0 0% 0 0)', filter: 'blur(0px)', opacity: 1, duration: .9, ease: 'power2.inOut' }, .05)
+        .fromTo($('.eb', el), { opacity: 0, letterSpacing: '.6em' }, { opacity: 1, letterSpacing: '.3em', duration: .8, ease: 'power2.out' }, .2)
+        .fromTo(ch, { opacity: 0, y: 26, filter: 'blur(14px)', scale: 1.2 }, { opacity: 1, y: 0, filter: 'blur(0px)', scale: 1, duration: .95, ease: 'power3.out', stagger: { each: .011, from: 'center' } }, .3);
+      if (!reduce) gsap.to(el, { y: 7, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }); });
+    // 2 · the sun in the arch (frames 64–97 and on): lit from below, in the sky above the arch; the Line is not drawn here
+    const b3 = $('.b3'), in3 = $('.in', b3);
+    tie(2.9, 3.9, 5.2, 5.8, (p, out) => { show(b3, p, out); in3.style.clipPath = `circle(${p * 170}% at 50% 220%)`; });
+    // 3 · the pull-back to blue hour: the words are written in with the Line, which then runs along the shore (the shore is settled from about 7 s) and stays under the hero
+    const b8 = $('.b8'), in8 = $('.in', b8);
+    b8.classList.remove('inkd', 'nacre');   // the blue-hour sky is deep: light letters, no pearl glow
+    tie(5.7, 7.2, 7.9, 8.4, (p, out) => { show(b8, p, out); in8.style.clipPath = `inset(-60% ${(1 - p) * 100}% -60% -30%)`; });
+    const svg = $('#line'); svg.setAttribute('viewBox', '0 0 1080 1920');
+    const lp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); lp.setAttribute('id', 'lnp'); lp.setAttribute('class', 'ln');
+    lp.setAttribute('d', 'M-10 1392 C 220 1378, 470 1370, 640 1372 S 920 1384, 1090 1394'); svg.insertBefore(lp, $('#pl'));
+    tie(6.9, 8.3, 99, 100, line(lp, true));
+    }
   }, root);
 
   // hero · the lit buildings are drawn again above the wordmark, so it rises from behind the roofline; then the cut-out fades away
-  const fg = $('#fg'), fx = fg.getContext('2d'), fim = load(fg.dataset.src);
+  const fg = $('#fg'), fx = fg.getContext('2d'), fim = phone ? new Image() : load(fg.dataset.src);   // phones: no 16:9 skyline cut-out
   function drawFg(sec: number) { const a = sec < 48.33 ? 0 : sec >= 51 ? 1 : smooth((sec - 48.33) / 2.67); fx.clearRect(0, 0, 1280, 720);
     if (a <= 0 || !ok(fim)) return; const u = clamp((sec - 51) / 5), z = 1 + .08 * u, w = 1280 * z, h = 720 * z;
     fx.globalAlpha = a; fx.drawImage(fim, (1280 - w) / 2, (720 - h) / 2 + .035 * u * 720, w, h); fx.globalAlpha = 1; }
   const mo = new MutationObserver(() => { clearTimeout(fgT); fg.style.transition = 'none'; fg.style.opacity = 1; stage.classList.toggle('end', hero.classList.contains('on'));
     if (hero.classList.contains('on')) fgT = setTimeout(() => { fg.style.transition = 'opacity 1s ease'; fg.style.opacity = 0; }, 1700); });
+  if (phone) { hero.dataset.s = '8.4'; fg.style.display = 'none'; }
   mo.observe(hero, { attributes: true, attributeFilter: ['class'] });
 
   let last = -1;
@@ -142,7 +180,7 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
     beats.forEach(b => { const on = sec >= b.s && sec < b.e; if (on === b.on) return; b.on = on;
       if (on) { gsap.set(b.el, { visibility: 'visible' }); b.tl.timeScale(1).play(); }
       else b.tl.timeScale(2.6).reverse().eventCallback('onReverseComplete', () => { if (!b.on) gsap.set(b.el, { visibility: 'hidden' }); }); });
-    scrubs.forEach(f => f(sec)); drawFg(sec); };
+    scrubs.forEach(f => f(sec)); if (!phone) drawFg(sec); };
   fim.addEventListener('load', () => { last = -1; onScroll(); }, { once: true });
 
   // the two actions on the final screen lead into the page below
@@ -150,7 +188,7 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
   root.addEventListener('click', onGo);
   onScroll();
 
-  return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(fgT); mo.disconnect(); ctx.revert();
+  return () => { dead = true; root.removeAttribute('data-m916'); cancelAnimationFrame(raf); clearTimeout(fgT); mo.disconnect(); ctx.revert();
     removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); root.removeEventListener('click', onGo);
     fr.forEach(i => { i.src = ''; }); };
 }
