@@ -569,7 +569,7 @@ function pageData(u: Unit, t: BaronText, T: (l: L) => string): ApartmentPageData
   },
   media: {
    film: m.film ? { src: playable(m.film.src), poster: m.film.poster, res: m.film.res ?? '480p' } : undefined,
-   images: imgs, plan: m.plan ?? '', model: m.model, modelPoster: m.modelPoster,
+   images: imgs, plan: m.plan ?? '', model: m.model, modelPoster: m.modelPoster, modelOrbit: m.modelOrbit, modelOutdoorOrbit: m.modelOutdoorOrbit,
    aboutImages: imgs.slice(1, 4),
   },
  };
@@ -604,7 +604,7 @@ function HomePanel({ u, pinned, t, T, onClose, onFull, onPick }: { u: Unit; pinn
  const media: ResolvedMedia = useMemo(() => ({
   film: m.film ? { src: playable(m.film.src), poster: m.film.poster, ...(m.film.res ? {} : { note: t.wip, noteHe: t.wip }) } : { src: '', poster: '' },
   images: m.stills.map(x => ({ src: x.src, label: T(x.label) })),
-  model: m.model ?? '', modelPoster: m.modelPoster, modelStage: 'paper',
+  model: m.model ?? '', modelPoster: m.modelPoster, modelOrbit: m.modelOrbit, modelOutdoorOrbit: m.modelOutdoorOrbit, modelStage: 'paper',
   placeholder: { film: false, images: false, model: false },
  }), [m, T, t.wip]);
  const residence: Residence = {
