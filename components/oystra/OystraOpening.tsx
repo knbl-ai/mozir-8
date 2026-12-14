@@ -4,6 +4,7 @@
 import { useEffect, useRef } from 'react';
 import { OPENING_HTML } from './openingMarkup';
 import { mountOpening } from './openingEngine';
+import { usePortrait } from './portrait';
 import './opening.css';
 import s from './oystra.module.css';
 
@@ -24,18 +25,19 @@ export const loadGsap = () => gsapLoad ??= new Promise((resolve, reject) => {
 export default function OystraOpening({ onGo }: { onGo: (id: string) => void }) {
  const ref = useRef<HTMLDivElement>(null);
  const go = useRef(onGo);
+ const portrait = usePortrait();   // phones held upright play the 9:16 condensed opening (openingEngine.ts); undefined until mounted
  useEffect(() => { go.current = onGo; }, [onGo]);
  useEffect(() => {
   const root = ref.current;
-  if (!root) return;
+  if (!root || portrait === undefined) return;
   let off: (() => void) | undefined, gone = false;
   loadGsap().then(gsap => {
    if (gone) return;
    root.innerHTML = OPENING_HTML; // a fresh stage on every mount: the engine splits the headlines into letters in place
-   off = mountOpening(root, gsap, id => go.current(id));
+   off = mountOpening(root, gsap, id => go.current(id), portrait);
   }).catch(() => { /* without the library the opening stays on its dark stage and the page below still works */ });
   return () => { gone = true; off?.(); };
- }, []);
+ }, [portrait]);
  // The opening is a long scroll: a small button in the corner runs it to its last screen (the hero), and is gone there.
  // It rides in a rail beside the stage (the engine owns the stage's own markup), stuck to the foot of the screen.
  const skip = () => { const w = ref.current?.parentElement; if (w) scrollTo({ top: w.getBoundingClientRect().bottom + scrollY - innerHeight, behavior: 'smooth' }); };

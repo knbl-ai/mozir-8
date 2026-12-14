@@ -81,3 +81,19 @@ section[data-why] .whyList path{stroke-dashoffset:0;transition:stroke-dashoffset
 /* a portrait screen crops the window's sky away: the lines stand on the light marble floor at the foot of the picture */
 @media (max-aspect-ratio:1/1){.frost{left:0;width:100cqw;top:65cqh;height:auto}.whyText{position:relative;left:auto;top:auto;width:auto;padding-inline:20px}
  .whyList li{gap:12px;padding:6px 0}.whyKey{font-size:21px;color:#FCFAF6;text-shadow:0 1px 3px rgba(10,20,26,.55)}.whyCap{font-size:9px;color:#F3E3CC;text-shadow:0 1px 3px rgba(10,20,26,.6)}.whyList path{stroke:#F3DCC8}.whyEye{color:#F3E3CC !important;text-shadow:0 1px 3px rgba(10,20,26,.55) !important}.whyList svg{width:26px;height:26px}.whyEye{font-size:10px;margin-bottom:8px}}
+
+/* ==== phones held upright (section[data-m916]: the 9:16 furnishing take, portrait.ts) ====
+   The picture is 9:16 and covers the stage; its balcony glass sits at fixed shares of it (measured on frames 60 and 121 of the take: glass inside the
+   frame from 8.3 % to 89.2 % across and 29.3 % to 66.3 % down; the camera never moves). The enquiry pane fills that whole glass (clipped by it, so it
+   never shows outside the window frame), sliding in from behind the right-hand frame. "Why Ras Al Khaimah" is written on the plain cream ceiling above the window. */
+section[data-m916] .opening{--W:max(100cqw,56.25cqh);--H:max(100cqh,177.778cqw);
+ top:calc(50cqh - .207*var(--H));height:calc(.369*var(--H));width:auto;
+ left:max(8px,calc(50cqw - .417*var(--W)));right:max(8px,calc(50cqw - .392*var(--W)))}
+section[data-m916] .frost{left:0;width:100cqw;top:0;height:calc(50cqh - .207*max(100cqh,177.778cqw))}
+section[data-m916] .whyText{position:absolute;left:0;top:0;width:100%;padding:calc(40px + env(safe-area-inset-top,0px)) 24px 0}
+section[data-m916] .whyEye{font-size:10px;margin-bottom:6px;color:#5E3A1E}
+section[data-m916] .whyList li{gap:12px;padding:3px 0}
+section[data-m916] .whyList svg{width:24px;height:24px}
+section[data-m916] .whyList path{stroke:#5E3A1E}
+section[data-m916] .whyKey{font-size:17px;color:#0B202C;text-shadow:0 0 1px rgba(255,252,246,.9)}
+section[data-m916] .whyCap{font-size:8px;letter-spacing:.14em;color:#5E3A1E;text-shadow:0 0 1px rgba(255,252,246,.9)}

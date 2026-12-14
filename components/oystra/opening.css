@@ -131,3 +131,21 @@
 .oyo .oyhero .h-emb{width:calc(var(--lw)*.4)}
 .oyo .oyhero .h-word,.oyo .oyhero.on .h-word{font-size:0;line-height:0;letter-spacing:0;padding-left:0;margin:calc(var(--lw)*.08) auto calc(var(--lw)*.07)}
 .oyo .h-word svg{display:block;width:var(--lw);height:auto;margin:0 auto;overflow:visible}
+
+/* ==== phones held upright (openingEngine.ts, data-m916 on the root): the 9:16 condensed opening ====
+   The titles stand in the plain sky at the top of the tall frames (dark water / dawn sky / blue-hour sky); the hero block rises in the
+   sky of the hero still (its sky is the top ~44 %, the roofline starts below it), the actions sit over the water at the foot. */
+.oyo[data-m916] #fg{display:none}
+.oyo[data-m916] .b1{top:calc(max(5vh,40px) + env(safe-area-inset-top,0px))}
+.oyo[data-m916] .b3,.oyo[data-m916] .b8{top:calc(max(7vh,56px) + env(safe-area-inset-top,0px));width:min(90vw,560px)}
+.oyo[data-m916] .b3 .ti,.oyo[data-m916] .b8 .ti{font-size:clamp(26px,7.4vw,40px)}
+.oyo[data-m916] .b3 .eb,.oyo[data-m916] .b8 .eb{font-size:10px;letter-spacing:.24em}
+.oyo[data-m916] .b8{text-shadow:0 1px 22px rgba(3,10,20,.55)}
+.oyo[data-m916] .oyhero{--lw:min(64vw,290px);padding-top:calc(6.5vh + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,rgba(5,14,26,.4),rgba(5,14,26,0) 30%,rgba(5,14,26,0) 52%,rgba(3,9,18,.8))}
+.oyo[data-m916] .h-bot{gap:12px}
+.oyo[data-m916] .h-facts div{flex:1 1 44%;padding:0 6px}
+.oyo[data-m916] .h-facts dd{font-size:15px}
+.oyo[data-m916] .h-cta{gap:8px 22px}
+.oyo[data-m916] #line .ln{stroke-width:3.2}
+.oyo[data-m916] #line .pl{r:9px}
