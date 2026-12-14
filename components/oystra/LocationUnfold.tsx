@@ -49,11 +49,12 @@ export default function LocationUnfold() {
   const el = root.current;
   if (!el) return;
   let off: (() => void) | undefined, gone = false;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 900;   // then: no pin, the finished map
+  const phone = matchMedia('(max-width: 899px) and (orientation: portrait)').matches;   // a phone upright: the same pinned story, laid out for a tall stage
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // then: no pin, the finished map
   if (still) el.setAttribute('data-still', '');
   const json = (f: string) => fetch(`${MEDIA}/map/${f}.json`).then(r => r.json());
   Promise.all([loadGsap(), json('geo'), json('selector2').catch(() => null)]).then(([gsap, geo, plan]) => {
-   if (!gone) off = mountLocation(el, gsap, geo, STORY, still, plan);
+   if (!gone) off = mountLocation(el, gsap, geo, STORY, still, plan, phone);
   }).catch(() => { /* without the library or the data the section stays dark and the page below still works */ });
   return () => { gone = true; off?.(); };
  }, []);

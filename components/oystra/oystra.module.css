@@ -682,3 +682,49 @@
 .build[data-m916] .buildStage .sideLine{font-size:14px;margin-top:10px}
 .build[data-m916][data-film="dive"] .buildFrame::after{background:linear-gradient(180deg,rgba(4,18,28,.62),transparent 34%,transparent 50%,rgba(4,18,28,.7))}
 .build[data-m916][data-film="build"] .buildFrame::after{background:none}
+
+/* ==== the location story on a phone held upright (admin 2026-12-14: "scrolling map doesn't work on mobile") ====
+   Before, a phone got the finished map without the pin. Now the same pinned, scroll-driven story runs on a tall stage:
+   the map fills it (the engine cuts the camera to the stage's shape), the captions stand in its foot over a dark scrim
+   (the plain part), the first facts in the head, the places keep their marks only (their names are in the foot list). */
+@media (max-width:899px) and (orientation:portrait){
+ .unfold{height:540vh}
+ .unfold[data-still]{height:auto}
+ .unfoldPin,.unfold[data-still] .unfoldPin{height:100vh;height:100svh;min-height:0}
+ .unfoldMap{position:absolute;inset:0;width:100%;height:100%}
+ .unfoldPin::before{height:22%}
+ .unfoldPin::after{height:44%;opacity:1;background:linear-gradient(0deg,rgba(4,18,28,.97) 30%,rgba(4,18,28,.8) 62%,transparent)}
+ .unfoldStory,.unfoldStoryR{left:var(--gutter);right:var(--gutter);width:auto}
+ .unfoldStory{top:74%}
+ .unfoldStoryR{top:22%}
+ .unfoldStory>[data-s="narrow"]{width:auto}
+ .unfoldStory [data-s="big"],.unfoldStory>[data-s="narrow"] [data-s="big"]{font-size:clamp(38px,11vw,52px)}
+ .unfoldStory [data-s="line"]{max-width:none;font-size:15px;line-height:1.5;margin-top:12px}
+ .unfoldStory [data-s="note"]{margin-top:12px;padding-top:10px}
+ .unfoldStoryR [data-s="line"]{padding:9px 0;font-size:11.5px !important}
+ .unfoldStoryR [data-s="in"]::before{display:none}
+ .unfoldStory>[data-s="narrow"][style]{top:-12vh !important}
+ .unfoldStory [data-s="trips"],.unfoldStory [data-s="has"]{margin-top:12px}
+ .unfoldStory [data-s="trips"] li{grid-template-columns:30px auto;column-gap:14px;padding:9px 0 10px}
+ .unfoldStory [data-s="trips"] svg{width:30px;height:30px}
+ .unfoldStory [data-s="tnum"] b{font-size:32px}
+ .unfoldStory [data-s="tnum"] i{font-size:10px}
+ .unfoldStory [data-s="has"] li{padding:8px 0;gap:14px}
+ .unfoldStory [data-s="has"] svg{width:28px;height:28px}
+ .unfoldPins [data-p="plate"]{display:none}
+ .unfoldPins [data-p="pin"]{width:26px;height:26px}
+ .unfoldPins [data-p="pin"] svg{inset:4.5px;width:calc(100% - 9px);height:calc(100% - 9px)}
+ .unfoldMap [data-k="word"]{font-size:calc(var(--u)*12px);letter-spacing:.3em}
+ .unfoldPin .skip{top:68px;bottom:auto;right:var(--gutter);padding:8px 14px !important}
+}
+/* short phones (360x640 and the like): the lists are tighter so the far places keep clear of them */
+@media (max-width:899px) and (orientation:portrait) and (max-height:720px){
+ .unfoldStory>[data-s="narrow"][style]{top:-7vh !important}
+ .unfoldStory [data-s="trips"] li{padding:5px 0 6px}
+ .unfoldStory [data-s="tnum"] b{font-size:26px}
+ .unfoldStory [data-s="trips"] svg{width:26px;height:26px}
+ .unfoldStory [data-s="has"] li{padding:6px 0}
+ .unfoldStory [data-s="big"],.unfoldStory>[data-s="narrow"] [data-s="big"]{font-size:36px}
+ .unfoldStory [data-s="line"]{font-size:14px;margin-top:8px}
+}
+
