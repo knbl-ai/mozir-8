@@ -37,7 +37,7 @@ export type Lead = {
  newsletter?: boolean;
  lang: 'en' | 'he';
  source: 'landing' | 'conference';
- status: 'new';
+ status: 'new' | 'suspect';
  ip: string;
  userAgent: string;
  createdAt: Date;
