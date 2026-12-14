@@ -51,8 +51,8 @@ export function mountMap(root: HTMLElement, geo: any, world: any, caps: Cap[], s
   const isleTag = label('isle', 'Barbados', [P[0] + 14000, P[1] + 6000]);
   const hrs = h => `${Math.floor(h)}${h % 1 ? '½' : ''}`;   // estimated flight time (solaire_world.py), to the half hour
   const aptTags = flights.map(f => label('apt', `<p>${esc(f.a.name)}</p><p>about <b>${hrs(f.a.h)}</b> h flight</p>`, f.a.at));
-  aptTags.forEach((o, i) => { if (flights[i].a.code === 'MIA') o.left = true; });   // Miami's label goes left, clear of the Bahamas line
-  const capsEl = caps.map(c => { const d = document.createElement('div'); d.innerHTML = c.html; story.append(d); return { d, c }; });
+  aptTags.forEach((o, i) => { if (flights[i].a.code === 'MIA') { o.left = true; o.phoneRight = true; } });   // Miami's label goes left, clear of the Bahamas line
+  const capsEl = caps.map((c, i) => { const d = document.createElement('div'); d.dataset.cap = String(i); d.innerHTML = c.html; story.append(d); return { d, c }; });
 
   // ---- cameras: boxes [x0, y0, x1, y1] of the world, fitted into the free part of the screen
   const ib = geo.islandBox, xs = world.airports.map(a => a.at[0]), ys = world.airports.map(a => a.at[1]);
@@ -70,12 +70,17 @@ export function mountMap(root: HTMLElement, geo: any, world: any, caps: Cap[], s
   };
   let Wp = 1, Hp = 1, free = [0, 0, 1, 1];
   const measure = () => { const r = svg.getBoundingClientRect(); Wp = r.width || 1; Hp = r.height || 1;
-    free = Wp < 760 ? [16, Hp * .42, Wp - 16, Hp - 50] : [Wp * .4, 60, Wp - Math.max(40, Wp * .05), Hp - 60]; };
-  const view = t => { const [x, y, w, h] = camAt(t), fw = free[2] - free[0], fh = free[3] - free[1], s = Math.max(w / fw, h / fh);
+    const base = Wp < 760 ? [16, Hp * .42, Wp - 16, Hp - 50] : [Wp * .4, 60, Wp - Math.max(40, Wp * .05), Hp - 60];
+    // 12-14 phones upright: the Atlantic view lives between the header block and the flight-time strip (heights set in CSS)
+    const cs = getComputedStyle(root), ft = parseFloat(cs.getPropertyValue('--free-t')), fb = parseFloat(cs.getPropertyValue('--free-b'));
+    free0 = base; free1 = Wp < 760 && ft > 0 && fb > 0 ? [24, ft, Wp - 20, Hp - fb] : base; };
+  let free0 = free, free1 = free;
+  const view = t => { const [x, y, w, h] = camAt(t), u = smooth(clamp((t - 2.5) / 1.6)); free = free0.map((v, i) => v + (free1[i] - v) * u);
+    const fw = free[2] - free[0], fh = free[3] - free[1], s = Math.max(w / fw, h / fh);
     return { s, vx: x + w / 2 - (free[0] + free[2]) / 2 * s, vy: y + h / 2 - (free[1] + free[3]) / 2 * s }; };
   const place = (o, V, op) => {
     const x = (o.at[0] - V.vx) / V.s, y = (o.at[1] - V.vy) / V.s;
-    if (op > .01) o.d.toggleAttribute('data-left', !!o.left || x + o.d.offsetWidth + 30 > Wp - 12);
+    if (op > .01) o.d.toggleAttribute('data-left', (!!o.left && !(o.phoneRight && Wp < 760)) || x + o.d.offsetWidth + (Wp < 760 ? 10 : 30) > Wp - (Wp < 760 ? 4 : 12));
     o.d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; o.d.style.opacity = op.toFixed(3);
     o.d.style.visibility = op > .01 && x > -400 && x < Wp + 400 && y > -120 && y < Hp + 120 ? 'visible' : 'hidden';
   };

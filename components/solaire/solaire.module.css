@@ -449,3 +449,55 @@
  .scrollFilm[data-m916] .whyList{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:8px}
  .scrollFilm[data-m916] .why .cap{display:none}
 }
+
+/* ---- 12-14 round 2, phones upright. (a) The enquiry stands in the plain cream ceiling of the 9:16 frame (above / at the LED cove),
+   as ink on the ceiling: no card, no frame, two-column hairline fields, so the sofa and the windows stay clear.
+   (b) The Atlantic story: a header block on top, the four flight times as a 2 x 2 strip at the foot, the map framed between them
+   (mapEngine reads --free-t / --free-b); both blocks are painted in the sea colour so no coast or line runs under a letter ---- */
+@media (max-width:760px) and (orientation:portrait){
+ .scrollFilm[data-m916] .enquire{top:calc(54px + env(safe-area-inset-top,0px));bottom:auto;left:var(--gutter);right:var(--gutter);width:auto;translate:0 -24px;
+  padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:block}
+ .scrollFilm[data-m916][data-end] .enquire{translate:0 0;opacity:1}
+ .scrollFilm[data-m916] .enquire .eyebrow{font-size:10px;letter-spacing:.28em;font-weight:600}
+ .scrollFilm[data-m916] .enquire .title{font-size:clamp(25px,7vw,30px);margin-top:4px;line-height:1.05;text-wrap:nowrap}
+ .scrollFilm[data-m916] .enquire .lede{margin-top:8px;font-size:14px}
+ .scrollFilm[data-m916] .enquire .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;margin-top:8px;align-items:end}
+ .scrollFilm[data-m916] .enquire .form label{gap:0}
+ .scrollFilm[data-m916] .enquire .form label span{font-size:9px;font-weight:600;letter-spacing:.2em;color:var(--ink-2)}
+ .scrollFilm[data-m916] .enquire .form input{font-size:17px;padding:3px 0 4px;border-bottom:1px solid rgba(19,48,61,.5)}
+ .scrollFilm[data-m916] .enquire .form input{width:100%;min-width:0}
+ .scrollFilm[data-m916] .enquire .send{justify-self:stretch;margin:0;padding:9px 8px !important;font-size:10px !important;text-align:center;line-height:1.2}
+ .scrollFilm[data-m916] .enquire .form em{display:block;margin:0;font-size:10px;letter-spacing:.02em}
+ .scrollFilm[data-m916] .skip{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+
+ .map{--free-t:150px;--free-b:176px}
+ .mapPin .skip{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:var(--gutter)}
+ .mapStory{inset:0;top:0;left:0;right:0;width:auto}
+ .mapStory>div[data-cap="0"]{top:calc(76px + env(safe-area-inset-top,0px));left:var(--gutter);right:var(--gutter);width:auto}
+ .mapStory>div[data-cap="1"]{inset:0;width:auto;translate:0 0}
+ .mapStory>div[data-cap="1"]>*{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter)}
+ /* header: sea-coloured block fading out underneath, so the coast never runs behind the title */
+ .mapStory>div[data-cap="1"]::before,.mapStory>div[data-cap="1"]::after{z-index:0}
+ .mapStory>div[data-cap="1"]::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--free-t) + 14px);background:linear-gradient(180deg,#E3ECE8 0,#E3ECE8 calc(100% - 22px),rgba(227,236,232,0))}
+ .mapStory>div[data-cap="1"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--free-b) - 14px);background:#E3ECE8;border-top:1px solid rgba(154,122,69,.4)}
+ .mapStory [data-cap="1"] [data-s="eb"]{top:calc(64px + env(safe-area-inset-top,0px));font-size:10px;letter-spacing:.2em;white-space:nowrap}
+ .mapStory [data-cap="1"] [data-s="big"]{top:calc(64px + 20px + env(safe-area-inset-top,0px));margin:0;font-size:clamp(30px,8.6vw,38px);line-height:1}
+ .mapStory [data-cap="1"] [data-s="rows"]{bottom:calc(52px + env(safe-area-inset-bottom,0px));margin:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ .mapStory [data-cap="1"] [data-s="rows"] li{padding:5px 0 6px;border-bottom:1px solid rgba(154,122,69,.3)}
+ .mapStory [data-cap="1"] [data-s="rows"] b{font-size:19px;gap:6px}
+ .mapStory [data-cap="1"] [data-s="rows"] i{font-size:9px;letter-spacing:.14em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mapStory [data-cap="1"] [data-s="note"]{bottom:calc(146px + env(safe-area-inset-bottom,0px));margin:0;font-size:8.5px;letter-spacing:.18em}
+ .mapLabels [data-l="apt"] p+p{display:none}
+ .mapCredit{bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:8.5px}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px){
+ .map{--free-t:132px;--free-b:160px}
+ .mapStory [data-cap="1"] [data-s="eb"]{top:calc(52px + env(safe-area-inset-top,0px))}
+ .mapStory [data-cap="1"] [data-s="big"]{top:calc(52px + 18px + env(safe-area-inset-top,0px));font-size:28px}
+ .scrollFilm[data-m916] .enquire{top:calc(36px + env(safe-area-inset-top,0px))}
+ .scrollFilm[data-m916] .enquire .title{font-size:24px;margin-top:2px}
+ .scrollFilm[data-m916] .enquire .form{gap:4px 18px;margin-top:4px}
+ .scrollFilm[data-m916] .enquire .form input{font-size:16px;padding:1px 0 3px}
+ .scrollFilm[data-m916] .enquire .send{padding:7px 8px !important}
+ .mapLabels [data-l="apt"] p:first-child{font-size:15px}
+}
