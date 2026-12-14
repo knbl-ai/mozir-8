@@ -15,15 +15,15 @@ ${body}
 
 const userCopy = {
  en: {
-  subject: 'We got your floor plan — residence.tech',
+  subject: 'Thanks for getting in touch — residence.tech',
   hello: (n: string) => `Hi ${n},`,
-  body: ['Thanks for requesting a residence.tech demo. Your request has reached our team.', 'We’ll review your plan and get back to you shortly to set up your demo.'],
+  body: ['Thank you for your interest in residence.tech. Your details have reached our team.', 'We’ll be in touch shortly to arrange a demo and show you how a floor plan becomes a walkthrough film, photoreal images and a 3D plan.'],
   sign: 'The residence.tech team',
  },
  he: {
-  subject: 'קיבלנו את התוכנית שלך — residence.tech',
+  subject: 'תודה שיצרת קשר — residence.tech',
   hello: (n: string) => `שלום ${n},`,
-  body: ['תודה שביקשת הדגמה של residence.tech. הבקשה שלך הגיעה לצוות שלנו.', 'נעבור על התוכנית ונחזור אליך בקרוב כדי לתאם את ההדגמה.'],
+  body: ['תודה על העניין ב-residence.tech. הפרטים שלך הגיעו לצוות שלנו.', 'נחזור אליך בקרוב כדי לתאם הדגמה ולהראות איך תוכנית דירה הופכת לסרט הליכה, תמונות פוטוריאליסטיות ותוכנית תלת־ממדית.'],
   sign: 'צוות residence.tech',
  },
 };
