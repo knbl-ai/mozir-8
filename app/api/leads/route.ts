@@ -29,7 +29,8 @@ const attributionOf = (v: unknown): Lead['attribution'] => {
 export async function POST(request: Request) {
  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
  if (!body) return Response.json({ error: 'body' }, { status: 400 });
- if (str(body.website, 200)) return Response.json({ ok: true });  // honeypot: quietly accept, store nothing
+ // honeypot (hp_extra): quietly accept, store nothing. It must not be named like a real field (website, url...): browser autofill fills those and real people were dropped.
+ if (str(body.hp_extra, 200)) { console.warn('lead honeypot hit', str(body.email, 80)); return Response.json({ ok: true }); }
 
  const email = str(body.email, 200).toLowerCase();
  if (!EMAIL.test(email)) return Response.json({ error: 'email' }, { status: 400 });
