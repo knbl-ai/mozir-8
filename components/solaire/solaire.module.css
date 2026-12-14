@@ -440,3 +440,12 @@
  .enquire .send{background:var(--ink) !important;color:var(--ivory) !important;font-size:12px !important;font-weight:600}
  .enquire .send:hover{background:var(--brass-d) !important;border-color:var(--brass-d) !important}
 }
+
+/* ---- 12-14 phones upright: the 9:16 takes of the dive and the furnishing film (data-m916, Parts.tsx usePortrait). "Why Barbados"
+   stands in the ceiling of the portrait frame as one row of three (the plain part, above the LED cove), the enquiry pane stays
+   fully inside the frame ---- */
+@media (max-width:760px) and (orientation:portrait){
+ .scrollFilm[data-m916] .why{top:calc(64px + env(safe-area-inset-top,0px));width:calc(100vw - 2*var(--gutter))}
+ .scrollFilm[data-m916] .whyList{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:8px}
+ .scrollFilm[data-m916] .why .cap{display:none}
+}

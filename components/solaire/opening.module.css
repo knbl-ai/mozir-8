@@ -182,3 +182,12 @@
    solid part and its brass line (the wave is clamp(90px,16vw,230px) tall; its solid part reaches about half of that) */
 .hero{padding-bottom:calc(clamp(90px,16vw,230px)*.56 + 1vh + env(safe-area-inset-bottom,0px))}
 .heroBot{gap:16px}
+
+/* ---- 12-14 phones upright: the 9:16 take (data-m916, Parts.tsx usePortrait). The first screen's crest, wordmark and coast line
+   stand in the sky above the building (the frame's sky + sea reach ~40 % of the height), not across the roof ---- */
+@media (max-width:760px) and (orientation:portrait){
+ .opening[data-m916] .crown{top:calc(52px + env(safe-area-inset-top,0px))}
+ .opening[data-m916] .word{place-content:start center;padding-top:calc(52px + 84px + env(safe-area-inset-top,0px))}
+ .opening[data-m916] .wordmark{font-size:clamp(56px,17vw,84px)}
+ .opening[data-m916] .scroll{margin-top:14px}
+}
