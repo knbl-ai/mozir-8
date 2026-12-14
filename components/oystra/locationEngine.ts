@@ -24,7 +24,7 @@ const NS = 'http://www.w3.org/2000/svg', ASPECT = 1.6;
 // (Oystra in the upper right, so the long coast has the screen and the list of far places has the left side).
 // The far stop keeps every place in the upper two thirds of the screen: the next section's curved edge rises over the
 // foot of the map as it leaves, and must not cover a place.
-const CLOSE = 9.5, NEAR = [215, .54, .44], FAR = [2600, .78, .1];
+const CLOSE_D = 9.5, NEAR_D = [215, .54, .44], FAR_D = [2600, .78, .1];
 // how each far journey's line bows, as a share of its length to one side (+) or the other (-): of the two that run to
 // Dubai, one bows inland and one out over the sea
 const BOW = [0, 0, 0, -.22, .16, -.2];
@@ -44,7 +44,11 @@ export type Story = {
   island: { eyebrow: string; big: string; line: string };
 };
 
-export function mountLocation(root: HTMLElement, gsap: any, geo: any, story: Story, still: boolean, plan?: any): () => void {
+export function mountLocation(root: HTMLElement, gsap: any, geo: any, story: Story, still: boolean, plan?: any, phone = false): () => void {
+  // a phone held upright (portrait <900 px): the stage is tall, so the camera is cut to the stage's own shape and frames the
+  // places for it (the near three need room between their marks; the far ones stay in the upper half, over the captions' foot).
+  // Desktop and tablets keep the numbers above, unchanged.
+  const CLOSE = phone ? 6.4 : CLOSE_D, NEAR = phone ? [150, .38, .34] : NEAR_D, FAR = phone ? (root.clientHeight && (root.querySelector('[data-g="stage"]') as any).clientHeight / Math.max(1, root.clientWidth) >= 2 ? [1500, .68, .16] : [1800, .7, .17]) : FAR_D, PLAN_FY = phone ? [.4, .46] : [.3, .5];
   const q = (k: string) => root.querySelector(`[data-g="${k}"]`) as any;
   const el = (g: any, tag: string, at: any = {}, txt?: string) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; (typeof g === 'string' ? q(g) : g).appendChild(e); return e; };
   const map = q('map'), stage = q('stage'), left = q('story'), right = q('storyR'), pinsBox = q('pins');
@@ -126,9 +130,9 @@ export function mountLocation(root: HTMLElement, gsap: any, geo: any, story: Sto
 
   // the camera: lw = log of the world width shown (so a steady scroll is a steady zoom), where Oystra sits on screen, and the map's turn.
   // mk = the Oystra mark's size (0..1); go = how far the drive has run (0..1)
-  const P = { lw: Math.log(B ? CLOSE : NEAR[0]), fx: B ? .5 : NEAR[1], fy: B ? .3 : NEAR[2], rot: TURN, mk: 0, go: 0 };
+  const P = { lw: Math.log(B ? CLOSE : NEAR[0]), fx: B ? .5 : NEAR[1], fy: B ? PLAN_FY[0] : NEAR[2], rot: TURN, mk: 0, go: 0 };
   const setCam = () => {
-    const w = Math.exp(P.lw), h = w / ASPECT; map.setAttribute('viewBox', `${O[0] - P.fx * w} ${O[1] - P.fy * h} ${w} ${h}`);
+    const w = Math.exp(P.lw), h = w / (phone && stage.clientHeight ? stage.clientWidth / stage.clientHeight : ASPECT); map.setAttribute('viewBox', `${O[0] - P.fx * w} ${O[1] - P.fy * h} ${w} ${h}`);
     world.setAttribute('transform', `rotate(${P.rot} ${O[0]} ${O[1]})`);
     const b = map.getBoundingClientRect(); if (!b.width) return;
     const u = Math.max(w / b.width, h / b.height), m = P.mk; map.style.setProperty('--u', String(u));
@@ -172,7 +176,7 @@ export function mountLocation(root: HTMLElement, gsap: any, geo: any, story: Sto
       gsap.set([bbase, ...bsmall], { opacity: 0 });
       tl.to(bbase, { opacity: 1, duration: .3 }, 0); draw(bbase, 0, 1.1);
       tl.to(bsmall, { opacity: 1, duration: .3, stagger: { amount: .7 } }, .35);      // ground first, floor on floor
-      tl.to(P, { fy: .5, duration: 1.3, ease: 'power2.out' }, 0);
+      tl.to(P, { fy: PLAN_FY[1], duration: 1.3, ease: 'power2.out' }, 0);
     }
     say(L1, 1.5, 3.1); say(R1, 1.8, 3.1);   // the figures arrive once the view has begun to draw back and there is room beside the plan
     // 1 · each scroll draws the view back: the shore and the island take shape, the map turns to north-up. The residences stay as they are
