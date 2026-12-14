@@ -84,7 +84,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`;
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`;  // w3 = RESID-78 corrected stills (website versions)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -123,17 +123,18 @@ export const MEDIA: Record<string, HomeMedia> = {
  // the client style "Oak & Travertine Calm" (oak doors, travertine TV wall, steel safe-room door, blinds in the glazing),
  // GPT Image 2.6 stills + Nano Banana 3 edits, and the Happy Wan 1080p film (RIFE 48 fps per clip), in walkthrough order.
  // Folder w2 so the cache never serves the w1 walk-test set.
- E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
+ // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
+ E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
   film: { src: `${E_W2}/film-1080p.mp4`, poster: `${E_W2}/film-poster.webp`, res: '1080p' },
   model: `${E_DOLLHOUSE}/28.glb`, modelPoster: `${E_DOLLHOUSE}/28-poster.webp`,
   modelOrbit: '138deg 43deg 110%', modelOutdoorOrbit: '93deg 58deg 95%',
   source: shown('apartment 28', 3), stills: [
-  still(E_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
+  still(E_W3, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
   still(E_W2, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
-  still(E_W2, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
-  still(E_W2, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
-  still(E_W2, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
-  still(E_W2, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
+  still(E_W3, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
+  still(E_W3, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
+  still(E_W3, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
+  still(E_W3, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
   still(E_W2, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
   source: shown('apartment 33', 1), stills: views(F_DIR, [
@@ -203,11 +204,11 @@ export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
  E: { en: [
   'The entrance opens into one bright space: the dining table, the living room by the wide windows, and the kitchen along the side wall. A wide sliding door leads out to the balcony.',
   'A corridor leads to the family bathroom, the safe room furnished as a study, and the main bedroom with its own bathroom.',
-  'Areas follow the developer’s sales plan: about 64 m² inside and a 9.7 m² balcony. The furniture and finishes shown are one possible design.'],
+  'Areas follow the developer’s figures: 79.5 m² and a 10.4 m² balcony. The furniture and finishes shown are one possible design.'],
   he: [
   'הכניסה נפתחת לחלל מואר אחד: שולחן האוכל, הסלון ליד החלונות הרחבים והמטבח לאורך הקיר הצדדי. דלת הזזה רחבה מובילה אל המרפסת.',
   'מסדרון מוביל לחדר הרחצה המשפחתי, לממ״ד המרוהט כחדר עבודה ולחדר השינה הראשי עם חדר רחצה צמוד.',
-  'השטחים לפי תוכנית המכר של היזם: כ־64 מ״ר פנים ומרפסת של 9.7 מ״ר. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] },
+  'השטחים לפי נתוני היזם: 79.5 מ״ר ומרפסת של 10.4 מ״ר. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] },
 };
 const ABOUT_33_34 = { en: [
   'The architect proposes joining apartments 33 and 34 into one seven-room home. The living room, dining area and kitchen form one long open space along two balconies.',
