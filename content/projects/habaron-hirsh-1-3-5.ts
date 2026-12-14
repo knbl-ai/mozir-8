@@ -83,13 +83,14 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // Sandra's client sets of interior views (RESID-45, 2026-12-06; the photographer's shot map, metal-bar balcony rails):
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
+const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
 const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`;
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
 export type HomeMedia = {
  stills: Still[]; source?: L; plan?: string; rooms?: number; area?: number; outdoorArea?: number; outdoor?: L;
- film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string;   // res set = a finished film (no WIP note)
+ film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string;   // res set = a finished film (no WIP note)
 };
 const PLANS = `${BASE}/media/plans`;
 const balcony: L = { en: 'Balcony', he: 'מרפסת' };
@@ -124,7 +125,8 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Folder w2 so the cache never serves the w1 walk-test set.
  E: { area: 64, outdoorArea: 9.7, outdoor: balcony, plan: '/projects/habaron-hirsh-1/r2/plans/28.webp',
   film: { src: `${E_W2}/film-1080p.mp4`, poster: `${E_W2}/film-poster.webp`, res: '1080p' },
-  model: '/projects/habaron-hirsh-1/r2/models/28.glb', modelPoster: '/projects/habaron-hirsh-1/r2/models/28-poster.webp',
+  model: `${E_DOLLHOUSE}/28.glb`, modelPoster: `${E_DOLLHOUSE}/28-poster.webp`,
+  modelOrbit: '138deg 43deg 110%', modelOutdoorOrbit: '93deg 58deg 95%',
   source: shown('apartment 28', 3), stills: [
   still(E_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
   still(E_W2, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
