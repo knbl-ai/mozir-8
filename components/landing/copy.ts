@@ -24,6 +24,7 @@ export type LandingCopy = {
  form: {
   title: string; lede: string; points: string[];
   name: string; email: string; phone: string; description: string; descriptionHint: string;
+  jobTitle: string; company: string; more: string; role: string; roles: [string, string][]; country: string; website: string;
   plan: string; planHint: string; planChoose: string; planReplace: string; planRemove: string;
   submit: string; sending: string; uploading: string; required: string;
   done: (email: string) => string; doneTitle: string; again: string;
@@ -96,6 +97,8 @@ const en: LandingCopy = {
   title: 'Ready to turn your floor plans into a project that sells?',
   lede: 'Leave your details.\nWe’ll get back to you fast, review your needs, and show you how we can build the right sales experience for it.',
   points: ['Fast response', 'Tailored to your project', 'Fair pricing'],
+  jobTitle: 'Title', company: 'Company', more: 'More details (optional)', role: 'I am a…', country: 'Country', website: 'Website or LinkedIn',
+  roles: [['developer', 'Developer'], ['agent', 'Real-estate agent'], ['architect', 'Architect / designer'], ['investor', 'Investor'], ['other', 'Other']],
   name: 'Name', email: 'Email', phone: 'Phone', description: 'About the project', descriptionHint: 'Address, number of homes, anything we should know',
   plan: 'Floor plan', planHint: 'PDF, JPG, PNG or WebP, up to 25 MB', planChoose: 'Drop the file here or choose one', planReplace: 'Replace', planRemove: 'Remove',
   submit: 'Let’s talk', sending: 'Sending…', uploading: 'Uploading the plan', required: 'required',
@@ -236,6 +239,8 @@ const he: LandingCopy = {
   title: 'מוכנים להפוך את הפרויקט שלכם לחווייה שבאמת מוכרת?',
   lede: 'השאירו פרטים.\nנחזור אליכם במהירות, נבין את הצרכים שלכם ונבנה לפרויקט שלכם חוויית מכירה מדויקת.',
   points: ['מענה מהיר', 'מותאם לפרויקט שלכם', 'מחיר משתלם'],
+  jobTitle: 'תפקיד', company: 'חברה', more: 'פרטים נוספים (לא חובה)', role: 'אני…', country: 'מדינה', website: 'אתר או לינקדאין',
+  roles: [['developer', 'יזם'], ['agent', 'מתווך'], ['architect', 'אדריכל / מעצב'], ['investor', 'משקיע'], ['other', 'אחר']],
   name: 'שם', email: 'אימייל', phone: 'טלפון', description: 'על הפרויקט', descriptionHint: 'כתובת, מספר דירות, כל מה שכדאי שנדע',
   plan: 'תוכנית דירה', planHint: 'PDF‏, JPG‏, PNG או WebP, עד 25MB', planChoose: 'גררו קובץ לכאן או בחרו קובץ', planReplace: 'החלפה', planRemove: 'הסרה',
   submit: 'בואו נדבר', sending: 'שולחים…', uploading: 'מעלים את התוכנית', required: 'שדה חובה',

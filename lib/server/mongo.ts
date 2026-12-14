@@ -25,12 +25,18 @@ export type Lead = {
  name: string;
  email: string;
  phone: string;
+ /** conference fields (RESID-76); absent on older leads */
+ title?: string;
+ company?: string;
+ role?: string;
+ country?: string;
+ website?: string;
  description: string;
  plan: { path: string; filename: string; contentType: string; size: number } | null;
  /** agreed to receive the newsletter (checkbox on the form, checked by default); absent on older leads */
  newsletter?: boolean;
  lang: 'en' | 'he';
- source: 'landing';
+ source: 'landing' | 'conference';
  status: 'new';
  ip: string;
  userAgent: string;

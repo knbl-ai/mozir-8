@@ -8,6 +8,8 @@ import { env } from '@/lib/server/env';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v: unknown, max: number) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const HOURLY_LIMIT = 5;
+const CONFERENCE_HOURLY_LIMIT = 300;  // a stand's devices share one Wi-Fi address
+const ROLES = new Set(['developer', 'agent', 'architect', 'investor', 'other']);
 const CAMPAIGN_KEYS = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id']);
 // the campaign the browser remembered (lib/attribution.ts): only known keys, short strings
 const touch = (v: unknown): LeadTouch | null => {
@@ -35,7 +37,7 @@ export async function POST(request: Request) {
  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
  const col = await leads();
  const recent = await col.countDocuments({ ip, createdAt: { $gt: new Date(Date.now() - 3600_000) } });
- if (recent >= HOURLY_LIMIT) return Response.json({ error: 'rate' }, { status: 429 });
+ if (recent >= (body.source === 'conference' ? CONFERENCE_HOURLY_LIMIT : HOURLY_LIMIT)) return Response.json({ error: 'rate' }, { status: 429 });
 
  let plan: Lead['plan'] = null;
  const planPath = str(body.planPath, 300);
@@ -55,11 +57,16 @@ export async function POST(request: Request) {
   name: str(body.name, 120),
   email,
   phone: str(body.phone, 40),
+  title: str(body.title, 120),
+  company: str(body.company, 160),
+  role: ROLES.has(str(body.role, 20)) ? str(body.role, 20) : '',
+  country: str(body.country, 80),
+  website: str(body.website_url, 300),
   description: str(body.description, 4000),
   plan,
   newsletter: body.newsletter === true,
   lang: body.lang === 'he' ? 'he' : 'en',
-  source: 'landing',
+  source: body.source === 'conference' ? 'conference' : 'landing',
   status: 'new',
   ip,
   userAgent: str(request.headers.get('user-agent'), 300),

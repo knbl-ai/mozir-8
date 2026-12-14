@@ -4,7 +4,7 @@ import type { Lead } from './mongo';
 import { fileLink } from './file-links';
 
 const API = 'https://sheets.googleapis.com/v4/spreadsheets';
-const HEADER = ['Time (Israel)', 'Name', 'Email', 'Phone', 'Description', 'Plan file', 'Lang', 'First source', 'First medium', 'Last source', 'Last medium', 'Referrer', 'Status', 'Web research', 'Country', 'Newsletter'];
+const HEADER = ['Time (Israel)', 'Name', 'Email', 'Phone', 'Description', 'Plan file', 'Lang', 'First source', 'First medium', 'Last source', 'Last medium', 'Referrer', 'Status', 'Web research', 'Country', 'Newsletter', 'Title', 'Company', 'Role', 'Visitor country', 'Website', 'Source'];
 
 let client: JWT | null = null;
 let headed = false;
@@ -28,13 +28,13 @@ export const planCell = (plan: Lead['plan']) => plan ? `=HYPERLINK("${fileLink(p
 const row = (lead: Lead) => {
  const f = lead.attribution?.first, l = lead.attribution?.last;
  return [`'${when(lead.createdAt)}`, ...[lead.name, lead.email, lead.phone, lead.description].map(text), planCell(lead.plan), lead.lang,
-  ...[f?.params.utm_source, f?.params.utm_medium, l?.params.utm_source, l?.params.utm_medium, l?.referrer || f?.referrer].map(v => text(v || '')), '', '', '', lead.newsletter ? 'Yes' : 'No'];
+  ...[f?.params.utm_source, f?.params.utm_medium, l?.params.utm_source, l?.params.utm_medium, l?.referrer || f?.referrer].map(v => text(v || '')), '', '', '', lead.newsletter ? 'Yes' : 'No', ...[lead.title, lead.company, lead.role, lead.country, lead.website].map(v => text(v || '')), lead.source ?? 'landing'];
 };
 
 async function ensureHeader(id: string) {
  if (headed) return;
- const { data } = await jwt().request<{ values?: string[][] }>({ url: `${API}/${id}/values/A1:A1` });
- if (!data.values?.[0]?.[0]) await jwt().request({ url: `${API}/${id}/values/A1?valueInputOption=RAW`, method: 'PUT', data: { values: [HEADER] } });
+ const { data } = await jwt().request<{ values?: string[][] }>({ url: `${API}/${id}/values/A1:Z1` });
+ if ((data.values?.[0]?.length ?? 0) < HEADER.length) await jwt().request({ url: `${API}/${id}/values/A1?valueInputOption=RAW`, method: 'PUT', data: { values: [HEADER] } });
  headed = true;
 }
 

@@ -57,7 +57,8 @@ const campaignLine = (lead: Lead) => {
 
 export function teamMail(lead: Lead, to: string[], planUrl: string | null): Mail {
  const rows: [string, string][] = [
-  ['Name', lead.name || '—'], ['Email', lead.email], ['Phone', lead.phone || '—'], ['Language', lead.lang],
+  ['Name', lead.name || '—'], ['Title', lead.title || '—'], ['Company', lead.company || '—'], ['Email', lead.email], ['Phone', lead.phone || '—'],
+  ['Role', lead.role || '—'], ['Country', lead.country || '—'], ['Website', lead.website || '—'], ['Source', lead.source], ['Language', lead.lang],
   ['Description', lead.description || '—'],
   ['Plan', lead.plan ? `${lead.plan.filename} (${(lead.plan.size / 1024 / 1024).toFixed(1)} MB)` : '—'],
   ['Received', lead.createdAt.toISOString()],
