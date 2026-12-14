@@ -539,10 +539,29 @@
 .scrollFilm[data-m916] .why .icon{width:20px;height:20px}
 .scrollFilm[data-m916] .why .key{font-size:14px}
 .scrollFilm[data-m916] .why .cap{font-size:7.5px;letter-spacing:.1em;margin-top:2px !important}
-/* the enquiry pane stands wholly in the picture on a phone: above the floor's wave, its top below the window head */
+/* 12-14 admin (live 390 screenshot): the enquiry card covered the sofa, the table and the lower window. On a phone the form is a compact
+   strip on the cream ceiling instead, from the very top of the frame down to the window head (ceiling 0–21 % of the 9:16 picture):
+   heading on one block, name | email and phone | send in two rows, the labels set small inside each field; ink on a light veil. */
 @media (max-width:760px) and (orientation:portrait){
- .scrollFilm[data-m916] .enquire{top:auto;bottom:calc(clamp(54px,9.6vw,138px) + 12px);max-height:calc(100svh - 150px);overflow:hidden;padding:20px 22px}
- .scrollFilm[data-m916] .enquire .title{font-size:28px;margin-top:6px}
- .scrollFilm[data-m916] .enquire .form{gap:8px;margin-top:10px}
- .scrollFilm[data-m916] .enquire .form input{padding:3px 0}
+ .scrollFilm[data-m916] .enquire{left:8px;right:8px;width:auto;top:max(8px,env(safe-area-inset-top));bottom:auto;max-height:none;overflow:visible;
+  translate:0 -26px;padding:9px 12px 11px;border:0;border-bottom:1px solid rgba(143,116,64,.7);
+  background:linear-gradient(180deg,rgba(252,249,243,.66),rgba(246,240,230,.52));
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 10px 26px -14px rgba(24,18,10,.35)}
+ .scrollFilm[data-m916][data-end] .enquire{translate:0 0}
+ .scrollFilm[data-m916] .enquire .eyebrow{font-size:9px;font-weight:600;letter-spacing:.26em;line-height:1.2;color:var(--brass-d)}
+ .scrollFilm[data-m916] .enquire .title{font-size:21px;line-height:1.1;margin-top:2px;color:var(--deep)}
+ .scrollFilm[data-m916] .enquire .lede{font-size:14px;line-height:1.35;margin-top:6px}
+ .scrollFilm[data-m916] .enquire .form{grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:7px}
+ .scrollFilm[data-m916] .enquire .form label{position:relative;display:block}
+ .scrollFilm[data-m916] .enquire .form label span{position:absolute;left:0;top:1px;z-index:1;font-size:8px;font-weight:600;letter-spacing:.2em;line-height:1;color:var(--ink);pointer-events:none;white-space:nowrap}
+ .scrollFilm[data-m916] .enquire .form em{margin-left:6px;letter-spacing:.02em;font-size:8px}
+ .scrollFilm[data-m916] .enquire .form input{width:100%;height:42px;box-sizing:border-box;font-size:16px;padding:13px 0 2px;border-bottom:1px solid rgba(14,12,10,.55);color:var(--ink)}
+ .scrollFilm[data-m916] .enquire .send{width:100%;height:42px;margin-top:0;padding:0 10px !important;justify-self:stretch;font-size:10px !important;font-weight:600;letter-spacing:.2em;background:rgba(255,255,255,.25) !important;color:var(--ink) !important;border:1px solid var(--ink) !important}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px){
+ .scrollFilm[data-m916] .enquire{padding:6px 12px 8px}
+ .scrollFilm[data-m916] .enquire .eyebrow{display:none}
+ .scrollFilm[data-m916] .enquire .title{font-size:19px;margin-top:0}
+ .scrollFilm[data-m916] .enquire .form{margin-top:4px;gap:4px 12px}
+ .scrollFilm[data-m916] .enquire .form input,.scrollFilm[data-m916] .enquire .send{height:40px}
 }
