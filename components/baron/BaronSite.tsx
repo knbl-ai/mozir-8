@@ -1,6 +1,7 @@
 'use client';
 // BARON Tel Aviv (HaBaron Hirsh 1-3-5): the three buildings as they stand → one building that turns → its homes.
-// Hero: one still of the three buildings (hero.json: a box and a roof anchor per building, 2048×1152 space).
+// Hero: the three buildings in the real drone photos of the site, 4 views a quarter turn apart (drag or arrows; hero.json:
+// per view a box and a roof anchor per building, 2560×1440 space).
 // Building: a ring of 360 frames (1° each) of one building (all three are identical; frames.json: per frame the outline of every
 // unit slot and the building's box, 1600×900 space). Frame 0 looks from the hero's direction, so the zoom from the hero
 // lands on the same view of the chosen building. Beside the building, the home panel is the shared apartment widget
@@ -20,12 +21,13 @@ import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
 import ApartmentPage from '@/components/apartment/ApartmentPage';
 import type { ApartmentPageData } from '@/content/apartment-page';
-import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO, PROJECT, RING, STILLS, family, hasVisuals, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
+import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO_TURN, PROJECT, RING, STILLS, family, hasVisuals, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
 import { baronText, type BaronText } from './strings';
 import s from './baron.module.css';
 
 type MapData = { w: number; h: number; major: string; minor: string; green: string; site: [number, number] };
 type HeroData = { width: number; height: number; buildings: Record<string, { box: number[]; anchor: number[]; outline?: string }> };
+type HeroTurn = { width: number; height: number; views: { dir: string; az: number; buildings: HeroData['buildings'] }[] };
 type RingFrame = { src: string; angle: number; box: number[]; spots: { id: string; points: string }[] };
 type RingData = { count: number; width: number; height: number; frames: RingFrame[] };
 type View = 'site' | BuildingNo;
@@ -71,10 +73,16 @@ export default function BaronSite() {
  const t = baronText[lang];
  const T = useCallback((l: L) => (lang === 'he' ? l.he : l.en), [lang]);
 
- const [hero, setHero] = useState<HeroData | null>(null);
+ // the hero turns between 4 real drone views of the site (a quarter turn each); every view has its own hover data
+ const [turn, setTurn] = useState<HeroTurn | null>(null);
+ const [ang, setAng] = useState(0);
+ const [turned, setTurned] = useState(false);
+ const hero = useMemo<HeroData | null>(() => (turn ? { width: turn.width, height: turn.height, buildings: turn.views[ang].buildings } : null), [turn, ang]);
+ const heroDir = turn?.views[ang].dir ?? '';
+ const rotate = (d: number) => { if (!turn) return; setTurned(true); setAng(a => (a + d + turn.views.length) % turn.views.length); };
  const [ring, setRing] = useState<RingData | null>(null);
  useEffect(() => {
-  fetch(HERO.data).then(r => r.json()).then(setHero).catch(() => {});
+  fetch(HERO_TURN.data).then(r => r.json()).then(setTurn).catch(() => {});
   fetch(RING.data).then(r => r.json()).then(setRing).catch(() => {});
  }, []);
 
@@ -155,13 +163,17 @@ export default function BaronSite() {
  const heroBoxes = useRef(new Map<BuildingNo, SVGRectElement>());
  const heroSvg = useRef<SVGSVGElement>(null);
  // which building is under the pointer: the ID map of the hero photo, read from a canvas
- const idMap = useRef<{ data: Uint8ClampedArray; w: number; h: number } | null>(null);
+ const idMaps = useRef<({ data: Uint8ClampedArray; w: number; h: number } | undefined)[]>([]);
  useEffect(() => {
-  const img = new Image(); img.src = HERO.ids;
-  img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d', { willReadFrequently: true }); if (!x) return; x.drawImage(img, 0, 0); idMap.current = { data: x.getImageData(0, 0, img.width, img.height).data, w: img.width, h: img.height }; };
- }, []);
+  turn?.views.forEach((v, i) => {
+   const img = new Image(); img.src = HERO_TURN.ids(v.dir);
+   img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d', { willReadFrequently: true }); if (!x) return; x.drawImage(img, 0, 0); idMaps.current[i] = { data: x.getImageData(0, 0, img.width, img.height).data, w: img.width, h: img.height }; };
+  });
+ }, [turn]);
+ // dragging the photo sideways turns the site a quarter at a time
+ const turnPress = useRef<{ x: number; moved: boolean } | null>(null);
  const buildingAt = (cx: number, cy: number): BuildingNo | null => {
-  const svg = heroSvg.current, map = idMap.current, hd = hero; if (!svg || !map || !hd) return null;
+  const svg = heroSvg.current, map = idMaps.current[ang], hd = hero; if (!svg || !map || !hd) return null;
   const ctm = svg.getScreenCTM(); if (!ctm) return null;
   const p = new DOMPoint(cx, cy).matrixTransform(ctm.inverse());
   const x = Math.floor(p.x / hd.width * map.w), y = Math.floor(p.y / hd.height * map.h);
@@ -279,7 +291,7 @@ export default function BaronSite() {
   const ro = new ResizeObserver(place); if (heroSec.current) ro.observe(heroSec.current);
   return () => ro.disconnect();
  }, [hero, narrow]);
- const tagTop = tagPos.length ? Math.max(narrow ? 82 : 108, Math.min(...tagPos.map(q => q.y)) - (narrow ? 56 : 168)) : 0;
+ const tagTop = tagPos.length ? Math.max(narrow ? 82 : 108, Math.min(...tagPos.map(q => q.y)) - (narrow ? 56 : 112)) : 0;
  // the header is white on the photo and turns to paper below it
  const [solid, setSolid] = useState(false);
  useEffect(() => {
@@ -293,12 +305,12 @@ export default function BaronSite() {
  const [ready, setReady] = useState(false);
  const [introDone, setIntroDone] = useState(false);
  useEffect(() => {
-  if (!hero) return;
+  if (!turn) return;
   const img = new Image(); const go = () => setReady(true);
-  img.onload = go; img.onerror = go; img.src = HERO.image;
+  img.onload = go; img.onerror = go; img.src = HERO_TURN.image(turn.views[0].dir);
   const t0 = window.setTimeout(go, 2500);
   return () => window.clearTimeout(t0);
- }, [hero]);
+ }, [turn]);
  useEffect(() => { if (!ready) return; const id = window.setTimeout(() => setIntroDone(true), 2600); return () => window.clearTimeout(id); }, [ready]);
  const [inside, setInside] = useState(false);
  const [demo, setDemo] = useState<BuildingNo | null>(null);
@@ -337,18 +349,27 @@ export default function BaronSite() {
    <section id="top" ref={heroSec} className={s.hero} aria-label={T(PROJECT.title)} onPointerEnter={e => { if (e.pointerType === 'mouse') setInside(true); }} onPointerLeave={() => setInside(false)}>
     <div ref={heroRef} className={s.heroStage}>
      {hero && <svg ref={heroSvg} style={{ direction: 'ltr' }} className={s.heroSvg} data-on={hoverB || undefined} data-lit={lit || undefined} viewBox={`0 0 ${hero.width} ${hero.height}`} preserveAspectRatio={fit} role="group" aria-label={t.choose}
-      onPointerMove={e => { setHoverB(buildingAt(e.clientX, e.clientY)); moveBadge(e.clientX, e.clientY); }} onPointerLeave={() => setHoverB(null)}
-      onClick={e => { const n = buildingAt(e.clientX, e.clientY); if (n) open(n); }}>
+      onPointerDown={e => { turnPress.current = { x: e.clientX, moved: false }; }}
+      onPointerMove={e => {
+       const p = turnPress.current;
+       if (p && e.buttons) {
+        const dx = e.clientX - p.x, step = Math.max(80, window.innerWidth * .12);
+        if (Math.abs(dx) > step) { p.x = e.clientX; p.moved = true; setHoverB(null); rotate(dx < 0 ? 1 : -1); return; }
+        if (p.moved) return;
+       }
+       setHoverB(buildingAt(e.clientX, e.clientY)); moveBadge(e.clientX, e.clientY);
+      }} onPointerLeave={() => setHoverB(null)}
+      onClick={e => { if (turnPress.current?.moved) { turnPress.current = null; return; } const n = buildingAt(e.clientX, e.clientY); if (n) open(n); }}>
       <defs>{BUILDINGS.map(b => <mask key={b.n} id={`baron-m${b.n}`} maskUnits="userSpaceOnUse" x="0" y="0" width={hero.width} height={hero.height}>
-       <image href={HERO.mask(b.n)} width={hero.width} height={hero.height} preserveAspectRatio="none" />
+       <image href={HERO_TURN.mask(heroDir, b.n)} width={hero.width} height={hero.height} preserveAspectRatio="none" />
       </mask>)}</defs>
-      <image href={HERO.image} width={hero.width} height={hero.height} />
+      {turn?.views.map((v, i) => <image key={v.dir} className={s.heroView} data-on={i === ang || undefined} href={HERO_TURN.image(v.dir)} width={hero.width} height={hero.height} />)}
       {/* pointing at a building: the rest of the photo dims, the building keeps its light and takes a warm tone */}
       <rect className={s.heroDim} width={hero.width} height={hero.height} aria-hidden />
       {BUILDINGS.map(b => {
        const h = hero.buildings[`B${b.n}`]; if (!h) return null;
        return <g key={b.n}>
-        <image className={s.heroLit} href={HERO.image} width={hero.width} height={hero.height} mask={`url(#baron-m${b.n})`} data-on={lit === b.n || undefined} aria-hidden />
+        <image className={s.heroLit} href={HERO_TURN.image(heroDir)} width={hero.width} height={hero.height} mask={`url(#baron-m${b.n})`} data-on={lit === b.n || undefined} aria-hidden />
         <rect className={s.heroHit} width={hero.width} height={hero.height} mask={`url(#baron-m${b.n})`} data-on={lit === b.n || undefined} aria-hidden />
         <rect ref={el => { if (el) heroBoxes.current.set(b.n, el); }} x={h.box[0]} y={h.box[1]} width={h.box[2] - h.box[0]} height={h.box[3] - h.box[1]} className={s.heroBox}
          tabIndex={0} role="button" aria-label={`${T(b.name)}, ${T(b.address)}, ${t.homes(unitsOf(b.n).length)}`}
@@ -356,6 +377,12 @@ export default function BaronSite() {
        </g>;
       })}
      </svg>}
+     {turn && <>
+      <button type="button" className={s.turnBtn} data-side="l" aria-label={t.turnLeft} onClick={() => rotate(-1)}><ChevronLeft size={22} strokeWidth={1.5} /></button>
+      <button type="button" className={s.turnBtn} data-side="r" aria-label={t.turnRight} onClick={() => rotate(1)}><ChevronRight size={22} strokeWidth={1.5} /></button>
+      <div className={s.turnHint} data-off={turned || undefined} aria-hidden><MoveHorizontal size={16} strokeWidth={1.5} />{t.rotate}</div>
+      <div className={s.turnDots} aria-hidden>{turn.views.map((v, i) => <i key={v.dir} data-on={i === ang || undefined} />)}</div>
+     </>}
     </div>
     <div className={s.tags} data-on={lit || undefined} aria-hidden>
      {tagPos.map((q, i) => <div key={q.n} className={s.tag} data-on={lit === q.n || undefined} style={{ left: q.x, top: tagTop, height: Math.max(40, q.y - tagTop), '--i': i } as React.CSSProperties}>
@@ -370,8 +397,8 @@ export default function BaronSite() {
      // beside the building, but always above the headline (the front building would push it down over the title)
      const want = q.by + q.bh * .3;
      const fit = (el: HTMLDivElement | null) => {
-      const h1 = heroTitle.current, sec = heroSec.current; if (!el || !h1 || !sec) return;
-      const room = h1.getBoundingClientRect().top - sec.getBoundingClientRect().top - el.offsetHeight - 28;
+      const sec = heroSec.current; if (!el || !sec) return;
+      const room = sec.offsetHeight - el.offsetHeight - 150;
       el.style.top = `${Math.max(tagTop + 24, Math.min(want, room))}px`;
      };
      return <div key={q.n} ref={fit} className={s.callout} style={{ left: Math.max(16, Math.min(q.bx + 20, q.w - 300)), top: want }} aria-hidden>
@@ -386,8 +413,8 @@ export default function BaronSite() {
     })}
     <div className={s.heroFoot}>
      <div className={s.wrap}>
-      <h1 ref={heroTitle} className={s.heroTitle}>{T(PROJECT.title)}</h1>
-      <p className={s.heroLead}>{T(PROJECT.lead)}</p>
+      {/* one line under the buildings: nothing is written over them */}
+      <h1 ref={heroTitle} className={s.heroLine}><i aria-hidden />{T(PROJECT.title)}</h1>
       <div className={s.index}>
        {BUILDINGS.map((b, i) => <button key={b.n} type="button" className={s.idx} style={{ '--i': i } as React.CSSProperties} data-on={lit === b.n || undefined} onClick={() => open(b.n)}
         onPointerEnter={() => setHoverB(b.n)} onPointerLeave={() => setHoverB(null)} onFocus={() => setHoverB(b.n)} onBlur={() => setHoverB(null)}>

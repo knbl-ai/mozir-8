@@ -12,6 +12,9 @@ export const BASE = '/projects/habaron-hirsh-1-3-5';
 // nearer buildings win where they overlap): m{n}.png for the highlight, ids.png (B1 red, B3 green, B5 blue, half size) for
 // pointing at one.
 export const HERO = { image: `${BASE}/hero5/hero.webp`, data: `${BASE}/hero5/hero.json`, mask: (n: number) => `${BASE}/hero5/m${n}.png`, ids: `${BASE}/hero5/ids.png` };
+// The hero: the three buildings composited into the real drone photos of the site (Skylens, 2026-12-13), 4 views a quarter
+// turn apart (hero.json: per view a box and a roof anchor per building, 2560×1440 space; a mask per building and an ID map).
+export const HERO_TURN = { data: `${BASE}/hero-drone/hero.json`, image: (d: string) => `${BASE}/hero-drone/${d}/hero.webp`, mask: (d: string, n: number) => `${BASE}/hero-drone/${d}/m${n}.png`, ids: (d: string) => `${BASE}/hero-drone/${d}/ids.png` };
 // Ring v126c (RESID-45, 2026-12-12): Sandra's v120 model cut to one building on its own grey plot (cloud render, CAM_orbit_360).
 // v127 (12-12): day only, sharper — lens zoom 33.6 mm rendered 2400×1350 → 1600×900, same framing as ring-v126c-z12 so the outlines carry over (-47,0 / -16.3,0); ring-v126c-z12, ring-v126c and ring-hq stay in the bucket.
 export const RING = { data: `${BASE}/ring-v127/frames.json`, video: `${BASE}/ring-v127/ring.mp4`, dir: `${BASE}/ring-v127` };

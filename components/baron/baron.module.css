@@ -107,6 +107,21 @@
 .heroSvg[data-lit] .heroDim { opacity: .34; }
 .heroLit { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
 .heroLit[data-on] { opacity: 1; }
+/* the hero turns between drone views */
+.heroSvg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.heroView { opacity: 0; transition: opacity .8s var(--ease); }
+.heroView[data-on] { opacity: 1; }
+.turnBtn { position: absolute; top: 50%; z-index: 4; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(16, 20, 15, .32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
+.turnBtn[data-side='l'] { left: clamp(12px, 2vw, 32px); }
+.turnBtn[data-side='r'] { right: clamp(12px, 2vw, 32px); }
+.turnBtn:hover { background: var(--orange); border-color: var(--orange); }
+.turnBtn:active { transform: scale(.94); }
+.turnHint { position: absolute; left: auto; right: calc(clamp(12px, 2vw, 32px) + 66px); top: 50%; margin-top: -18px; z-index: 4; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(16, 20, 15, .42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s var(--ease); }
+.turnHint[data-off] { opacity: 0; }
+.turnDots { position: absolute; right: clamp(12px, 2vw, 32px); top: calc(50% + 44px); z-index: 4; display: flex; gap: 6px; width: 52px; justify-content: center; pointer-events: none; }
+.turnDots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, .45); transition: background .3s var(--ease), transform .3s var(--ease); }
+.turnDots i[data-on] { background: var(--orange); transform: scale(1.5); }
+@media (max-width: 760px) { .turnBtn { width: 40px; height: 40px; margin-top: -20px; } .turnDots { top: auto; bottom: 10px; right: 50%; transform: translateX(50%); } .turnHint { top: auto; right: 50%; bottom: 26px; margin-top: 0; padding: 7px 12px; font-size: 10px; transform: translateX(50%); } }
 /* on a building the cursor is a marker that keeps "clicking": a dot and two rings that open out from it */
 .cur { position: absolute; z-index: 4; width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
 .cur[data-on] { opacity: 1; }
@@ -568,3 +583,28 @@
 @media (prefers-reduced-motion: reduce) {
  .blockImg img, .btn::after, .idx::before { transition: none; }
 }
+
+/* hero layout: the buildings own the middle; one line under them, light gradients, larger marks */
+.mark { height: 27px; }
+.logos { gap: 36px; }
+.logos img { height: 50px; }
+.logos img[alt='Nachman Group'] { height: 31px; }
+.header[data-solid] .mark { height: 21px; }
+.header[data-solid] .logos img { height: 38px; }
+.header[data-solid] .logos img[alt='Nachman Group'] { height: 23px; }
+/* the one line under the buildings */
+.heroLine { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); margin-bottom: clamp(14px, 2.4vh, 24px); font-size: clamp(22px, 2.5vw, 40px); white-space: nowrap; font-weight: 400; font-stretch: 125%; letter-spacing: -.02em; line-height: 1.1; text-shadow: 0 1px 24px rgba(8, 12, 10, .6); }
+.heroLine i { flex: none; width: clamp(28px, 3.4vw, 56px); height: 2px; background: var(--orange); }
+.page:dir(rtl) .heroLine { font-weight: 300; letter-spacing: 0; }
+.page:not([data-ready]) .heroLine { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .page[data-ready] .heroLine { animation: inRise 1.1s var(--ease) .7s both; } }
+@media (min-width: 761px) {
+ .hero::before { height: 22%; background: linear-gradient(to bottom, rgba(10, 14, 12, .58), rgba(10, 14, 12, 0)); }
+ .hero::after { height: 30%; background: linear-gradient(to top, rgba(10, 14, 12, .86), rgba(10, 14, 12, .4) 55%, rgba(10, 14, 12, 0)); }
+ .tagNo { font-size: 30px; }
+ .tagName { margin-top: 6px; opacity: 0; transition: opacity .3s var(--ease); }
+ .tag[data-on] .tagName { opacity: 1; }
+ .idx { padding: 14px 18px 18px 0; }
+ .idxNo { font-size: 36px; }
+}
+@media (max-width: 760px) { .heroLine { gap: 10px; font-size: min(26px, 4.3vw); } .heroLine i { width: 18px; } }
