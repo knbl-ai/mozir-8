@@ -4,15 +4,17 @@
 // the pool → a turn under water → surfacing → the low hero view, held, where the hero screen (name, facts, actions) arrives.
 // Media contract (public/projects/solaire/README.md): intro/manifest.json = { frames, fps, res, segments, captions? } with
 // intro/<res>/0001.webp … and intro/hero.webp. Engine: the ScrollFilm pattern (canvas, eased following, neighbour-frame
-// blend). Without a manifest the section shows its designed empty slot under the hero screen.
+// blend). Phones upright (12-14, Parts.tsx usePortrait): intro/manifest.m916.json → intro/m916/v1/{hd,md} (1080 × 1920 / 720 × 1280,
+// 24 fps, 313 frames; the page reads frames 1–281 and a 2 s hold: the camera settles at ~11.5 s), its own hold still
+// intro/hero.m916.webp and lines intro/lines.m916.json (1080 × 1920). Without a manifest the section shows its designed empty slot under the hero screen.
 import { useEffect, useRef, useState } from 'react';
 import { HOME, MEDIA, PROJECT, TODO } from './content';
-import { I, Icon, Slot, Todo } from './Parts';
+import { I, Icon, Slot, Todo, m916Hd, usePortrait } from './Parts';
 import s from './opening.module.css';
 
 type Seg = { t: 'frames'; a: number; b: number; w: number; beat?: string } | { t: 'hold'; im?: string; w: number };
 type Cap = { from: number; to: number; id: string };
-type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; segments?: Seg[]; captions?: Cap[]; sharpness?: number[] };
+type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; segments?: Seg[]; captions?: Cap[]; sharpness?: number[]; dir?: string; md?: string; lines?: string; m916?: boolean };
 
 type Line = { id: string; set: 'open' | 'hero'; from: number; to: number; pts: Record<string, ([number, number] | null)[]> };
 const REST_MS = 200, AHEAD = 6;
@@ -41,18 +43,20 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
  const [man, setMan] = useState<Manifest | null | undefined>(undefined);   // undefined: asking; null: no media yet
  const [cap, setCap] = useState<string>('word');
  const [end, setEnd] = useState(false);
+ const portrait = usePortrait();
 
  useEffect(() => {
+  if (portrait === undefined) return;
   let gone = false;
-  fetch(`${MEDIA}/intro/manifest.json`).then(r => r.ok ? r.json() : null)
-   .then(m => { if (!gone) setMan(m && m.frames > 0 ? m : null); }).catch(() => { if (!gone) setMan(null); });
+  fetch(`${MEDIA}/intro/${portrait ? 'manifest.m916.json' : 'manifest.json'}`).then(r => r.ok ? r.json() : null)
+   .then(m => { if (!gone) setMan(m && m.frames > 0 ? { ...m, m916: portrait } : null); }).catch(() => { if (!gone) setMan(null); });
   return () => { gone = true; };
- }, []);
+ }, [portrait]);
 
  useEffect(() => {
   const el = root.current;
   if (!el || !man) return;
-  const N = man.frames, res = man.res ?? 'hd', fps = man.fps ?? 8;
+  const N = man.frames, res = man.m916 ? (m916Hd() ? man.dir : man.md) ?? 'm916/v1/md' : man.res ?? 'hd', fps = man.fps ?? 8;
   const segs: Seg[] = man.segments ?? [{ t: 'frames', a: 0, b: N - 1, w: N / fps }];
   const W = segs.reduce((n, g) => n + g.w, 0);
   const caps = man.captions ?? [];
@@ -65,7 +69,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   const t0 = performance.now();
   let lines: { l: Line; el: SVGPathElement; key: string }[] = [];
   const tip = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  fetch(`${MEDIA}/intro/lines.json`).then(r => r.ok ? r.json() : null).then(j => {
+  fetch(`${MEDIA}/intro/${man.m916 ? 'lines.m916.json' : 'lines.json'}`).then(r => r.ok ? r.json() : null).then(j => {
    const g = svg.current; if (!j || !g || !live) return;
    tip.setAttribute('r', '3.2'); tip.setAttribute('class', s.tip);
    lines = (j.lines as Line[]).filter(l => l.id !== 'core' && l.set !== 'hero').map(l => {   // the core's vertical would cut through the wordmark; no lines on the hero (admin 11-29)
@@ -175,7 +179,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
  const heldIm = man?.segments?.find(g => g.t === 'hold') as { im?: string } | undefined;
  const total = man ? (man.segments ?? []).reduce((n, g) => n + g.w, 0) || man.frames / (man.fps ?? 8) : 0;
 
- return <section ref={root} className={s.opening} aria-label={PROJECT.name} data-film={man ? '' : undefined} data-end={end || man === null || undefined}
+ return <section ref={root} className={s.opening} aria-label={PROJECT.name} data-film={man ? '' : undefined} data-m916={man?.m916 || undefined} data-end={end || man === null || undefined}
   style={man ? { '--secs': total } as React.CSSProperties : undefined}>
   <div className={s.pin}>
    {man ? <>
@@ -183,7 +187,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
     {heldIm?.im && <img ref={hero} className={s.held} src={`${MEDIA}/intro/${heldIm.im}`} alt="" aria-hidden="true" />}
     <div className={s.scrimTop} aria-hidden="true" /><div className={s.scrimBot} aria-hidden="true" />
     <div ref={veil} className={s.veil} aria-hidden="true" />
-    <svg ref={svg} className={s.lines} viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" />
+    <svg ref={svg} className={s.lines} viewBox={man.m916 ? '0 0 1080 1920' : '0 0 1280 720'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" />
    </> : <Slot name="" eyebrow="" />}
 
    {man && <div className={s.word} data-on={cap === 'word' || undefined} aria-hidden={cap !== 'word'}>
