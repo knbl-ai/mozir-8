@@ -4,15 +4,16 @@
 // Two of them on this page: the DIVE (the jump: up the terraced façade → onto a terrace of the home on show → through the
 // glass into its living room) and the BUILD (the living room furnishes itself; "Why Saadiyat" in its sky, then the enquiry).
 // Media contract (public/projects/louvre/README.md): <dir>/manifest.json = { frames, fps, res: "hd"|"fr", stages?: [share…] }
-// and <dir>/<res>/0001.webp …. Without a manifest the section shows its designed empty slot and still runs its captions.
+// and <dir>/<res>/0001.webp …. Phones upright (≤ 760 px, Parts.tsx usePortrait) read <dir>/manifest.m916.json and <dir>/m916/v1/{hd,md}/
+// (1080 × 1920 / 720 × 1280; md under 428 css px), 12-14. Without a manifest the section shows its designed empty slot and still runs its captions.
 import { useEffect, useRef, useState } from 'react';
 import { MEDIA, HOME } from './content';
-import { Edge, Slot } from './Parts';
+import { Edge, Slot, m916Hd, usePortrait } from './Parts';
 import s from './louvre.module.css';
 
 export type Stage = { from: number; eyebrow: string; title: string; text: string };
 export type Film = { id: string; dir: string; label: string; stages: Stage[] };
-type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; stages?: number[]; sharpness?: number[] };
+type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; stages?: number[]; sharpness?: number[]; m916?: boolean };
 const REST_MS = 200, AHEAD = 6;   // at rest: glide forward to the sharpest of the next AHEAD frames (as the opening)
 
 // Captions from the storyboard (checkpoint 1). Facts: content.ts HOME (AG03 level 6). `from` is a share of the film; a
@@ -32,19 +33,21 @@ export default function ScrollFilm({ film, over, top = 'deep', bottom = 'ivory' 
  const bar = useRef<HTMLSpanElement>(null);
  const [stage, setStage] = useState(0);
  const [man, setMan] = useState<Manifest | null | undefined>(undefined);   // undefined: asking; null: no media yet
+ const portrait = usePortrait();
 
  useEffect(() => {
+  if (portrait === undefined) return;
   let gone = false;
-  fetch(`${MEDIA}/${dir}/manifest.json`).then(r => r.ok ? r.json() : null).then(m => { if (!gone) setMan(m && m.frames > 0 ? m : null); }).catch(() => { if (!gone) setMan(null); });
+  fetch(`${MEDIA}/${dir}/${portrait ? 'manifest.m916.json' : 'manifest.json'}`).then(r => r.ok ? r.json() : null).then(m => { if (!gone) setMan(m && m.frames > 0 ? { ...m, m916: portrait } : null); }).catch(() => { if (!gone) setMan(null); });
   return () => { gone = true; };
- }, [dir]);
+ }, [dir, portrait]);
 
  useEffect(() => {
   const el = root.current;
   if (!el || man === undefined) return;
   const shares = stages.map((st, i) => man?.stages?.[i] ?? st.from);
   const cv = canvas.current, ctx = cv?.getContext('2d');
-  const N = man?.frames ?? 0, res = man?.res ?? 'hd';
+  const N = man?.frames ?? 0, res = man?.m916 ? `m916/v1/${m916Hd() ? 'hd' : 'md'}` : man?.res ?? 'hd';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgs: HTMLImageElement[] = [];
   let cur = 0, target = 0, raf = 0, live = true, shown = -1, moved = 0, snapped = true;
@@ -95,7 +98,7 @@ export default function ScrollFilm({ film, over, top = 'deep', bottom = 'ivory' 
   return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
  }, [man, dir, stages]);
 
- return <section ref={root} id={id} className={s.scrollFilm} aria-label={film.label}>
+ return <section ref={root} id={id} className={s.scrollFilm} aria-label={film.label} data-m916={man?.m916 || undefined}>
   <Edge side="top" tone={top} />
   <div className={s.pin}>
    <div className={s.frame}>

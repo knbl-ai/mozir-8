@@ -5,16 +5,19 @@
 // residences with the dome beyond, where the hero screen (name, facts, actions) arrives.
 // Media contract (public/projects/louvre/README.md): intro/manifest.json = { frames, fps, res, segments, captions? } with
 // intro/<res>/0001.webp … and intro/hero.webp; intro/lines.json for the gold lines (edge detection on the frames).
+// Phones upright (≤ 760 px, Parts.tsx usePortrait, 12-14): intro/manifest.m916.json + intro/m916/v1/{hd,md}/ (1080 × 1920 / 720 × 1280, 24 fps,
+// 337 frames; md under 428 css px). No lines.json for the phone take: it draws no gold lines on the footage, only the end lines
+// intro/hero-end-lines.m916.svg (slab edges on its last frame), drawn as the film settles on the held frame.
 // Without a manifest the section shows its designed empty slot under the hero screen.
 import { useEffect, useRef, useState } from 'react';
 import { BUILDING, MEDIA, PROJECT } from './content';
-import { I, Icon, Slot } from './Parts';
+import { I, Icon, Slot, m916Hd, usePortrait } from './Parts';
 import IntroMotion, { type MotionApi } from './IntroMotion';
 import s from './opening.module.css';
 
 type Seg = { t: 'frames'; a: number; b: number; w: number; beat?: string } | { t: 'hold'; im?: string; w: number };
 type Cap = { from: number; to: number; id: string };
-type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; segments?: Seg[]; captions?: Cap[]; sharpness?: number[] };
+type Manifest = { frames: number; fps?: number; res?: 'hd' | 'fr'; segments?: Seg[]; captions?: Cap[]; sharpness?: number[]; m916?: boolean };
 
 type Line = { id: string; set: 'open' | 'hero'; from: number; to: number; layer?: number; d?: number; pts: Record<string, ([number, number] | null)[]> };
 const REST_MS = 200, AHEAD = 6, WORD_T = 0.9;
@@ -50,17 +53,20 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
  const [cap, setCap] = useState<string>('word');
  const [end, setEnd] = useState(false);
 
+ const portrait = usePortrait();
+
  useEffect(() => {
+  if (portrait === undefined) return;
   let gone = false;
-  fetch(`${MEDIA}/intro/manifest.json`).then(r => r.ok ? r.json() : null)
-   .then(m => { if (!gone) setMan(m && m.frames > 0 ? m : null); }).catch(() => { if (!gone) setMan(null); });
+  fetch(`${MEDIA}/intro/${portrait ? 'manifest.m916.json' : 'manifest.json'}`).then(r => r.ok ? r.json() : null)
+   .then(m => { if (!gone) setMan(m && m.frames > 0 ? { ...m, m916: portrait } : null); }).catch(() => { if (!gone) setMan(null); });
   return () => { gone = true; };
- }, []);
+ }, [portrait]);
 
  useEffect(() => {
   const el = root.current;
   if (!el || !man) return;
-  const N = man.frames, res = man.res ?? 'hd', fps = man.fps ?? 8;
+  const m916 = !!man.m916, N = man.frames, res = m916 ? `m916/v1/${m916Hd() ? 'hd' : 'md'}` : man.res ?? 'hd', fps = man.fps ?? 8;
   const segs: Seg[] = (man.segments ?? [{ t: 'frames', a: 0, b: N - 1, w: N / fps }]).map(g => g.t === 'hold' ? { ...g, w: Math.min(g.w, HOLD_MAX) } : g);
   const W = segs.reduce((n, g) => n + g.w, 0), FW = segs.reduce((n, g) => n + (g.t === 'frames' ? g.w : 0), 0);
   const caps = man.captions ?? [];
@@ -73,7 +79,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   const t0 = performance.now();
   let lines: { l: Line; el: SVGPathElement; key: string }[] = [];
   const tip = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  fetch(`${MEDIA}/intro/lines.json`).then(r => r.ok ? r.json() : null).then(j => {
+  (m916 ? Promise.resolve(null) : fetch(`${MEDIA}/intro/lines.json`).then(r => r.ok ? r.json() : null)).then(j => {
    const g = svg.current; if (!j || !g || !live) return;
    tip.setAttribute('r', '3.2'); tip.setAttribute('class', s.tip);
    lines = (j.lines as Line[]).filter(l => l.id !== 'core' && l.set !== 'hero').map(l => {   // the core's vertical would cut through the wordmark; no lines on the hero (admin 11-29)
@@ -84,6 +90,29 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
    g.appendChild(tip);
    if (lines.some(x => x.l.layer)) el.setAttribute('data-lines', '');   // the cage's stars traced on the footage: the motion layer's flat grid steps aside
   }).catch(() => {});
+  // phone end lines: the slab edges of the last frame (intro/hero-end-lines.m916.svg, 1080 × 1920), drawn in data-order as the film
+  // settles on its held frame; a missing file draws nothing
+  let endLn: { el: SVGPathElement; a: number[]; b: number[]; k: number }[] = [];
+  if (m916) fetch(`${MEDIA}/intro/hero-end-lines.m916.svg`).then(r => r.ok ? r.text() : '').then(x => {
+   const g = svg.current; if (!x || !g || !live) return;
+   // the facts and buttons stand on the lower fifth of the phone screen: edges lower than 75 % of the height stay undrawn
+   const ls = [...new DOMParser().parseFromString(x, 'image/svg+xml').querySelectorAll('line')].filter(l => Math.max(+l.getAttribute('y1')!, +l.getAttribute('y2')!) <= 1440);
+   endLn = ls.map((l, i) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('class', s.ln); el.dataset.set = 'hero'; el.style.strokeDasharray = 'none'; g.appendChild(el);
+    return { el, a: [+l.getAttribute('x1')!, +l.getAttribute('y1')!], b: [+l.getAttribute('x2')!, +l.getAttribute('y2')!], k: +(l.getAttribute('data-order') ?? i + 1) };
+   });
+  }).catch(() => {});
+  let lnShown = -1;
+  const drawEnd = (q: number) => {   // q 0…1: the end lines' share
+   if (!endLn.length || q === lnShown) return; lnShown = q;
+   const n = endLn.length;
+   endLn.forEach(({ el, a, b, k }) => {
+    const pr = ease((q * (n * .5 + .5) - (k - 1) * .5) / 1);   // each line gets one unit, the next starts half way
+    if (pr <= 0) { el.style.opacity = '0'; return; }
+    el.setAttribute('d', `M${a[0]} ${a[1]}L${(a[0] + (b[0] - a[0]) * pr).toFixed(1)} ${(a[1] + (b[1] - a[1]) * pr).toFixed(1)}`); el.style.opacity = '1';
+   });
+  };
   const ptsAt = (l: Line, f: number) => {
    const a = l.pts[String(Math.floor(f))], b = l.pts[String(Math.ceil(f))], u = f - Math.floor(f);
    if (!a) return b; if (!b || u < .01) return a;
@@ -175,6 +204,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
    cur = still ? target : cur + (target - cur) * .14;
    if (snapped && Math.abs(target - cur) < .02) cur = target;
    draw(cur); drawLines(cur);
+   if (m916) drawEnd(hold > 0 ? 1 : ease((filmAt(cur) - (FW - 1.6)) / 1.6));
    motion.current?.(filmAt(cur), hold, still ? 1 : Math.min(1, (performance.now() - t0) / 2200));
    raf = requestAnimationFrame(tick);
   };
@@ -187,12 +217,12 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
   el.setAttribute('data-in', '');
-  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); endLn.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
  }, [man]);
 
  const total = man ? (man.segments ?? []).reduce((n, g) => n + (g.t === 'hold' ? Math.min(g.w, HOLD_MAX) : g.w), 0) || man.frames / (man.fps ?? 8) : 0;
 
- return <section ref={root} className={s.opening} aria-label={PROJECT.name} data-film={man ? '' : undefined} data-end={end || man === null || undefined} data-night={man === null || undefined}
+ return <section ref={root} className={s.opening} aria-label={PROJECT.name} data-film={man ? '' : undefined} data-end={end || man === null || undefined} data-night={man === null || undefined} data-m916={man?.m916 || undefined}
   style={man ? { '--secs': total } as React.CSSProperties : undefined}>
   <div className={s.pin}>
    {man ? <>
@@ -200,7 +230,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
     <div className={s.scrimTop} aria-hidden="true" /><div className={s.scrimBot} aria-hidden="true" />
     <div ref={veil} className={s.veil} aria-hidden="true" />
     <IntroMotion api={motion} />
-    <svg ref={svg} className={s.lines} viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" />
+    <svg ref={svg} className={s.lines} viewBox={man.m916 ? '0 0 1080 1920' : '0 0 1280 720'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" />
    </> : <Slot name="Rain of light" eyebrow="Scroll 1 · the intro film coming" />}
 
    {man && <div className={s.word} data-on={cap === 'word' || undefined} aria-hidden={cap !== 'word'}>

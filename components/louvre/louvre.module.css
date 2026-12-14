@@ -525,3 +525,24 @@
  .why .key{font-size:16px}
  .why .cap{font-size:8px;letter-spacing:.12em}
 }
+
+/* ==== 12-14 phones upright: the 9:16 furnishing film (data-m916, Parts.tsx usePortrait). The picture is 9:16, so the "Why Saadiyat"
+   layer is placed in shares of THAT picture (measured on build/m916 md: cream ceiling 0–21 % with the brass cove at 16 %, the three
+   window panes at x 8–31 / 32–64 / 65–88 %, sky 22–47 % of the height, the dome from 45 % at the right): the heading in the ceiling,
+   the four items two by two in the left and right panes (never across a mullion), the middle pane left clear. ==== */
+.scrollFilm[data-m916] .why>*{--W:max(100cqw,56.25cqh);--H:max(100cqh,177.778cqw);--X0:calc((100cqw - var(--W))/2);--Y0:calc((100cqh - var(--H))/2)}
+.scrollFilm[data-m916] .whyHead{left:calc(var(--X0) + var(--W)*.5);top:calc(var(--Y0) + var(--H)*.06);font-size:10px;letter-spacing:.3em}
+.scrollFilm[data-m916] .whyList li{width:calc(var(--W)*.21);top:calc(var(--Y0) + var(--H)*.235)}
+.scrollFilm[data-m916] .whyList li:nth-child(odd){left:calc(var(--X0) + var(--W)*.195)}
+.scrollFilm[data-m916] .whyList li:nth-child(even){left:calc(var(--X0) + var(--W)*.76)}
+.scrollFilm[data-m916] .whyList li:nth-child(n+3){top:calc(var(--Y0) + var(--H)*.345)}
+.scrollFilm[data-m916] .why .icon{width:20px;height:20px}
+.scrollFilm[data-m916] .why .key{font-size:14px}
+.scrollFilm[data-m916] .why .cap{font-size:7.5px;letter-spacing:.1em;margin-top:2px !important}
+/* the enquiry pane stands wholly in the picture on a phone: above the floor's wave, its top below the window head */
+@media (max-width:760px) and (orientation:portrait){
+ .scrollFilm[data-m916] .enquire{top:auto;bottom:calc(clamp(54px,9.6vw,138px) + 12px);max-height:calc(100svh - 150px);overflow:hidden;padding:20px 22px}
+ .scrollFilm[data-m916] .enquire .title{font-size:28px;margin-top:6px}
+ .scrollFilm[data-m916] .enquire .form{gap:8px;margin-top:10px}
+ .scrollFilm[data-m916] .enquire .form input{padding:3px 0}
+}

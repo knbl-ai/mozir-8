@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- Louvre Abu Dhabi Residences, PHONE intro END frame = m916/takes/intro.v1.mp4 frame 337 (1080 x 1920, the terraced residence with the dome and sun beyond).
+       Slab edges detected on that frame (OpenCV LSD, segments over 170 px between 38 % and 85 % of the height), merged per floor line, coordinates in frame pixels.
+       Top 38 % (sky, dome, end title) and bottom 15 % (credit + actions) kept clear. Draw in data-order. -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <line id="m01" data-order="1" data-kind="roof-slab" x1="264.0" y1="983.0" x2="975.0" y2="949.0" />
+  <line id="m02" data-order="2" data-kind="slab" x1="313.0" y1="1117.0" x2="946.0" y2="1060.0" />
+  <line id="m03" data-order="3" data-kind="slab" x1="300.0" y1="1220.0" x2="997.0" y2="1175.0" />
+  <line id="m04" data-order="4" data-kind="slab" x1="231.0" y1="1586.0" x2="723.0" y2="1537.0" />
+  <line id="m05" data-order="5" data-kind="slab-right" x1="741.0" y1="1302.0" x2="1078.0" y2="1276.0" />
+  <line id="m06" data-order="6" data-kind="slab-right" x1="741.0" y1="1412.0" x2="1078.0" y2="1382.0" />
+  <line id="m07" data-order="7" data-kind="slab-right" x1="740.0" y1="1522.0" x2="1078.0" y2="1489.0" />
+  <line id="m08" data-order="8" data-kind="slab-right" x1="741.0" y1="1628.0" x2="1076.0" y2="1593.0" />
+  </g>
+</svg>
