@@ -32,7 +32,7 @@ export default function TrialForm({ t, lang, bare = false }: { t: LandingCopy['f
   try {
    setState({ step: 'sending' });
    const r = await fetch('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-    name: data.get('name'), title: data.get('title'), company: data.get('company'), email, phone: data.get('phone'), role: data.get('role'), country: data.get('country'), website_url: data.get('website_url'), description: data.get('description'), hp_extra: data.get('hp_extra'), newsletter: data.get('newsletter') === 'on',
+    name: data.get('name'), title: data.get('title'), company: data.get('company'), email, phone: data.get('phone'), role: data.get('role'), country: data.get('country'), website_url: data.get('website_url'), description: data.get('description'), hp_extra: data.get('hp_extra') === 'on', newsletter: data.get('newsletter') === 'on',
     planPath: '', planName: '', lang, source: bare ? 'conference' : 'landing', attribution: readAttribution(),
    }) });
    if (!r.ok) throw (await r.json().catch(() => ({}))).error ?? 'server';
@@ -81,7 +81,7 @@ export default function TrialForm({ t, lang, bare = false }: { t: LandingCopy['f
       </div>
      </details>
      {/* Spam trap: hidden from people, filled in by bots. */}
-     <input name="hp_extra" tabIndex={-1} autoComplete="off" className={s.trap} aria-hidden />
+     <input type="checkbox" name="hp_extra" tabIndex={-1} autoComplete="off" className={s.trap} aria-hidden />
      {error && <p className={s.formError} role="alert">{t.errors[error]}</p>}
      <Button type="submit" tone="dark" disabled={busy} className={s.submit}>{state.step === 'sending' ? t.sending : t.submit}</Button>
      <label className={s.consent}><input type="checkbox" name="newsletter" /><span>{t.newsletter}</span></label>

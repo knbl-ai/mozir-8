@@ -29,8 +29,8 @@ const attributionOf = (v: unknown): Lead['attribution'] => {
 export async function POST(request: Request) {
  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
  if (!body) return Response.json({ error: 'body' }, { status: 400 });
- // honeypot (hp_extra): quietly accept, store nothing. It must not be named like a real field (website, url...): browser autofill fills those and real people were dropped.
- if (str(body.hp_extra, 200)) { console.warn('lead honeypot hit', str(body.email, 80)); return Response.json({ ok: true }); }
+ // honeypot (hp_extra, a checkbox bots tick): such a lead is still stored, as status 'suspect', but not mailed or copied to the sheet. Dropping it silently lost real people whose browser filled the trap.
+ const trapped = Boolean(body.hp_extra);
 
  const email = str(body.email, 200).toLowerCase();
  if (!EMAIL.test(email)) return Response.json({ error: 'email' }, { status: 400 });
@@ -68,13 +68,14 @@ export async function POST(request: Request) {
   newsletter: body.newsletter === true,
   lang: body.lang === 'he' ? 'he' : 'en',
   source: body.source === 'conference' ? 'conference' : 'landing',
-  status: 'new',
+  status: trapped ? 'suspect' : 'new',
   ip,
   userAgent: str(request.headers.get('user-agent'), 300),
   attribution: attributionOf(body.attribution),
   createdAt: new Date(),
  };
  const { insertedId } = await col.insertOne(lead);
+ if (trapped) { console.warn('lead honeypot hit (stored as suspect)', insertedId.toString()); return Response.json({ ok: true }); }
 
  const planUrl = plan ? (await privateBucket().file(plan.path).getSignedUrl({ version: 'v4', action: 'read', expires: Date.now() + 7 * 24 * 3600 * 1000 }))[0] : null;
  const [user, team, sheet] = await Promise.allSettled([sendMail(userMail(lead)), sendMail(teamMail(lead, env.leadsNotify(), planUrl)), appendLeads([{ lead, id: insertedId.toString() }])]);
