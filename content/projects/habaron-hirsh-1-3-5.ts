@@ -87,7 +87,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`;  // w3 = RESID-78 corrected stills (website versions)
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -132,12 +132,12 @@ export const MEDIA: Record<string, HomeMedia> = {
   model: `${E_DOLLHOUSE}/28.glb`, modelPoster: `${E_DOLLHOUSE}/28-poster.webp`,
   modelOrbit: '138deg 43deg 110%', modelOutdoorOrbit: '93deg 58deg 95%',
   source: shown('apartment 28', 3), stills: [
-  still(E_W3, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
-  still(E_W2, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
-  still(E_W3, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
-  still(E_W3, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
+  still(E_W4, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
+  still(E_W4, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
+  still(E_W4, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
+  still(E_W4, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
   still(E_W3, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
-  still(E_W3, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
+  still(E_W4, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
   still(E_W2, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
   source: shown('apartment 33', 1), stills: views(F_DIR, [
