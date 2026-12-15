@@ -75,35 +75,19 @@ export default function BaronSite() {
 
  // the hero turns between 4 real drone views of the site (a quarter turn each); every view has its own hover data
  const [turn, setTurn] = useState<HeroTurn | null>(null);
- const [ang, setAng] = useState(0);
  const [turned, setTurned] = useState(false);
+ // RESID-81: the hero is the same frame engine as the single-building page (components/building/useFrameSequence): one sharp frame
+ // on a canvas, the position eased from a rAF loop, inertia after a flick, trackpad swipe built in. 66 frames = one full turn of
+ // the drone orbit. `ang` is the frame on screen: the labels, hover masks and hit-testing follow it.
+ const heroSources = useMemo(() => (turn ? turn.views.map(v => HERO_TURN.image(v.dir)) : []), [turn]);
+ const spin = useFrameSequence(heroSources, 0, 1, { aspect: 1440 / 2560, maxWidth: 2560, turnPerWidth: 240, inertia: 420 });
+ const spinRef = useRef(spin);
+ spinRef.current = spin;
+ const ang = turn ? Math.min(spin.displayed, turn.views.length - 1) : 0;
  const hero = useMemo<HeroData | null>(() => (turn ? { width: turn.width, height: turn.height, buildings: turn.views[ang].buildings } : null), [turn, ang]);
- const rotate = (d: number) => { if (!turn) return; setTurned(true); setAng(a => (((a + d) % turn.views.length) + turn.views.length) % turn.views.length); };
- // RESID-81: with a full turn (66 frames) the hero is a flip-book: a drag step is one frame, the arrows turn a quarter, the frames load
- // progressively (every 4th first) and only the few nearest to the one shown are mounted (66 decoded 2560 px photos would be ~1 GB).
- const MANY = (turn?.views.length ?? 0) > 12;
- const quarter = turn && MANY ? Math.round(turn.views.length / 4) : 1;
- const [loadedViews, setLoadedViews] = useState<Set<number>>(() => new Set());
- useEffect(() => {
-  if (!turn || !MANY) return;
-  const N = turn.views.length; let alive = true, n = 0;
-  const order = [...Array(N).keys()].sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0) || a - b);
-  const next = () => {
-   if (!alive || n >= N) return;
-   const i = order[n++], im = new Image();
-   const done = () => { if (!alive) return; setLoadedViews(r => new Set(r).add(i)); next(); };
-   im.onload = done; im.onerror = done; im.src = HERO_TURN.image(turn.views[i].dir);
-  };
-  for (let k = 0; k < 4; k++) next();
-  return () => { alive = false; };
- }, [turn, MANY]);
- const shownAng = useMemo(() => {
-  if (!turn || !MANY || loadedViews.has(ang)) return ang;
-  const N = turn.views.length;
-  for (let d = 1; d < N; d++) for (const i of [(ang - d + N) % N, (ang + d) % N]) if (loadedViews.has(i)) return i;
-  return ang;
- }, [turn, MANY, loadedViews, ang]);
- const heroDir = turn?.views[shownAng].dir ?? '';
+ const heroDir = turn?.views[ang].dir ?? '';
+ const quarter = turn ? Math.round(turn.views.length / 4) : 1;
+ const rotate = (d: number) => { if (!turn) return; setTurned(true); spin.step(d); };
  const [ring, setRing] = useState<RingData | null>(null);
  useEffect(() => {
   fetch(HERO_TURN.data).then(r => r.json()).then(setTurn).catch(() => {});
@@ -324,6 +308,17 @@ export default function BaronSite() {
   return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
  }, []);
  // an invitation: until the pointer is on the photo, each building takes the light in turn (the hover effect, played for the visitor)
+ // two-finger swipe on a trackpad (horizontal wheel events) turns the building without a click, with the engine's glide; vertical wheel still scrolls the page
+ useEffect(() => {
+  const el = heroSec.current; if (!el || !turn) return;
+  const onWheel = (e: WheelEvent) => {
+   if (building || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+   e.preventDefault(); setHoverB(null); setTurned(true);
+   spinRef.current.nudgePixels(e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+  };
+  el.addEventListener('wheel', onWheel, { passive: false });
+  return () => el.removeEventListener('wheel', onWheel);
+ }, [turn, building]);
  // the opening: once the photo is in, the hero's parts arrive in one sequence (the CSS under [data-ready]);
  // the spotlight tour waits until it has played
  const [ready, setReady] = useState(false);
@@ -372,23 +367,24 @@ export default function BaronSite() {
    {/* ---------------- the three buildings */}
    <section id="top" ref={heroSec} className={s.hero} aria-label={T(PROJECT.title)} onPointerEnter={e => { if (e.pointerType === 'mouse') setInside(true); }} onPointerLeave={() => setInside(false)}>
     <div ref={heroRef} className={s.heroStage}>
+     <canvas ref={spin.canvasRef} className={s.heroCanvas} style={{ objectFit: narrow ? 'contain' : 'cover' }} aria-hidden />
      {hero && <svg ref={heroSvg} style={{ direction: 'ltr' }} className={s.heroSvg} data-on={hoverB || undefined} data-lit={lit || undefined} viewBox={`0 0 ${hero.width} ${hero.height}`} preserveAspectRatio={fit} role="group" aria-label={t.choose}
       onPointerDown={e => { turnPress.current = { x: e.clientX, moved: false }; }}
       onPointerMove={e => {
        const p = turnPress.current;
        if (p && e.buttons) {
-        const dx = e.clientX - p.x, step = MANY ? Math.max(8, window.innerWidth / ((turn?.views.length ?? 66) * 0.75)) : Math.max(80, window.innerWidth * .12);
-        if (MANY && Math.abs(dx) >= step) { const k = Math.trunc(dx / step); p.x += k * step; p.moved = true; setHoverB(null); rotate(-k); return; }
-        if (!MANY && Math.abs(dx) > step) { p.x = e.clientX; p.moved = true; setHoverB(null); rotate(dx < 0 ? 1 : -1); return; }
-        if (p.moved) return;
+        if (!p.moved && Math.abs(e.clientX - p.x) > 5) { p.moved = true; setHoverB(null); setTurned(true); try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} spin.beginDrag(p.x); }
+        if (p.moved) { spin.dragTo(e.clientX); return; }
        }
        setHoverB(buildingAt(e.clientX, e.clientY)); moveBadge(e.clientX, e.clientY);
-      }} onPointerLeave={() => setHoverB(null)}
+      }}
+      onPointerUp={() => { if (turnPress.current?.moved) spin.endDrag(); }}
+      onPointerCancel={() => { if (turnPress.current?.moved) spin.endDrag(); turnPress.current = null; }}
+      onPointerLeave={() => setHoverB(null)}
       onClick={e => { if (turnPress.current?.moved) { turnPress.current = null; return; } const n = buildingAt(e.clientX, e.clientY); if (n) open(n); }}>
       <defs>{BUILDINGS.map(b => <mask key={b.n} id={`baron-m${b.n}`} maskUnits="userSpaceOnUse" x="0" y="0" width={hero.width} height={hero.height}>
        <image href={HERO_TURN.mask(heroDir, b.n)} width={hero.width} height={hero.height} preserveAspectRatio="none" />
       </mask>)}</defs>
-      {turn?.views.map((v, i) => { const N = turn.views.length, near = !MANY || Math.min((i - shownAng + N) % N, (shownAng - i + N) % N) <= 2; return near ? <image key={v.dir} className={s.heroView} data-many={MANY || undefined} data-on={i === shownAng || undefined} href={HERO_TURN.image(v.dir)} width={hero.width} height={hero.height} /> : null; })}
       {/* pointing at a building: the rest of the photo dims, the building keeps its light and takes a warm tone */}
       <rect className={s.heroDim} width={hero.width} height={hero.height} aria-hidden />
       {BUILDINGS.map(b => {
@@ -406,7 +402,6 @@ export default function BaronSite() {
       <button type="button" className={s.turnBtn} data-side="l" aria-label={t.turnLeft} onClick={() => rotate(-quarter)}><ChevronLeft size={22} strokeWidth={1.5} /></button>
       <button type="button" className={s.turnBtn} data-side="r" aria-label={t.turnRight} onClick={() => rotate(quarter)}><ChevronRight size={22} strokeWidth={1.5} /></button>
       <div className={s.turnHint} data-off={turned || undefined} aria-hidden><MoveHorizontal size={16} strokeWidth={1.5} />{t.rotate}</div>
-      {!MANY && <div className={s.turnDots} aria-hidden>{turn.views.map((v, i) => <i key={v.dir} data-on={i === ang || undefined} />)}</div>}
      </>}
     </div>
     <div className={s.tags} data-on={lit || undefined} aria-hidden>
