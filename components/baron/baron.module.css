@@ -111,6 +111,7 @@
 .heroSvg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .heroView { opacity: 0; transition: opacity .8s var(--ease); }
 .heroView[data-on] { opacity: 1; }
+.heroView[data-many] { transition: none; }   /* the 66-frame turn is a flip-book: no cross-fade */
 .turnBtn { position: absolute; top: 50%; z-index: 4; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(16, 20, 15, .32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
 .turnBtn[data-side='l'] { left: clamp(12px, 2vw, 32px); }
 .turnBtn[data-side='r'] { right: clamp(12px, 2vw, 32px); }

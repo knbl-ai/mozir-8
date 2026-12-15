@@ -78,8 +78,32 @@ export default function BaronSite() {
  const [ang, setAng] = useState(0);
  const [turned, setTurned] = useState(false);
  const hero = useMemo<HeroData | null>(() => (turn ? { width: turn.width, height: turn.height, buildings: turn.views[ang].buildings } : null), [turn, ang]);
- const heroDir = turn?.views[ang].dir ?? '';
- const rotate = (d: number) => { if (!turn) return; setTurned(true); setAng(a => (a + d + turn.views.length) % turn.views.length); };
+ const rotate = (d: number) => { if (!turn) return; setTurned(true); setAng(a => (((a + d) % turn.views.length) + turn.views.length) % turn.views.length); };
+ // RESID-81: with a full turn (66 frames) the hero is a flip-book: a drag step is one frame, the arrows turn a quarter, the frames load
+ // progressively (every 4th first) and only the few nearest to the one shown are mounted (66 decoded 2560 px photos would be ~1 GB).
+ const MANY = (turn?.views.length ?? 0) > 12;
+ const quarter = turn && MANY ? Math.round(turn.views.length / 4) : 1;
+ const [loadedViews, setLoadedViews] = useState<Set<number>>(() => new Set());
+ useEffect(() => {
+  if (!turn || !MANY) return;
+  const N = turn.views.length; let alive = true, n = 0;
+  const order = [...Array(N).keys()].sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0) || a - b);
+  const next = () => {
+   if (!alive || n >= N) return;
+   const i = order[n++], im = new Image();
+   const done = () => { if (!alive) return; setLoadedViews(r => new Set(r).add(i)); next(); };
+   im.onload = done; im.onerror = done; im.src = HERO_TURN.image(turn.views[i].dir);
+  };
+  for (let k = 0; k < 4; k++) next();
+  return () => { alive = false; };
+ }, [turn, MANY]);
+ const shownAng = useMemo(() => {
+  if (!turn || !MANY || loadedViews.has(ang)) return ang;
+  const N = turn.views.length;
+  for (let d = 1; d < N; d++) for (const i of [(ang - d + N) % N, (ang + d) % N]) if (loadedViews.has(i)) return i;
+  return ang;
+ }, [turn, MANY, loadedViews, ang]);
+ const heroDir = turn?.views[shownAng].dir ?? '';
  const [ring, setRing] = useState<RingData | null>(null);
  useEffect(() => {
   fetch(HERO_TURN.data).then(r => r.json()).then(setTurn).catch(() => {});
@@ -353,8 +377,9 @@ export default function BaronSite() {
       onPointerMove={e => {
        const p = turnPress.current;
        if (p && e.buttons) {
-        const dx = e.clientX - p.x, step = Math.max(80, window.innerWidth * .12);
-        if (Math.abs(dx) > step) { p.x = e.clientX; p.moved = true; setHoverB(null); rotate(dx < 0 ? 1 : -1); return; }
+        const dx = e.clientX - p.x, step = MANY ? Math.max(8, window.innerWidth / ((turn?.views.length ?? 66) * 0.75)) : Math.max(80, window.innerWidth * .12);
+        if (MANY && Math.abs(dx) >= step) { const k = Math.trunc(dx / step); p.x += k * step; p.moved = true; setHoverB(null); rotate(-k); return; }
+        if (!MANY && Math.abs(dx) > step) { p.x = e.clientX; p.moved = true; setHoverB(null); rotate(dx < 0 ? 1 : -1); return; }
         if (p.moved) return;
        }
        setHoverB(buildingAt(e.clientX, e.clientY)); moveBadge(e.clientX, e.clientY);
@@ -363,7 +388,7 @@ export default function BaronSite() {
       <defs>{BUILDINGS.map(b => <mask key={b.n} id={`baron-m${b.n}`} maskUnits="userSpaceOnUse" x="0" y="0" width={hero.width} height={hero.height}>
        <image href={HERO_TURN.mask(heroDir, b.n)} width={hero.width} height={hero.height} preserveAspectRatio="none" />
       </mask>)}</defs>
-      {turn?.views.map((v, i) => <image key={v.dir} className={s.heroView} data-on={i === ang || undefined} href={HERO_TURN.image(v.dir)} width={hero.width} height={hero.height} />)}
+      {turn?.views.map((v, i) => { const N = turn.views.length, near = !MANY || Math.min((i - shownAng + N) % N, (shownAng - i + N) % N) <= 2; return near ? <image key={v.dir} className={s.heroView} data-many={MANY || undefined} data-on={i === shownAng || undefined} href={HERO_TURN.image(v.dir)} width={hero.width} height={hero.height} /> : null; })}
       {/* pointing at a building: the rest of the photo dims, the building keeps its light and takes a warm tone */}
       <rect className={s.heroDim} width={hero.width} height={hero.height} aria-hidden />
       {BUILDINGS.map(b => {
@@ -378,10 +403,10 @@ export default function BaronSite() {
       })}
      </svg>}
      {turn && <>
-      <button type="button" className={s.turnBtn} data-side="l" aria-label={t.turnLeft} onClick={() => rotate(-1)}><ChevronLeft size={22} strokeWidth={1.5} /></button>
-      <button type="button" className={s.turnBtn} data-side="r" aria-label={t.turnRight} onClick={() => rotate(1)}><ChevronRight size={22} strokeWidth={1.5} /></button>
+      <button type="button" className={s.turnBtn} data-side="l" aria-label={t.turnLeft} onClick={() => rotate(-quarter)}><ChevronLeft size={22} strokeWidth={1.5} /></button>
+      <button type="button" className={s.turnBtn} data-side="r" aria-label={t.turnRight} onClick={() => rotate(quarter)}><ChevronRight size={22} strokeWidth={1.5} /></button>
       <div className={s.turnHint} data-off={turned || undefined} aria-hidden><MoveHorizontal size={16} strokeWidth={1.5} />{t.rotate}</div>
-      <div className={s.turnDots} aria-hidden>{turn.views.map((v, i) => <i key={v.dir} data-on={i === ang || undefined} />)}</div>
+      {!MANY && <div className={s.turnDots} aria-hidden>{turn.views.map((v, i) => <i key={v.dir} data-on={i === ang || undefined} />)}</div>}
      </>}
     </div>
     <div className={s.tags} data-on={lit || undefined} aria-hidden>
