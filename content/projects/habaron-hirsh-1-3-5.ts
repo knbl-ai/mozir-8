@@ -90,7 +90,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16)
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -131,7 +131,7 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Folder w2 so the cache never serves the w1 walk-test set.
  // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
  E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
-  film: { src: `${E_W5}/film-1080p.mp4`, poster: `${E_W5}/film-poster.webp`, res: '1080p' },
+  film: { src: `${E_W6}/film-1080p.mp4`, poster: `${E_W6}/film-poster.webp`, res: '1080p' },
   model: `${E_DOLLHOUSE}/28.glb`, modelPoster: `${E_DOLLHOUSE}/28-poster.webp`,
   modelOrbit: '138deg 43deg 110%', modelOutdoorOrbit: '93deg 58deg 95%',
   source: shown('apartment 28', 3), stills: [
