@@ -97,20 +97,18 @@
 .page[data-view='building'] .header { display: none; }
 
 /* ---------------------------------------------------------------- hero: the three buildings */
-.hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #1b211a; color: #fff; }
+.hero { overscroll-behavior-x: none; position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #1b211a; color: #fff; }
 .heroStage { position: absolute; inset: 0; will-change: transform; }
-.heroSvg { width: 100%; height: 100%; display: block; }
+.heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }   /* the photo: one frame of the 66-frame turn */
+.heroSvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }   /* hover layers over it */
 .heroSvg[data-on] { cursor: pointer; }
-.heroHit { fill: var(--orange); opacity: 0; pointer-events: none; mix-blend-mode: soft-light; transition: opacity .4s var(--ease); }
-.heroHit[data-on] { opacity: .4; }
-.heroDim { fill: #10140f; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
-.heroSvg[data-lit] .heroDim { opacity: .34; }
-.heroLit { opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
-.heroLit[data-on] { opacity: 1; }
+.heroHit { fill: var(--orange); fill-opacity: 0; pointer-events: fill; mix-blend-mode: soft-light; transition: fill-opacity .4s var(--ease); }   /* the building's exact outline: warm tone + hit area */
+.heroHit[data-on] { fill-opacity: .4; }
+.heroDim { fill: #10140f; opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }   /* the frame minus the lit building */
+.heroDim[data-on] { opacity: .34; }
+.heroEdge { fill: none; stroke: transparent; stroke-width: 22; stroke-linejoin: round; pointer-events: stroke; }   /* ~12 px of tolerance around a building */
 /* the hero turns between drone views */
-.heroSvg { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.heroView { opacity: 0; transition: opacity .8s var(--ease); }
-.heroView[data-on] { opacity: 1; }
+.heroSvg { overscroll-behavior-x: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .turnBtn { position: absolute; top: 50%; z-index: 4; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(16, 20, 15, .32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); }
 .turnBtn[data-side='l'] { left: clamp(12px, 2vw, 32px); }
 .turnBtn[data-side='r'] { right: clamp(12px, 2vw, 32px); }
@@ -190,7 +188,7 @@
 .page:not([data-ready]) :is(.header, .heroStage, .tags, .heroTitle, .heroLead, .index) { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
  .page[data-ready] .heroStage { animation: inFade 1.6s ease both; }
- .page[data-ready] .heroSvg > image { transform-box: fill-box; transform-origin: 50% 55%; animation: inSettle 2.8s cubic-bezier(.16, .8, .2, 1) both; }
+ .page[data-ready] .heroCanvas { transform-origin: 50% 55%; animation: inSettle 2.8s cubic-bezier(.16, .8, .2, 1) both; }
  .page[data-ready] .header { animation: inDown .9s var(--ease) .35s both; }
  .page[data-ready] :is(.tagNo, .tagName) { animation: inDown .8s var(--ease) calc(.8s + var(--i) * .16s) both; }
  .page[data-ready] .tagLine { transform-origin: top; animation: inDrop .7s cubic-bezier(.6, 0, .2, 1) calc(1.15s + var(--i) * .16s) both; }
@@ -608,3 +606,56 @@
  .idxNo { font-size: 36px; }
 }
 @media (max-width: 760px) { .heroLine { gap: 10px; font-size: min(26px, 4.3vw); } .heroLine i { width: 18px; } }
+
+/* ---------------------------------------------------------------- RESID-81: the hero over the real drone photo.
+   The photo is busy (roofs, trees, streets), so the type gets more size and calmer ground: the surroundings sit a little
+   darker than the three buildings, the top and bottom bands are deeper, and the facts of a building open on a panel. */
+.heroCalm { fill: #0d120e; opacity: .2; pointer-events: none; }
+@media (min-width: 761px) {
+ /* header: tall and generous on the photo, back to the compact bar once the page scrolls */
+ .header { transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), height .4s var(--ease); }
+ .header:not([data-solid]) { height: 124px; }
+ .markFull { display: block; height: 70px; width: auto; flex: none; direction: ltr; margin-inline-start: -6px; }
+ .mark, .logos img, .logos img[alt='Nachman Group'], .city { transition: height .4s var(--ease), font-size .4s var(--ease), filter .4s var(--ease); }
+ .header:not([data-solid]) .mark { height: 30px; }
+ .header:not([data-solid]) .city { font-size: 14px; opacity: .92; }
+ .header:not([data-solid]) .wordmark { gap: 22px; }
+ .header:not([data-solid]) .logos { gap: 40px; }
+ .header:not([data-solid]) .logos img { height: 52px; }
+ .header:not([data-solid]) .logos img[alt='Nachman Group'] { height: 32px; }
+ .header:not([data-solid]) .lang button { font-size: 14px; }
+ .header:not([data-solid]) .lang button:lang(he) { font-size: 16px; }
+ .hero::before { height: 30%; background: linear-gradient(to bottom, rgba(8, 12, 10, .78), rgba(8, 12, 10, .42) 45%, rgba(8, 12, 10, 0)); }
+ .hero::after { height: 46%; background: linear-gradient(to top, rgba(8, 12, 10, .94), rgba(8, 12, 10, .8) 34%, rgba(8, 12, 10, .36) 70%, rgba(8, 12, 10, 0)); }
+ /* the numerals over the roofs */
+ .tag { text-shadow: 0 1px 18px rgba(6, 10, 8, .75); }
+ .tagNo { font-size: 46px; }
+ .tagName { font-size: 13px; }
+ .tagLine { opacity: .9; }
+ /* headline and the three entries */
+ .heroLine { gap: clamp(18px, 2vw, 34px); margin-bottom: clamp(20px, 3.2vh, 36px); font-size: clamp(34px, 3.9vw, 68px); letter-spacing: -.025em; line-height: 1.05; text-shadow: 0 2px 30px rgba(6, 10, 8, .7); }
+ .heroLine i { width: clamp(36px, 4.2vw, 72px); }
+ .index { border-top-color: rgba(255, 255, 255, .5); }
+ .idx { column-gap: 22px; padding: 22px 22px 30px 0; }
+ .idx + .idx { padding-inline-start: 30px; border-inline-start-color: rgba(255, 255, 255, .3); }
+ .idxNo { font-size: 60px; }
+ .idxName { font-size: 14px; letter-spacing: .18em; }
+ .idxMeta { font-size: 12px; opacity: .78; }
+ .cue { font-size: 12px; }
+ .cue i { height: 44px; }
+ .page:dir(rtl) :is(.idxName, .tagName) { font-size: 16px; }
+ .page:dir(rtl) :is(.idxMeta, .cue) { font-size: 14px; }
+ /* the facts of the building under the pointer: on a quiet panel */
+ .callout { width: 340px; padding: 22px 26px 22px 60px; border-radius: var(--r); background: rgba(12, 16, 13, .62); -webkit-backdrop-filter: blur(14px) saturate(.9); backdrop-filter: blur(14px) saturate(.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 50px rgba(4, 8, 6, .35); text-shadow: none; animation: calloutIn .35s var(--ease) both; }
+ .calloutLine { left: 14px; top: 56px; }
+ .calloutHead b { font-size: 68px; }
+ .calloutHead span { font-size: 13px; }
+ .calloutRows { margin-top: 16px; }
+ .calloutRows div { padding: 9px 0; }
+ .calloutRows dt { font-size: 13px; letter-spacing: .16em; }
+ .calloutRows dd { font-size: 20px; }
+ .calloutGo { margin-top: 16px; font-size: 13px; }
+ .callout:dir(rtl) :is(.calloutHead span, .calloutRows dt, .calloutGo) { font-size: 15px; }
+ .turnHint { font-size: 12px; padding: 12px 18px; }
+}
+@media (min-width: 761px) and (max-height: 760px) { .heroLine { font-size: clamp(30px, 3.2vw, 52px); } .idxNo { font-size: 48px; } .idx { padding: 16px 20px 22px 0; } .header:not([data-solid]) { height: 104px; } .markFull { height: 60px; } }
