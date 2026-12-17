@@ -21,7 +21,7 @@ import { film } from '@/components/landing/media';
 import type { ResolvedMedia, Residence } from '@/content/projects';
 import ApartmentPage from '@/components/apartment/ApartmentPage';
 import type { ApartmentPageData } from '@/content/apartment-page';
-import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO_TURN, PROJECT, RING, STILLS, family, hasVisuals, mediaOf, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
+import { ARTICLE, aboutOf, BUILDINGS, EASE, HERO_TURN, PROJECT, RING, STILLS, family, hasVisuals, mediaOf, offered, unitAt, unitById, unitsOf, type BuildingNo, type L, type Unit } from '@/content/projects/habaron-hirsh-1-3-5';
 import { baronText, type BaronText } from './strings';
 import s from './baron.module.css';
 
@@ -61,10 +61,10 @@ const readParams = () => {
 const lockPage = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
 const nextFrame = () => new Promise<void>(r => requestAnimationFrame(() => r()));
 // The home a building opens on: the apartment that was produced in it, else its first home with a film, else with images.
-const FEATURED: Record<number, string> = { 1: '1-36', 3: '3-28', 5: '5-35' };   // 3-28 = type E with its film (admin 2026-12-09)
+const FEATURED: Record<number, string> = { 1: '1-28', 3: '3-28', 5: '5-27' };   // the type E home of each building, with its film (admin 2026-12-17: only E is offered)
 const featured = (b: BuildingNo): Unit => {
  const us = unitsOf(b);
- return unitById(FEATURED[b]) ?? us.find(u => !!mediaOf(u).film) ?? us.find(hasVisuals) ?? us[0];
+ return unitById(FEATURED[b]) ?? us.find(offered) ?? us[0];
 };
 const roomsMix = (units: Unit[]) => { const r = units.map(u => u.rooms); return `${Math.min(...r)}–${Math.max(...r)}`; };
 
@@ -539,9 +539,9 @@ export default function BaronSite() {
          return <g className={s.dim}>{frame.spots.filter(x => x.id !== u.slot).map(x => <polygon key={x.id} points={x.points} />)}</g>;
         })()}
         {frame.spots.map(sp => {
-         // a home without images or film is not offered on the building: no outline, no hover, no click (unless picked in the list)
-         const u = unitAt(building, sp.id); if (!u || (!hasVisuals(u) && pinned !== u.id)) return null;
-         return <polygon key={sp.id} data-slot={sp.id} points={sp.points} className={s.spot} data-on={(hoverU === u.id || active?.id === u.id) || undefined} data-pinned={pinned === u.id || undefined} data-avail={(showAvail && hasVisuals(u)) || undefined} vectorEffect="non-scaling-stroke" />;
+         // a home that is not offered (content: offered) is not on the building: no outline, no hover, no click (unless opened by its direct link)
+         const u = unitAt(building, sp.id); if (!u || (!offered(u) && pinned !== u.id)) return null;
+         return <polygon key={sp.id} data-slot={sp.id} points={sp.points} className={s.spot} data-on={(hoverU === u.id || active?.id === u.id) || undefined} data-pinned={pinned === u.id || undefined} data-avail={(showAvail && offered(u)) || undefined} vectorEffect="non-scaling-stroke" />;
         })}
         {(() => {   // the pin on the locked home
          const u = unitById(pinned); const sp = u && frame.spots.find(x => x.id === u.slot); if (!sp) return null;
@@ -564,7 +564,7 @@ export default function BaronSite() {
       {building && <div className={s.drawer} data-open={listOpen || undefined} data-ui>
        <div className={s.drawerTabs}>
         <button type="button" className={s.drawerTab} data-avail aria-pressed={showAvail} aria-label={t.availableShow} onClick={() => setShowAvail(v => !v)}>
-         <i className={s.availDot} aria-hidden /><span>{t.available}</span><b>{unitsOf(building).filter(hasVisuals).length}</b>
+         <i className={s.availDot} aria-hidden /><span>{t.available}</span><b>{unitsOf(building).filter(offered).length}</b>
         </button>
         <button type="button" className={s.drawerTab} aria-expanded={listOpen} onClick={() => setListOpen(o => !o)}>
          {listOpen ? <X size={15} strokeWidth={1.6} aria-hidden /> : <List size={15} strokeWidth={1.6} aria-hidden />}
@@ -630,7 +630,7 @@ function pageData(u: Unit, t: BaronText, T: (l: L) => string): ApartmentPageData
 // ---------------------------------------------------------------- the building, before a home is chosen
 function BuildingPanel({ b, t, T, onList }: { b: BuildingNo; t: BaronText; T: (l: L) => string; onList: () => void }) {
  const info = BUILDINGS.find(x => x.n === b)!, units = unitsOf(b);
- const withImages = units.filter(hasVisuals).length;
+ const withImages = units.filter(offered).length;
  return <motion.div className={s.bPanel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .4 }}>
   <span className={`${s.num} ${s.bPanelNo}`}>{b}</span>
   <h2 className={s.bPanelName}>{T(info.address)}</h2>
@@ -722,7 +722,7 @@ function FloorList({ b, t, active, pinned, onHover, onPick }: { b: BuildingNo; t
    return <div key={f} className={s.floorRow} data-ph={f === 7 || undefined}>
     <span className={s.floorLabel}>{t.floor(f)}</span>
     <div className={s.cells}>
-     {cells.map((u, i) => u ? <button key={u.id} type="button" className={s.cell} data-on={active === u.id || undefined} data-pinned={pinned === u.id || undefined} data-media={hasVisuals(u) ? '' : undefined}
+     {cells.map((u, i) => u ? <button key={u.id} type="button" className={s.cell} data-on={active === u.id || undefined} data-pinned={pinned === u.id || undefined} data-media={offered(u) ? '' : undefined} disabled={!offered(u) && pinned !== u.id}
       aria-label={`${t.apt(u.no)}, ${t.floorLong(u.floor)}, ${t.rooms(u.rooms)}`} aria-pressed={pinned === u.id}
       onPointerEnter={() => onHover(u)} onFocus={() => onHover(u)} onClick={() => onPick(u)}>
       <span className={s.cellNo}>{u.no}</span><span className={s.cellRooms}>{u.rooms}</span>
@@ -759,11 +759,11 @@ function DragIn({ label, onPull, onCancel, onEnter }: { label: string; onPull: (
 function KeyPlan({ u, t, onPick }: { u: Unit; t: BaronText; onPick: (u: Unit) => void }) {
  const W = 240, H = 112, cw = W / 6, ch = H / 8;
  // this home orange, the building's other available homes (with images or film) green, as the 'Available' toggle shows them
- const cls = (slot: string) => { if (u.slot === slot) return s.keyOn; const o = unitAt(u.building, slot); return o && hasVisuals(o) ? s.keyAvail : s.keyCell; };
+ const cls = (slot: string) => { if (u.slot === slot) return s.keyOn; const o = unitAt(u.building, slot); return o && offered(o) ? s.keyAvail : s.keyCell; };
  // an available home is a button: click (or Enter) opens it, as in the floor list
  const cell = (slot: string, x: number, y: number, w: number, h: number) => {
   const o = u.slot === slot ? undefined : unitAt(u.building, slot);
-  if (!o || !hasVisuals(o)) return <rect key={slot} x={x} y={y} width={w} height={h} className={cls(slot)} />;
+  if (!o || !offered(o)) return <rect key={slot} x={x} y={y} width={w} height={h} className={cls(slot)} />;
   const label = `${t.apt(o.no)}, ${t.floorLong(o.floor)}`;
   return <rect key={slot} x={x} y={y} width={w} height={h} className={cls(slot)} role="button" tabIndex={0} aria-label={label}
    onClick={() => onPick(o)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(o); } }}><title>{label}</title></rect>;

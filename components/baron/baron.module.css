@@ -380,6 +380,10 @@
 .cellRooms { font-size: 10px; color: var(--ink-3); }
 .cell:hover .cellRooms, .cell[data-on] .cellRooms { color: rgba(21, 23, 26, .6); }
 .cell[data-pinned] .cellRooms { color: #bbb; }
+/* a home that is not offered: shown in its place, not a button */
+.cell:disabled { cursor: default; color: var(--ink-3, #9a9a9a); opacity: .55; }
+.cell:disabled:hover { background: none; }
+.cell:disabled:hover .cellRooms { color: inherit; }
 .cell[data-media]::after { content: ''; position: absolute; top: 5px; right: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
 .cell[data-pinned][data-media]::after { background: var(--orange); }
 .cellEmpty { height: 38px; margin-inline-start: -1px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line) 5px 6px); }
