@@ -132,8 +132,10 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
  E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
   film: { src: `${E_W6}/film-1080p.mp4`, poster: `${E_W6}/film-poster.webp`, res: '1080p' },
-  model: `${E_DOLLHOUSE}/28.glb`, modelPoster: `${E_DOLLHOUSE}/28-poster.webp`,
-  modelOrbit: '138deg 43deg 110%', modelOutdoorOrbit: '93deg 58deg 95%',
+  // RESID-93 (2026-12-17): the baked dollhouse after the client's notes (bathrooms cut, wooden balcony wall and slats, real sofas);
+  // the earlier one stays in ${E_DOLLHOUSE}/28.glb
+  model: `${BASE}/media/models/e-r93.glb`, modelPoster: `${BASE}/media/models/e-r93-poster.webp`,
+  modelOrbit: '122deg 52deg 100%', modelOutdoorOrbit: '97deg 58deg 72%',
   source: shown('apartment 28', 3), stills: [
   still(E_W4, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
   still(E_W4, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
