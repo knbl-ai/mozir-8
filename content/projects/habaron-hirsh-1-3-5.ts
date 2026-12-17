@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, F_DIR = `${BASE}/media/f/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -146,16 +146,22 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(E_W3, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
   still(E_W4, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
   still(E_W2, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
+ // Type F = building 3, apartment 33 (box apt33, Sandra + admin rounds 2026-12-14..16): the dressed 3D model with design
+ // furniture, GPT Image 2.6 stills + Nano Banana 3 edits (street view from the front building, continuous balcony slats),
+ // and the Happy Wan 1080p film (RIFE 48 fps per clip, corner map), in walkthrough order. Folder w1 = this production.
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
-  source: shown('apartment 33', 1), stills: views(F_DIR, [
-   ['Living and dining', 'סלון ופינת אוכל', 'A wide, light-filled space for family life, from breakfast to evening.', 'חלל רחב ומואר לחיי המשפחה, מארוחת הבוקר ועד הערב.'],
-   ['Living room', 'סלון', 'Movie nights on the sofa, with the dining table and the balcony close by.', 'ערב סרט על הספה, עם פינת האוכל והמרפסת בהישג יד.'],
-   ['Living room and kitchen', 'הסלון והמטבח', 'From the sofa you stay connected to the kitchen and the table.', 'מהספה נשארים מחוברים למטבח ולשולחן.'],
-   ['Balcony', 'מרפסת', 'A balcony along the living and dining area, for coffee and evenings outside.', 'מרפסת לאורך הסלון ופינת האוכל, לקפה ולערבים בחוץ.'],
-   ['Kitchen and dining', 'מטבח ופינת אוכל', 'The kitchen sits alongside the dining area, keeping cooking and meals close together.', 'המטבח צמוד לפינת האוכל, כך שהבישול והארוחות קרובים זה לזה.'],
-   ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A home office that turns into a guest room when needed.', 'משרד ביתי שהופך לחדר אורחים כשצריך.'],
-   ['Bedroom', 'חדר שינה', 'A calm bedroom with plenty of storage and a tall window.', 'חדר שינה שקט עם הרבה מקום אחסון וחלון גבוה.'],
-   ['Parents’ suite', 'סוויטת הורים', 'A private suite for the parents, with the bathroom right beside the bed.', 'סוויטה פרטית להורים, עם חדר הרחצה ממש ליד המיטה.']]) },
+  film: { src: `${F_W1}/film-1080p.mp4`, poster: `${F_W1}/film-poster.webp`, res: '1080p' },
+  model: `${F_W1}/33.glb`, modelPoster: `${F_W1}/33-poster.webp`, modelOrbit: '128deg 52deg 100%', modelOutdoorOrbit: '103deg 58deg 72%',
+  source: shown('apartment 33', 3), stills: [
+  still(F_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the living room opens toward the balcony, with the dining table close by.', 'נכנסים והסלון נפתח אל המרפסת, ושולחן האוכל ממש קרוב.']),
+  still(F_W2, '02-balcony', ['Balcony', 'מרפסת', 'A balcony along the whole front, for morning coffee among the treetops.', 'מרפסת לאורך כל החזית, לקפה של בוקר בין צמרות העצים.']),
+  still(F_W2, '04-kitchen', ['Kitchen', 'מטבח', 'A warm oak kitchen beside the dining area, so cooking stays part of family life.', 'מטבח עץ אלון חמים ליד פינת האוכל, כך שהבישול נשאר חלק מחיי המשפחה.']),
+  still(F_W2, '05-living-b', ['Kitchen, dining and living', 'מטבח, פינת אוכל וסלון', 'One open space from the kitchen to the sofa and the balcony.', 'חלל פתוח אחד מהמטבח ועד הספה והמרפסת.']),
+  still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet oak-door corridor leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות אלון מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
+  still(F_W2, '07-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A study by the window that also sleeps a guest.', 'חדר עבודה ליד החלון, שמארח גם אורח ללילה.']),
+  still(F_W2, '08-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and sage-green tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בירוק מרווה.']),
+  still(F_W2, '09-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A soft, quiet bedroom with its own bathroom.', 'חדר שינה רך ושקט עם חדר רחצה צמוד.']),
+  still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
   source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
    ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.'],
@@ -191,7 +197,8 @@ const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor
   ['Third bedroom', 'חדר שינה שלישי', 'A bedroom with its own shower room, good for a teenager or guests.', 'חדר שינה עם חדר מקלחת משלו, מתאים לנער או לאורחים.'],
   ['Children’s room', 'חדר ילדים', 'A bright children’s room with a desk for homework.', 'חדר ילדים מואר עם שולחן לשיעורי בית.'],
   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
-export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-33': MERGE_33_34, '3-34': MERGE_33_34 };
+// 3-33 shows its own standard type F production (admin 2026-12-16); 3-34 keeps the architect's merge proposal.
+export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images. The last paragraph is the note on areas and the illustrative furniture.
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
@@ -230,9 +237,9 @@ const ABOUT_33_34 = { en: [
   'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס דירה רגיל. השטחים משוערים, לפי מדידה על הגיליון: כ־145 מ״ר פנים וכ־21 מ״ר מרפסות. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] };
 export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images,
-// except the families listed in FILM_FAMILIES (admin-approved films: E, 2026-12-09).
+// except the families listed in FILM_FAMILIES (admin-approved films: E, 2026-12-09; F = apt33, 2026-12-16).
 export const FILMS_READY = false;
-const FILM_FAMILIES = new Set(['E']);
+const FILM_FAMILIES = new Set(['E', 'F']);
 export const mediaOf = (u: Unit): HomeMedia => {
  const m = UNIT_MEDIA[u.id] ?? MEDIA[family(u.type)] ?? { stills: [] };
  return FILMS_READY || (!UNIT_MEDIA[u.id] && FILM_FAMILIES.has(family(u.type))) ? m : { ...m, film: undefined };
