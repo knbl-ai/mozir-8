@@ -18,7 +18,7 @@ const LANG_PAGES: [string, Lang[]][] = [['/projects/borges-15', ['en', 'pt']], [
 const DEFAULT_LANGS: Lang[] = ['en', 'he'];
 // A page whose audience reads another language first opens in it unless the link names one (?lang=); the
 // visitor's last choice on other pages does not override it. The Lod day care page is Hebrew first.
-const LANG_DEFAULTS: [string, Lang][] = [['/lod-daycare', 'he']];
+const LANG_DEFAULTS: [string, Lang][] = [['/lod-daycare', 'he'], ['/unik-park', 'he']];
 const pageDefault = (pathname: string | null | undefined): Lang | undefined => LANG_DEFAULTS.find(([prefix]) => pathname?.includes(prefix))?.[1];
 // A data-driven page (content/apartment-page.ts) names its own languages; it sets them here while it is shown.
 let pageLangs: Lang[] | null = null;

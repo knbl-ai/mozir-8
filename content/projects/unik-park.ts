@@ -1,0 +1,203 @@
+// UNIK&PARK — Marvad HaKsamim 8A / 8B, Yehud-Monosson (Luzon Group · Knaan Shenhav Architects). RESID-52.
+// An unlisted page: the cover is one picture of the two towers (each one clickable), a tower turns through 360 views with
+// its homes selectable, and a home opens beside it. Every home shows its sales plan and figures; the types that were
+// produced so far (A and B, tower 8A floor 7) also show their images.
+// Box folder: data/projects/UNIK-PARK-Yehud (building/hero-v01, building/orbit-v08, building/selector-audit, source/).
+// Local media: scripts/prepare-unik-media.py → public/projects/unik-park (git-ignored; not in the bucket yet).
+//
+// Brand sheet (from the client's own material: sales booklets 8A / 8B cover and title block, the developer's logo files):
+// - Wordmark: "UNIK" in a heavy geometric sans whose strokes are engraved with fine vertical lines, "&park" under it in a
+//   hairline geometric lowercase, the city "יהוד–מונוסון" in a hairline Hebrew. Black on the picture, nothing else.
+//   → UnikLogo.tsx redraws it (Jost 800 with a line pattern, Jost 200, Heebo 200); the engraving returns as the page's
+//   one graphic device: fine parallel lines for the lit tower, the chosen home, rules and empty states.
+// - Colours: the booklet is black type on white paper; colour comes from the picture: white stone, warm timber cladding,
+//   anthracite panels, and the park's green. Page: stone paper, near-black ink, park green as the one accent ("this one",
+//   links, the chosen home), timber as a quiet second tone. Luzon's blue stays inside Luzon's own logo.
+// - Voice (brief, Hadar 2026-11-25): family life beside the park — children on the lawn, parents watching from the
+//   balcony; planned homes, "the Luzon Group mark of quality". Warm, plain, second person plural in Hebrew.
+// No public web page of the project exists (checked 2026-12-17), so nothing here is taken from the web.
+import type { FilmRes } from '@/content/apartment-page';
+
+export type L = { en: string; he: string };
+export const BASE = '/projects/unik-park';
+export const EASE = [0.22, 1, 0.36, 1] as const;
+// The cover: approved option A, "Morning above the park" (building/hero-v01/option-a). hero.json holds each tower's
+// outline in the desktop (1664×936) and the phone (936×1664) picture.
+export const HERO = { desktop: `${BASE}/hero/desktop.webp`, mobile: `${BASE}/hero/mobile.webp`, data: `${BASE}/hero/hero.json` };
+// One ring per tower (orbit-v08): 360 views 1° apart, 1600×900; frames.json has each home's outline per view.
+// Frame 0 looks from the south-east, as the cover does.
+export const ring = (t: Tower) => ({ dir: `${BASE}/ring/${t}`, data: `${BASE}/ring/${t}/frames.json`, video: `${BASE}/ring/${t}/ring.mp4` });
+
+export type Tower = '8A' | '8B';
+export const TOWERS: Tower[] = ['8B', '8A'];   // as they stand on the cover, left to right
+export const BUILDINGS: { n: Tower; name: L; address: L; note: L }[] = [
+ { n: '8B', name: { en: 'Tower 8B', he: 'בניין 8ב׳' }, address: { en: 'Marvad HaKsamim 8B', he: 'מרבד הקסמים 8ב׳' }, note: { en: 'The southern tower, with two penthouses on top', he: 'הבניין הדרומי, עם שני פנטהאוזים בראשו' } },
+ { n: '8A', name: { en: 'Tower 8A', he: 'בניין 8א׳' }, address: { en: 'Marvad HaKsamim 8A', he: 'מרבד הקסמים 8א׳' }, note: { en: 'The northern tower, on Marvad HaKsamim Street', he: 'הבניין הצפוני, על רחוב מרבד הקסמים' } },
+];
+export const FLOORS = 15;   // ground + 14
+export const TOP = 14;
+
+// A home's place: its floor and its corner of the tower (the ring's outlines use the same ids: 8A-f07-SW).
+// Official apartment numbers are not confirmed by the developer, so homes are named by type and floor.
+export type Pos = 'NW' | 'NE' | 'SW' | 'SE' | 'N' | 'S';
+export type Unit = { id: string; building: Tower; floor: number; pos: Pos; slot: string; type: string; plan: string; rooms: number };
+
+// type → [rooms, plan key]. Plans differ on the ground and first floors (A 00 / A 01 / B 00) and per tower (G, PH1).
+const ROOMS: Record<string, number> = { F: 3, C: 4, G: 4, MP2: 4, B: 5, E: 5, A: 5, MP1: 5, D: 6, PH1: 6, PH2: 6 };
+type Cell = [pos: Pos, type: string, plan?: string];
+const typical: Cell[] = [['NE', 'C'], ['NW', 'B'], ['SE', 'D'], ['SW', 'A']];
+const first: Cell[] = [['NE', 'C'], ['NW', 'B'], ['SE', 'E'], ['SW', 'A', 'A01']];
+const rows = (b: Tower, ground: Cell[], top: Cell[]): Unit[] =>
+ [ground, first, ...Array.from({ length: 12 }, () => typical), top].flatMap((row, floor) => row.map(([pos, type, plan]) => {
+  const id = `${b}-f${String(floor).padStart(2, '0')}-${pos}`;
+  return { id, building: b, floor, pos, slot: id, type, plan: plan ?? type, rooms: ROOMS[type] };
+ }));
+export const UNITS: Unit[] = [
+ ...rows('8A', [['SE', 'G', 'G8A'], ['SW', 'F']], [['N', 'PH1', 'PH1-8A'], ['SE', 'MP1'], ['SW', 'MP2']]),
+ ...rows('8B', [['NW', 'B', 'B00'], ['SE', 'G', 'G8B'], ['SW', 'A', 'A00']], [['N', 'PH1', 'PH1-8B'], ['S', 'PH2']]),
+];
+export const unitsOf = (b: Tower) => UNITS.filter(u => u.building === b);
+export const unitAt = (b: Tower, slot: string) => UNITS.find(u => u.building === b && u.slot === slot);
+export const unitById = (id: string | null | undefined) => (id ? UNITS.find(u => u.id === id) : undefined);
+export const isPenthouse = (u: Unit) => u.floor === TOP;
+
+// ---- media per plan
+export type Still = { src: string; label: L; desc?: L };
+type Cap = [title: string, titleHe: string, desc: string, descHe: string];
+const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src: `${dir}/${name}.webp`, label: { en, he }, desc: { en: d, he: dh } });
+export type HomeMedia = {
+ stills: Still[]; source?: L; plan?: string; area?: number; outdoorArea?: number; outdoor?: L;
+ film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string;
+};
+const PLANS = `${BASE}/media/plans`;
+const A_W1 = `${BASE}/media/a/w1`, B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
+const balcony: L = { en: 'Balcony', he: 'מרפסת שמש' };
+const terrace: L = { en: 'Roof terrace', he: 'מרפסת גג' };
+const shown = (type: string): L => ({ en: `The images show type ${type} in tower 8A, floor 7`, he: `ההדמיות מציגות דירה מטיפוס ${type} בבניין 8א׳, קומה 7` });
+// Captions for buyers: a short title and one sentence about the room and its use, checked against each image and the
+// sales plan. No production words, no invented views or specifications.
+const A_STILLS: Still[] = [
+ still(A_W1, '01-entry', ['Living room', 'סלון', 'One long room for the whole family: the sofa, the kitchen island and the balcony straight ahead.', 'חלל אחד ארוך לכל המשפחה: הספה, אי המטבח והמרפסת ממש מולכם.']),
+ still(A_W1, '02-kitchen', ['Kitchen and dining', 'מטבח ופינת אוכל', 'A stone island with the dining table joined to it, so cooking and dinner happen together.', 'אי אבן ששולחן האוכל מחובר אליו, כך שהבישול והארוחה קורים יחד.']),
+ still(A_W1, '03-corridor', ['Hallway', 'מסדרון', 'A hallway with built-in storage leads to the children’s rooms.', 'מסדרון עם ארונות אחסון מובנים מוביל אל חדרי הילדים.']),
+ still(A_W1, '05-bedroom', ['Children’s room', 'חדר ילדים', 'A bright room with a bed under the window and a desk for homework.', 'חדר מואר עם מיטה מתחת לחלון ושולחן לשיעורי בית.']),
+ still(A_W1, '07-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room is a full bedroom, with a bed and a desk by the window.', 'הממ״ד הוא חדר שינה לכל דבר, עם מיטה ושולחן כתיבה ליד החלון.']),
+ still(A_W1, '08-art', ['Entrance to the parents’ suite', 'הכניסה לסוויטת ההורים', 'A quiet corner off the living room, where the parents’ own passage begins.', 'פינה שקטה לצד הסלון, שממנה מתחיל המעבר הפרטי של ההורים.']),
+ still(A_W1, '09-main-bedroom', ['Parents’ bedroom', 'חדר שינה הורים', 'A calm bedroom with a wide window, set apart from the rest of the home.', 'חדר שינה רגוע עם חלון רחב, מופרד משאר הבית.']),
+ still(A_W1, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the family space in the middle, the bedrooms around it.', 'חמישה חדרים ומרפסת: חלל המשפחה במרכז, וחדרי השינה סביבו.']),
+];
+const B_STILLS: Still[] = [
+ still(B_W1, '01-entry', ['Kitchen and dining', 'מטבח ופינת אוכל', 'The table grows out of the kitchen island, with the balcony and the treetops behind it.', 'השולחן ממשיך את אי המטבח, והמרפסת וצמרות העצים מאחוריו.']),
+ still(B_W1, '02-living', ['Living room', 'סלון', 'A wide sofa facing a wall of shelves, with the balcony doors open beside it.', 'ספה רחבה מול קיר מדפים, ולצידה דלתות המרפסת הפתוחות.']),
+ still(B_W1, '05-loggia', ['Balcony', 'מרפסת', 'Coffee above the trees: a balcony with room for armchairs and a table.', 'קפה מעל העצים: מרפסת עם מקום לכורסאות ולשולחן.']),
+ still(B_W1, '06-hall', ['Entrance', 'מבואת הכניסה', 'A bench by the door, for shoes, bags and a moment to arrive.', 'ספסל ליד הדלת, לנעליים, לתיקים ולרגע של הגעה הביתה.']),
+ still(B_W1, '07-bedroom', ['Children’s room', 'חדר ילדים', 'A bed and a long desk under the window, for sleep and for study.', 'מיטה ושולחן ארוך מתחת לחלון, לשינה וללימודים.']),
+ still(B_W1, '09-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room as a child’s room, with a desk and shelves for books.', 'הממ״ד כחדר ילדים, עם שולחן כתיבה ומדפים לספרים.']),
+ still(B_W1, '10-bathroom', ['Bathroom', 'חדר רחצה', 'A walk-in shower in warm stone tones.', 'מקלחון רחב בגווני אבן חמים.']),
+ still(B_W1, '12-main-bedroom-b', ['Parents’ bedroom', 'חדר שינה הורים', 'A quiet bedroom for the parents, with wardrobes along one wall.', 'חדר שינה שקט להורים, עם ארונות לאורך קיר אחד.']),
+ still(B_W1, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the living space on one side, the bedrooms on the other.', 'חמישה חדרים ומרפסת: חלל המגורים בצד אחד, וחדרי השינה בצד השני.']),
+];
+// Areas: the developer's type table (sales booklets; listed m², the balcony or terrace beside it). Where the booklet
+// figure was not read for a variant (ground-floor gardens, other balconies) the figure is left out, not guessed.
+const A_BASE = { area: 133.7, outdoorArea: 15.8, outdoor: balcony };
+const B_BASE = { area: 124.5, outdoorArea: 15.8, outdoor: balcony };
+export const MEDIA: Record<string, HomeMedia> = {
+ A: { ...A_BASE, plan: `${PLANS}/A.webp`, source: shown('A'), stills: A_STILLS },
+ A01: { ...A_BASE, plan: `${PLANS}/A01.webp`, source: shown('A'), stills: A_STILLS },
+ A00: { area: 133.7, plan: `${PLANS}/A00.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
+ B: { ...B_BASE, plan: `${PLANS}/B.webp`, source: shown('B'), stills: B_STILLS },
+ B00: { area: 124.5, plan: `${PLANS}/B00.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
+ C: { area: 100.6, plan: `${PLANS}/C.webp`, outdoor: balcony, stills: [] },
+ D: { area: 145.4, plan: `${PLANS}/D.webp`, outdoor: balcony, stills: [] },
+ E: { area: 125.7, plan: `${PLANS}/E.webp`, outdoor: balcony, stills: [] },
+ F: { area: 95.2, plan: `${PLANS}/F.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
+ G8A: { area: 120, plan: `${PLANS}/G8A.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
+ G8B: { area: 120, plan: `${PLANS}/G8B.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
+ MP1: { area: 131, outdoorArea: 22.8, outdoor: terrace, plan: `${PLANS}/MP1.webp`, stills: [] },
+ MP2: { area: 121, outdoorArea: 21.8, outdoor: terrace, plan: `${PLANS}/MP2.webp`, stills: [] },
+ 'PH1-8A': { area: 200.5, outdoorArea: 89.5, outdoor: terrace, plan: `${PLANS}/PH1-8A.webp`, stills: [] },
+ 'PH1-8B': { area: 200.5, outdoorArea: 89.5, outdoor: terrace, plan: `${PLANS}/PH1-8B.webp`, stills: [] },
+ PH2: { area: 203.2, outdoorArea: 92.7, outdoor: terrace, plan: `${PLANS}/PH2.webp`, stills: [] },
+};
+export const mediaOf = (u: Unit): HomeMedia => MEDIA[u.plan] ?? { stills: [] };
+export const hasImages = (u: Unit) => { const m = mediaOf(u); return m.stills.length > 0 || !!m.film; };
+// every home can be opened (plan and figures); the ones with images are marked on the tower and in the list
+export const hasVisuals = (u: Unit) => hasImages(u) || !!mediaOf(u).plan;
+
+// "About the home" (the home's full page): only for the produced types, from their plans and images.
+const NOTE = { en: 'Areas follow the developer’s type table. The furniture and finishes shown are one possible design.', he: 'השטחים לפי טבלת הטיפוסים של היזם. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.' };
+export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
+ A: { en: [
+  'The front door opens into one long family room: the kitchen with its stone island and dining table, the living room, and a wide sliding door to the balcony.',
+  'The parents have their own wing behind a private passage, with a bathroom and wardrobes. Two children’s rooms and the safe room, furnished as a bedroom, sit together on the other side, next to the family bathroom.',
+  NOTE.en],
+  he: [
+  'דלת הכניסה נפתחת לחלל משפחתי אחד ארוך: המטבח עם אי האבן ושולחן האוכל, הסלון, ודלת הזזה רחבה אל המרפסת.',
+  'להורים אגף משלהם מאחורי מעבר פרטי, עם חדר רחצה וארונות. שני חדרי ילדים והממ״ד, המרוהט כחדר שינה, נמצאים יחד בצד השני, ליד חדר הרחצה המשפחתי.',
+  NOTE.he] },
+ B: { en: [
+  'From the entrance hall the home opens to the kitchen, the dining table and the living room, all facing the balcony and the trees.',
+  'The bedrooms are grouped on the quiet side: the parents’ room, two children’s rooms and the safe room, furnished as a bedroom.',
+  NOTE.en],
+  he: [
+  'ממבואת הכניסה הדירה נפתחת אל המטבח, שולחן האוכל והסלון, כולם פונים אל המרפסת והעצים.',
+  'חדרי השינה מרוכזים בצד השקט: חדר ההורים, שני חדרי ילדים והממ״ד, המרוהט כחדר שינה.',
+  NOTE.he] },
+};
+export const aboutOf = (u: Unit) => ABOUT[u.type] && hasImages(u) ? ABOUT[u.type] : undefined;
+
+// The buildings in pictures: the developer's own renders (source/New) and our dusk study of the model.
+export const STILLS: Still[] = [
+ { src: `${BASE}/stills/aerial.webp`, label: { en: 'UNIK&PARK in Yehud, with the Tel Aviv skyline behind', he: 'UNIK&PARK ביהוד, וברקע קו הרקיע של תל אביב' } },
+ { src: `${BASE}/stills/park.webp`, label: { en: 'The towers from the park', he: 'הבניינים במבט מהפארק' } },
+ { src: `${BASE}/stills/front.webp`, label: { en: 'The two towers and the garden between them', he: 'שני הבניינים והגינה שביניהם' } },
+ { src: `${BASE}/stills/evening.webp`, label: { en: 'The towers in the evening', he: 'הבניינים בשעת ערב' } },
+ { src: `${BASE}/stills/dusk.webp`, label: { en: 'A garden path at dusk', he: 'שביל בגינה עם רדת הערב' } },
+];
+
+export const ARTICLE = {
+ title: { en: 'Family life, with the park at the door', he: 'חיי משפחה, כשהפארק ממש בפתח' },
+ lead: { en: 'UNIK&PARK is a place to live in the heart of Yehud, where nature is part of the everyday. The children run free on the lawn while you watch them from the balcony. Every home was planned around family life, with an efficient layout, up-to-date design and a quality specification, under the Luzon Group mark of quality.', he: 'UNIK&PARK הוא מרחב חיים בלב יהוד, שבו הטבע הוא חלק בלתי נפרד מהשגרה. הילדים רצים במדשאה בחופשיות ובביטחון, בזמן שאתם משקיפים עליהם בנחת מהמרפסת. כל דירה תוכננה סביב חיי המשפחה, עם תכנון יעיל, עיצוב מתקדם ומפרט איכותי, בחותם האיכות של קבוצת לוזון.' },
+ figures: [
+  { v: '2', k: { en: 'towers', he: 'בניינים' } }, { v: '114', k: { en: 'homes', he: 'דירות' } },
+  { v: '15', k: { en: 'floors, ground + 14', he: 'קומות, קרקע + 14' } }, { v: '3–6', k: { en: 'rooms', he: 'חדרים' } },
+ ],
+ blocks: [
+  { img: 1, title: { en: 'The park is part of home', he: 'הפארק הוא חלק מהבית' },
+   body: { en: 'The towers open straight onto the park. A lawn, a playground and shaded paths begin where the lobby ends.', he: 'הבניינים נפתחים ישר אל הפארק. מדשאה, גן משחקים ושבילים מוצלים מתחילים במקום שבו הלובי נגמר.' } },
+  { img: 2, title: { en: 'Four homes on a floor', he: 'ארבע דירות בקומה' },
+   body: { en: 'Each typical floor holds four corner homes of 4 to 6 rooms, every one with its own balcony. Garden apartments sit on the ground floor, penthouses with roof terraces on top.', he: 'בכל קומה טיפוסית ארבע דירות פינתיות של 4 עד 6 חדרים, לכל אחת מרפסת שמש משלה. בקומת הקרקע דירות גן, ובראש הבניינים פנטהאוזים עם מרפסות גג.' } },
+  { img: 3, title: { en: 'Planned around the family', he: 'תכנון שחושב על המשפחה' },
+   body: { en: 'An efficient layout, up-to-date design and a quality specification in every home, for a high standard of living.', he: 'תכנון יעיל, עיצוב מתקדם ומפרט איכותי בכל דירה, לרמת חיים גבוהה.' } },
+  { img: 4, title: { en: 'Close to the city, calm at home', he: 'קרוב לעיר, רגוע בבית' },
+   body: { en: 'Direct access to the park, with the town’s centres of interest close by: the right balance between convenience and calm.', he: 'גישה ישירה לפארק לצד קרבה למוקדי העניין העירוניים: איזון נכון בין נוחות לשלווה.' } },
+ ],
+};
+
+export const PROJECT = {
+ brand: 'UNIK&PARK', city: { en: 'Yehud-Monosson', he: 'יהוד–מונוסון' },
+ title: { en: 'Home, with a park at the door', he: 'בית, עם פארק בפתח' },
+ lead: { en: 'Two towers beside the park in the heart of Yehud. Choose a tower, turn it and step into a home.', he: 'שני בניינים לצד הפארק בלב יהוד. בחרו בניין, סובבו אותו והיכנסו לדירה.' },
+ people: [
+  { k: { en: 'Developer', he: 'יזם' }, v: { en: 'Luzon Group', he: 'קבוצת לוזון' } },
+  { k: { en: 'Architects', he: 'אדריכלים' }, v: { en: 'Knaan Shenhav Architects', he: 'כנען שנהב אדריכלים' } },
+  { k: { en: 'Address', he: 'כתובת' }, v: { en: 'Marvad HaKsamim 8A–8B, Yehud-Monosson', he: 'מרבד הקסמים 8א׳–8ב׳, יהוד–מונוסון' } },
+ ],
+ logos: [{ src: `${BASE}/brand/luzon.png`, alt: 'Luzon Group', w: 247, h: 135 }],
+ place: { en: 'In the heart of Yehud, beside the park', he: 'בלב יהוד, לצד הפארק' },
+ placeLead: { en: 'The park begins at the foot of the towers, and the town centre is a short walk away.', he: 'הפארק מתחיל למרגלות הבניינים, ומרכז העיר במרחק הליכה קצר.' },
+ mapQuery: 'מרבד הקסמים 8, יהוד-מונוסון',
+ // straight-line distances from the middle of the site, measured on OpenStreetMap (place/map.json), rounded; `at` = map units (1 = 1 m)
+ near: [
+  { en: 'Gan HaBanim park', he: 'גן הבנים', d: '60', u: 'm', at: [499, 485] },
+  { en: 'Yehud Culture Hall', he: 'היכל התרבות יהוד', d: '140', u: 'm', at: [564, 532] },
+  { en: 'Town Hall', he: 'עיריית יהוד', d: '210', u: 'm', at: [661, 474] },
+  { en: 'Herzl School', he: 'בית ספר הרצל', d: '430', u: 'm', at: [231, 74] },
+ ] as { en: string; he: string; d: string; u: 'm' | 'km'; at: [number, number] | null }[],
+ map: `${BASE}/place/map.json`,
+ streets: [
+  { en: 'Herzl', he: 'הרצל', at: [352, 250], r: -90 }, { en: 'Marvad HaKsamim', he: 'מרבד הקסמים', at: [590, 404], r: 3 },
+  { en: 'Zvi Yishai', he: 'צבי ישי', at: [700, 300], r: 5 }, { en: 'Ze’ev Weinhaus', he: 'זאב וינהויז', at: [560, 668], r: 7 },
+ ] as { en: string; he: string; at: [number, number]; r: number }[],
+ disclaimer: { en: 'For illustration only, not an offer to sell. The images show one possible design; the final buildings and apartments may differ. Apartment types, plans and areas follow the developer’s sales plans, which are not final and are subject to the building permit. Please confirm every detail with the developer.', he: 'להמחשה בלבד ואינו מהווה הצעה למכירה. ההדמיות מציגות עיצוב אפשרי אחד, והבניינים והדירות בפועל עשויים להיות שונים. טיפוסי הדירות, התוכניות והשטחים לפי תוכניות המכר של היזם, שאינן סופיות וכפופות להיתר הבנייה. יש לאמת כל פרט מול היזם.' },
+};
