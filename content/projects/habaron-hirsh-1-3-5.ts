@@ -151,7 +151,7 @@ export const MEDIA: Record<string, HomeMedia> = {
  // and the Happy Wan 1080p film (RIFE 48 fps per clip, corner map), in walkthrough order. Folder w1 = this production.
  F: { area: 77.5, outdoorArea: 9.9, outdoor: balcony, plan: `${PLANS}/F.webp`,
   film: { src: `${F_W1}/film-1080p.mp4`, poster: `${F_W1}/film-poster.webp`, res: '1080p' },
-  model: `${F_W1}/33.glb`, modelPoster: `${F_W1}/33-poster.webp`, modelOrbit: '128deg 52deg 100%', modelOutdoorOrbit: '103deg 58deg 72%',
+  model: `${F_W1}/33-b.glb`, modelPoster: `${F_W1}/33-b-poster.webp`, modelOrbit: '128deg 52deg 100%', modelOutdoorOrbit: '103deg 58deg 72%',
   source: shown('apartment 33', 3), stills: [
   still(F_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the living room opens toward the balcony, with the dining table close by.', 'נכנסים והסלון נפתח אל המרפסת, ושולחן האוכל ממש קרוב.']),
   still(F_W2, '02-balcony', ['Balcony', 'מרפסת', 'A balcony along the whole front, for morning coffee among the treetops.', 'מרפסת לאורך כל החזית, לקפה של בוקר בין צמרות העצים.']),
@@ -159,7 +159,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(F_W2, '05-living-b', ['Kitchen, dining and living', 'מטבח, פינת אוכל וסלון', 'One open space from the kitchen to the sofa and the balcony.', 'חלל פתוח אחד מהמטבח ועד הספה והמרפסת.']),
   still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet oak-door corridor leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות אלון מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
   still(F_W2, '07-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A study by the window that also sleeps a guest.', 'חדר עבודה ליד החלון, שמארח גם אורח ללילה.']),
-  still(F_W2, '08-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and sage-green tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בירוק מרווה.']),
+  still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and sage-green tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בירוק מרווה.']),
   still(F_W2, '09-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A soft, quiet bedroom with its own bathroom.', 'חדר שינה רך ושקט עם חדר רחצה צמוד.']),
   still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
