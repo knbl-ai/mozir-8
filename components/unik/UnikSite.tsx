@@ -356,6 +356,11 @@ export default function UnikSite() {
      <div className={s.switch} role="tablist">
       {TOWERS.map(n => <button key={n} type="button" role="tab" aria-selected={building === n} className={s.switchBtn} data-on={building === n || undefined} aria-label={T(bInfo(n).name)} onClick={() => switchTo(n)}><b>{n}</b></button>)}
      </div>
+     {/* the homes by floor: opens the list over the tower's side */}
+     {building && <button type="button" className={`${s.drawerTab} ${s.barList}`} data-open={listOpen || undefined} aria-expanded={listOpen} onClick={() => setListOpen(o => !o)}>
+      {listOpen ? <X size={15} strokeWidth={1.6} aria-hidden /> : <List size={15} strokeWidth={1.6} aria-hidden />}
+      <span>{t.floors}</span><b>{unitsOf(building).length}</b>
+     </button>}
      <UnikLogo className={s.barMark} />
      <div className={s.barEnd}><Lang label={t.lang} /></div>
     </div>
@@ -368,10 +373,6 @@ export default function UnikSite() {
       <div className={s.drawerTabs}>
        <button type="button" className={s.drawerTab} data-avail aria-pressed={showAvail} aria-label={t.availableShow} onClick={() => setShowAvail(v => !v)}>
         <i className={s.availDot} aria-hidden /><span>{t.available}</span><b>{unitsOf(building).filter(hasImages).length}</b>
-       </button>
-       <button type="button" className={s.drawerTab} aria-expanded={listOpen} onClick={() => setListOpen(o => !o)}>
-        {listOpen ? <X size={15} strokeWidth={1.6} aria-hidden /> : <List size={15} strokeWidth={1.6} aria-hidden />}
-        <span>{t.floors}</span><b>{unitsOf(building).length}</b>
        </button>
       </div>
       <AnimatePresence>{listOpen && <motion.div key="list" className={s.drawerBody} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .3, ease: EASE }}>
