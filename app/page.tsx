@@ -10,9 +10,9 @@ const readFrames = (project: string): BuildingFrame[] => {
  return fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : [];
 };
 const everySecond = (frames: BuildingFrame[]) => frames.filter((_, i) => i % 2 === 0).map(f => f.src);
-// The apartment turntable (HaBaron Hirsh apt 28, type E: its web GLB e-r93 in model-viewer, 36 frames 10° apart, RESID-97).
+// The apartment turntable (HaBaron Hirsh apt 28, type E: its web GLB e-r93 in model-viewer, 72 frames 5° apart, RESID-97).
 const readSpin = (): string[] => {
- const manifest = path.join(process.cwd(), 'public/landing/spin-baron-e/spin.json');
+ const manifest = path.join(process.cwd(), 'public/landing/spin-baron-e72/spin.json');
  return fs.existsSync(manifest) ? (JSON.parse(fs.readFileSync(manifest, 'utf8')) as { src: string }[]).map(f => f.src) : [];
 };
 // HaBaron Hirsh 1-3-5's drone turn (every second view of the page's hero, from its opening view), for What you get
