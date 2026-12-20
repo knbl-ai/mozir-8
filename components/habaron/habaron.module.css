@@ -9,12 +9,13 @@
 @font-face { font-family: 'Habaron Sans'; src: url('/fonts/dm-sans-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 .logos { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
 .logo { display: block; height: 36px; width: auto; }
+.logo[alt='Nachman Group'] { height: 27px; }   /* 0.75 × Villar: the NG mark as tall as the Villar wordmark (RESID-45) */
 .footer { align-self: end; padding: 0; margin: 0; }
 .credit { margin: 22px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 .credit strong { font-weight: 600; color: var(--ink); }
 .disclaimer { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); }
 @media (min-width: 761px) { .footer { grid-area: actions; } }
-@media (max-width: 760px) { .logo { height: 28px; } .logos { gap: 16px; } .footer { margin-top: 18px; } }
+@media (max-width: 760px) { .logo { height: 28px; } .logo[alt='Nachman Group'] { height: 21px; } .logos { gap: 16px; } .footer { margin-top: 18px; } }
 
 /* Sales agent not known yet: looks unfilled, does nothing. */
 .pending { opacity: 0.55; filter: grayscale(0.6); cursor: default; user-select: none; }

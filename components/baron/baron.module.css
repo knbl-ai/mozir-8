@@ -92,7 +92,7 @@
 .headerEnd { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px); }
 .logos { display: flex; align-items: center; gap: 28px; }
 .logos img, .footLogos img { height: 36px; width: auto; transition: filter .4s var(--ease); }
-.logos img[alt='Nachman Group'], .footLogos img[alt='Nachman Group'] { height: 22px; }
+.logos img[alt='Nachman Group'], .footLogos img[alt='Nachman Group'] { height: 27px; }   /* Nachman = 0.75 × Villar: the NG mark as tall as the Villar wordmark (client, RESID-45 2026-12-20) */
 .header:not([data-solid]) .logos img, .footLogos img { filter: brightness(0) invert(1); }
 .page[data-view='building'] .header { display: none; }
 
@@ -291,7 +291,7 @@
 .footTop { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(36px, 4vw, 56px); border-bottom: 1px solid rgba(255, 255, 255, .18); }
 .footLogos { display: flex; align-items: center; gap: 36px; }
 .footLogos img { height: 44px; }
-.footLogos img[alt='Nachman Group'] { height: 27px; }
+.footLogos img[alt='Nachman Group'] { height: 33px; }
 .footBody { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: clamp(32px, 4vw, 48px); }
 .credits { grid-column: 1 / span 5; display: grid; gap: 22px; align-content: start; }
 .credits dt { color: rgba(255, 255, 255, .5); margin-bottom: 6px; }
@@ -590,10 +590,10 @@
 .mark { height: 27px; }
 .logos { gap: 36px; }
 .logos img { height: 50px; }
-.logos img[alt='Nachman Group'] { height: 31px; }
+.logos img[alt='Nachman Group'] { height: 38px; }
 .header[data-solid] .mark { height: 21px; }
 .header[data-solid] .logos img { height: 38px; }
-.header[data-solid] .logos img[alt='Nachman Group'] { height: 23px; }
+.header[data-solid] .logos img[alt='Nachman Group'] { height: 29px; }
 /* the one line under the buildings */
 .heroLine { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); margin-bottom: clamp(14px, 2.4vh, 24px); font-size: clamp(22px, 2.5vw, 40px); white-space: nowrap; font-weight: 400; font-stretch: 125%; letter-spacing: -.02em; line-height: 1.1; text-shadow: 0 1px 24px rgba(8, 12, 10, .6); }
 .heroLine i { flex: none; width: clamp(28px, 3.4vw, 56px); height: 2px; background: var(--orange); }
@@ -626,7 +626,7 @@
  .header:not([data-solid]) .wordmark { gap: 22px; }
  .header:not([data-solid]) .logos { gap: 40px; }
  .header:not([data-solid]) .logos img { height: 52px; }
- .header:not([data-solid]) .logos img[alt='Nachman Group'] { height: 32px; }
+ .header:not([data-solid]) .logos img[alt='Nachman Group'] { height: 39px; }
  .header:not([data-solid]) .lang button { font-size: 14px; }
  .header:not([data-solid]) .lang button:lang(he) { font-size: 16px; }
  .hero::before { height: 30%; background: linear-gradient(to bottom, rgba(8, 12, 10, .78), rgba(8, 12, 10, .42) 45%, rgba(8, 12, 10, 0)); }
