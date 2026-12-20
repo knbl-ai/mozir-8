@@ -69,7 +69,7 @@ export type HomeMedia = {
  stills: Still[]; source?: L; plan?: string; area?: number; outdoorArea?: number; outdoor?: L;
  film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string;
 };
-const PLANS = `${BASE}/media/plans`;
+const PLANS = `${BASE}/media/plans/f1`;   // f1: the developer's sales sheets with the furniture drawn (source/Clean plans with furniture, 2026-12-20)
 const A_W1 = `${BASE}/media/a/w1`, B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
 const balcony: L = { en: 'Balcony', he: 'מרפסת שמש' };
 const terrace: L = { en: 'Roof terrace', he: 'מרפסת גג' };

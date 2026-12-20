@@ -34,7 +34,7 @@ ok(await page.evaluate(() => !!document.querySelector('polygon[data-pinned]')), 
 await page.getByRole('button', { name: /Homes by floor/ }).click();
 // plan tab + lightbox
 await page.getByRole('tab', { name: /Floor plan/ }).click(); await page.waitForTimeout(500);
-ok(await page.locator('aside img[src*="/media/plans/B"]').count() > 0, 'plan tab shows the type B plan');
+ok(await page.locator('aside img[src*="/media/plans/f1/B"]').count() > 0, 'plan tab shows the type B plan');
 await page.getByRole('tab', { name: /Images/ }).click();
 // the grip: pull toward the tower opens the home full screen; back returns
 const g = await page.locator('button[title="Step inside"]').first().boundingBox();

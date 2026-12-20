@@ -472,7 +472,6 @@ const TowerStage = forwardRef<StageApi, { b: Tower; t: UnikText; T: (l: L) => st
    {!engine.firstReady && <img className={s.poster} src={`${R.dir}/000.webp`} alt="" draggable={false} />}
    <canvas ref={engine.canvasRef} className={s.canvas} role="img" aria-label={t.stage} />
    {frame && !engine.failed && <svg viewBox={`0 0 ${RW} ${RH}`} className={s.spots} data-moving={engine.moving || undefined} aria-hidden>
-    <defs><pattern id="unik-spot" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="2.2" height="6" /></pattern></defs>
     {(() => {   // the chosen home stands out: the rest of the tower is dimmed a little (one group, so overlaps don't add up)
      if (showAvail || !pinnedUnit || !frame.spots.some(x => x.id === pinnedUnit.slot)) return null;
      return <g className={s.dim}>{frame.spots.filter(x => x.id !== pinnedUnit.slot).map(x => <polygon key={x.id} points={x.points} />)}</g>;
