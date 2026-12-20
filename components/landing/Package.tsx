@@ -80,7 +80,7 @@ export default function Package({ t, spinFrames, buildingFrames }: { t: LandingC
    </Card>
    <Card id="site" item={it.site} Icon={SiteIcon} tall>{a => <Phone active={a} />}</Card>
    <Card id="model" item={it.model} Icon={ModelIcon}>
-    {a => <><BuildingPreview frames={spinFrames} active={a} fit="contain" fps={7} zoom={1.45} /><span className={s.mediaNote}>{t.spinNote}</span></>}
+    {a => <><BuildingPreview frames={spinFrames} active={a} fit="contain" fps={12} zoom={1.45} /><span className={s.mediaNote}>{t.spinNote}</span></>}
    </Card>
    <Card id="images" item={it.images} Icon={ImagesIcon}>{a => <Stills active={a} />}</Card>
    {/* HaBaron Hirsh's drone turn, as on its page */}
