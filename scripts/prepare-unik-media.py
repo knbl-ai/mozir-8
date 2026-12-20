@@ -71,9 +71,11 @@ def main():
         top = SRC / f'{apt}/keyframes/generated/top.png'
         if top.exists():
             webp(Image.open(top), OUT / f'media/{apt}/w1/top.webp')
-    # the buildings in pictures: the client's own renders and our dusk study
-    for src, name in (('source/New/Camera 1.png', 'park'), ('source/New/Camera 3.png', 'front'), ('source/New/Camera 2.png', 'evening'),
-                      ('source/New/Drone Day.png', 'aerial'), ('building/hero-v01/dusk.png', 'dusk')):
+    # the buildings in pictures: the client's own renders, and our daytime close-ups (building/hero-v03/review).
+    # No aerial (source/New/Drone Day): the neighbourhood in it is imagined, not the real one.
+    for src, name in (('source/New/Camera 1.png', 'park'), ('source/New/Camera 2.png', 'evening'),
+                      ('building/hero-v03/review/01-garden.png', 'garden-path'), ('building/hero-v03/review/02-portal.png', 'entrance'),
+                      ('building/hero-v03/review/03-balconies.png', 'balconies'), ('building/hero-v03/review/04-pergola.png', 'pergola')):
         im = Image.open(SRC / src).convert('RGB')
         im.thumbnail((2200, 2200), Image.LANCZOS)
         webp(im, OUT / f'stills/{name}.webp')

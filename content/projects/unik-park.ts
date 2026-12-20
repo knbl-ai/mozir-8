@@ -146,13 +146,15 @@ export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
 };
 export const aboutOf = (u: Unit) => ABOUT[u.type] && hasImages(u) ? ABOUT[u.type] : undefined;
 
-// The buildings in pictures: the developer's own renders (source/New) and our dusk study of the model.
+// The buildings in pictures: the developer's renders (source/New) for the whole towers, and our daytime close-ups
+// (review UNIK-day: garden, entrance, balconies, pergola; illustrative, from the client visuals and the 3D model).
+// No aerial: the neighbourhood around the site in the renders is imagined, not the real one.
 export const STILLS: Still[] = [
- { src: `${BASE}/stills/aerial.webp`, label: { en: 'UNIK&PARK in Yehud, with the Tel Aviv skyline behind', he: 'UNIK&PARK ביהוד, וברקע קו הרקיע של תל אביב' } },
+ { src: `${BASE}/stills/garden-path.webp`, label: { en: 'The garden path to the entrance', he: 'השביל בגינה אל הכניסה' } },
  { src: `${BASE}/stills/park.webp`, label: { en: 'The towers from the park', he: 'הבניינים במבט מהפארק' } },
- { src: `${BASE}/stills/front.webp`, label: { en: 'The two towers and the garden between them', he: 'שני הבניינים והגינה שביניהם' } },
+ { src: `${BASE}/stills/balconies.webp`, label: { en: 'A balcony for every home', he: 'מרפסת לכל דירה' } },
+ { src: `${BASE}/stills/entrance.webp`, label: { en: 'The double-height entrance', he: 'הכניסה בגובה כפול' } },
  { src: `${BASE}/stills/evening.webp`, label: { en: 'The towers in the evening', he: 'הבניינים בשעת ערב' } },
- { src: `${BASE}/stills/dusk.webp`, label: { en: 'A garden path at dusk', he: 'שביל בגינה עם רדת הערב' } },
 ];
 
 export const ARTICLE = {

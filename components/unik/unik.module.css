@@ -98,13 +98,13 @@
 .heroPic, .heroPic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .heroPic img { object-fit: cover; object-position: center; user-select: none; -webkit-user-select: none; }
 .heroSvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.heroDim { fill: #10160f; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease); }
-.heroDim[data-on] { opacity: .3; }
-.heroLines { opacity: 0; pointer-events: none; mix-blend-mode: soft-light; transition: opacity .45s var(--ease); }
-.heroLines[data-on] { opacity: .9; }
-.heroHit { fill: transparent; stroke: #fff; stroke-width: 2; stroke-opacity: 0; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; outline: none; transition: stroke-opacity .35s var(--ease); }
-.heroHit[data-on] { stroke-opacity: .95; }
-.heroHit:focus-visible { stroke: #fff; stroke-opacity: 1; stroke-width: 3; }
+.heroDim { fill: #0d140f; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease); }   /* the picture minus the lit tower */
+.heroDim[data-on] { opacity: .32; }
+/* the lit tower: soft yellow light laid over its facade (soft-light: the stone, timber and windows keep their own colours) */
+.heroTint { fill: #F6D77A; opacity: 0; pointer-events: none; mix-blend-mode: soft-light; transition: opacity .45s var(--ease); }
+.heroTint[data-on] { opacity: .75; }
+.heroHit { fill: transparent; stroke: none; cursor: pointer; outline: none; }
+.heroHit:focus-visible { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none; z-index: 1; background: linear-gradient(to top, rgba(9, 16, 11, .9), rgba(9, 16, 11, .62) 40%, rgba(9, 16, 11, 0)); }
 /* the tags: the tower's name over its roof, on a fine leader */
 .tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; direction: ltr; transition: opacity .3s var(--ease); }

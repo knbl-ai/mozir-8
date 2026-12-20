@@ -26,7 +26,7 @@ import { unikText, type UnikText } from './strings';
 import s from './unik.module.css';
 
 type MapData = { w: number; h: number; major: string; minor: string; green: string; site: [number, number] };
-type HeroShape = { width: number; height: number; towers: Record<string, { points: string; anchor: [number, number] }> };
+type HeroShape = { width: number; height: number; towers: Record<string, { points: string; anchor: [number, number]; outline?: string }> };
 type HeroData = { desktop: HeroShape; mobile: HeroShape };
 type RingFrame = { src: string; angle: number; box: number[]; spots: { id: string; points: string }[] };
 type RingData = { count: number; width: number; height: number; frames: RingFrame[] };
@@ -250,17 +250,17 @@ export default function UnikSite() {
    <section id="top" ref={heroSec} className={s.hero} aria-label={T(PROJECT.title)} onPointerEnter={e => { if (e.pointerType === 'mouse') setInside(true); }} onPointerLeave={() => { setInside(false); setHoverB(null); }}>
     <picture className={s.heroPic}>
      <source media="(max-width: 760px)" srcSet={HERO.mobile} />
-     <img src={HERO.desktop} alt={T(STILLS[0].label)} draggable={false} fetchPriority="high" />
+     <img src={HERO.desktop} alt={T(PROJECT.title)} draggable={false} fetchPriority="high" />
     </picture>
     {hero && <svg ref={heroSvg} style={{ direction: 'ltr' }} className={s.heroSvg} viewBox={`0 0 ${hero.width} ${hero.height}`} preserveAspectRatio="xMidYMid slice" role="group" aria-label={t.choose}>
-     <defs><pattern id="unik-engrave" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="1.6" height="7" fill="#fff" /></pattern></defs>
-     {/* pointing at a tower: the rest of the picture dims a little (the frame minus the tower), the tower takes fine white lines, as the wordmark's letters */}
-     {TOWERS.map(n => { const h = hero.towers[n]; return h ? <path key={n} className={s.heroDim} d={`M0 0H${hero.width}V${hero.height}H0Z${pathOf(h.points)}`} fillRule="evenodd" data-on={lit === n || undefined} aria-hidden /> : null; })}
+     {/* pointing at a tower (as on the BARON page): the rest of the picture dims a little and the tower takes a colour, both cut to its
+         visible outline (hero.json 'outline': the trees in front stay as they are); the hit area is the rougher traced outline */}
+     {TOWERS.map(n => { const h = hero.towers[n]; return h ? <path key={n} className={s.heroDim} d={`M0 0H${hero.width}V${hero.height}H0Z${h.outline ?? pathOf(h.points)}`} fillRule="evenodd" data-on={lit === n || undefined} aria-hidden /> : null; })}
      {TOWERS.map(n => {
       const h = hero.towers[n]; if (!h) return null;
       const b = bInfo(n);
       return <g key={n}>
-       <path className={s.heroLines} d={pathOf(h.points)} fill="url(#unik-engrave)" data-on={lit === n || undefined} aria-hidden />
+       <path className={s.heroTint} d={h.outline ?? pathOf(h.points)} fillRule="evenodd" data-on={lit === n || undefined} aria-hidden />
        <path className={s.heroHit} d={pathOf(h.points)} data-on={lit === n || undefined} tabIndex={0} role="button" aria-label={`${T(b.name)}, ${t.homes(unitsOf(n).length)}`}
         onPointerEnter={e => { if (e.pointerType === 'mouse') setHoverB(n); }} onPointerLeave={() => setHoverB(null)} onClick={() => open(n)}
         onFocus={() => setHoverB(n)} onBlur={() => setHoverB(null)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); } }} />
