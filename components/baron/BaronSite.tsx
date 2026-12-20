@@ -15,6 +15,7 @@ import SegmentedControl from '@/components/building/SegmentedControl';
 import { explorerText } from '@/components/building/strings';
 import es from '@/components/building/explorer.module.css';
 import BaronLogo from './BaronLogo';
+import ScrollStills from './ScrollStills';
 import { LANGUAGES, LANG_PARAM, setLang, useLang, usePageLangs } from '@/lib/i18n';
 import { useFrameSequence } from '@/components/building/useFrameSequence';
 import { film } from '@/components/landing/media';
@@ -344,7 +345,6 @@ export default function BaronSite() {
  const moveBadge = (x: number, y: number) => { const el = badge.current, r = heroSec.current?.getBoundingClientRect(); if (el && r) { el.style.left = `${x - r.left}px`; el.style.top = `${y - r.top}px`; } };
  const [map, setMap] = useState<MapData | null>(null);
  useEffect(() => { fetch(PROJECT.map).then(r => r.json()).then(setMap).catch(() => {}); }, []);
- const wipe = { initial: { clipPath: 'inset(10% 6% 10% 6%)', opacity: 0 }, whileInView: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }, viewport: { once: true, margin: '-80px' }, transition: { duration: 1.3, ease: EASE } } as const;
  const reveal1 = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-70px' }, transition: { duration: .9, ease: EASE } } as const;
 
  return <MotionConfig reducedMotion="user">
@@ -462,16 +462,10 @@ export default function BaronSite() {
     <dl className={s.figures}>
      {ARTICLE.figures.map((f, i) => <motion.div key={f.k.en} className={s.figure} {...reveal1} transition={{ ...reveal1.transition, delay: i * .07 }}><dt>{T(f.k)}</dt><dd className={s.num}>{f.v}</dd></motion.div>)}
     </dl>
-    <div className={s.blocks}>
-     {ARTICLE.blocks.map((b, i) => <article key={b.title.en} className={s.block} data-flip={i % 2 ? '' : undefined}>
-      <figure className={s.blockImg}>
-       <motion.div {...wipe}><img src={STILLS[b.img].src} alt={T(STILLS[b.img].label)} loading="lazy" /></motion.div>
-             </figure>
-      <motion.div className={s.blockText} {...reveal1}><h3>{T(b.title)}</h3><p>{T(b.body)}</p></motion.div>
-     </article>)}
-    </div>
-    <p className={s.note}>{t.modelNote}</p>
    </section>
+   <div className={s.ssGap} />
+   <ScrollStills label={T(ARTICLE.title)} stills={ARTICLE.blocks.map(b => ({ src: STILLS[b.img].src, alt: T(STILLS[b.img].label), title: T(b.title), body: T(b.body) }))} />
+   <div className={s.wrap}><p className={s.note}>{t.modelNote}</p></div>
 
    {/* ---------------- the place */}
    <section className={`${s.wrap} ${s.section}`}>

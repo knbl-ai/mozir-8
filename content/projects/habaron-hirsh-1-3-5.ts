@@ -250,7 +250,8 @@ export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.l
 // 3-34 is a type E on the chart but shows the merged 33+34 home, so it is not offered either.
 // 3-28 is not a type E either (client, RESID-45 2026-12-20): 3-28 and 3-34 form one joined home, so it is not on the building.
 export const OFFERED_FAMILIES = new Set(['E']);
-export const NOT_OFFERED = new Set(['3-28']);
+// Building 5 type E (client, RESID-99 2026-12-20): only apartments 33 and 39 are offered; 2 and 27 are not.
+export const NOT_OFFERED = new Set(['3-28', '5-2', '5-27']);
 export const offered = (u: Unit) => hasVisuals(u) && !UNIT_MEDIA[u.id] && !NOT_OFFERED.has(u.id) && OFFERED_FAMILIES.has(family(u.type));
 
 // The buildings in photographs: AI stills made on our 3D model of the architects' drawings (GPT Image from clay guides,
