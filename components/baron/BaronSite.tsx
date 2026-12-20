@@ -61,7 +61,7 @@ const readParams = () => {
 const lockPage = (on: boolean) => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
 const nextFrame = () => new Promise<void>(r => requestAnimationFrame(() => r()));
 // The home a building opens on: the apartment that was produced in it, else its first home with a film, else with images.
-const FEATURED: Record<number, string> = { 1: '1-28', 3: '3-28', 5: '5-27' };   // the type E home of each building, with its film (admin 2026-12-17: only E is offered)
+const FEATURED: Record<number, string> = { 1: '1-28', 3: '3-40', 5: '5-27' };   // the type E home of each building, with its film (admin 2026-12-17: only E is offered; 3-28 is not E, client 12-20)
 const featured = (b: BuildingNo): Unit => {
  const us = unitsOf(b);
  return unitById(FEATURED[b]) ?? us.find(offered) ?? us[0];

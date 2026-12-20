@@ -248,8 +248,10 @@ export const hasVisuals = (u: Unit) => { const m = mediaOf(u); return m.stills.l
 // What the buildings offer for now (admin 2026-12-17): only the type E homes can be picked on a building, in its floor
 // list and on the key plan. Every other produced home keeps its page and opens by its direct link (?b=…&u=…&in=1).
 // 3-34 is a type E on the chart but shows the merged 33+34 home, so it is not offered either.
+// 3-28 is not a type E either (client, RESID-45 2026-12-20): 3-28 and 3-34 form one joined home, so it is not on the building.
 export const OFFERED_FAMILIES = new Set(['E']);
-export const offered = (u: Unit) => hasVisuals(u) && !UNIT_MEDIA[u.id] && OFFERED_FAMILIES.has(family(u.type));
+export const NOT_OFFERED = new Set(['3-28']);
+export const offered = (u: Unit) => hasVisuals(u) && !UNIT_MEDIA[u.id] && !NOT_OFFERED.has(u.id) && OFFERED_FAMILIES.has(family(u.type));
 
 // The buildings in photographs: AI stills made on our 3D model of the architects' drawings (GPT Image from clay guides,
 // building/stills on the box), the first one wide. The article below gives each one its title and sentence.
