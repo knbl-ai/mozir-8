@@ -282,7 +282,8 @@
 .spots { position: absolute; inset: 0; width: 100%; height: 100%; }
 .spot { fill: var(--green); fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 1; cursor: pointer; transition: fill-opacity .2s var(--ease), stroke-opacity .2s var(--ease); }
 .stage:hover .spot { stroke-opacity: .35; }
-.spot[data-on] { fill-opacity: .42; stroke-opacity: 1; stroke-width: 1.5; }
+/* a home under the pointer: a mild, light yellow (the chosen one is the intense amber below) */
+.spot[data-on] { fill: #FFE08A; fill-opacity: .55; stroke-opacity: 1; stroke-width: 1.5; }
 /* the chosen home: one solid, warm amber over its facade with a white outline; the rest of the tower dimmed (.dim) */
 .spot[data-pinned] { fill: #F5A623; fill-opacity: .72; stroke: #fff; stroke-opacity: 1; stroke-width: 2; }
 /* 'With images' on: those homes in green */
