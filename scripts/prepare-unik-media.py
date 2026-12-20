@@ -72,6 +72,11 @@ def main():
             im = trim(Image.open(Path(tmp) / f'{key}.png'))
             im.thumbnail((2600, 2600), Image.LANCZOS)
             webp(im, OUT / f'media/plans/{key}.webp', q=88)
+    # the same sheets with the furniture drawn (what the page shows since 2026-12-20; rendered at 300 dpi on the box)
+    for key, name in PLANS.items():
+        im = trim(Image.open(SRC / f'source/Clean plans with furniture/APT {name}.png'))
+        im.thumbnail((2600, 2600), Image.LANCZOS)
+        webp(im, OUT / f'media/plans/f1/{key}.webp', q=88)
     # apartment stills (work in progress on the box: the current generated views)
     for key, items in STILLS.items():
         apt, site = key.rstrip('+'), SITE_DIR.get(key, key)
