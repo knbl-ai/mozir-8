@@ -21,7 +21,16 @@ STILLS = {
           'k-bed3:06-bedroom-b', 'k-safe:07-safe-room', 'k-art:08-art', 'k-master:09-main-bedroom'],
     'b': ['g-entry:01-entry', 'g-living:02-living', 'v-living-s2:03-living-b', 'g-kitchen:04-kitchen', 'v-loggia:05-loggia', 'g-hall:06-hall',
           'v-bed2:07-bedroom', 'v-bed3:08-bedroom-b', 'v-safe:09-safe-room', 'v-bath:10-bathroom', 'g-master:11-main-bedroom', 'v-master:12-main-bedroom-b'],
+    # added 2026-12-20 (A's balcony, then D, MP1, MP2 and PH1 of tower 8A): the views on the box that day
+    'a+': ['k-loggia:10-balcony'],
+    'd': ['g-entry:01-living', 'g-kitchen:02-kitchen', 'g-living:03-lounge', 'v-loggia:04-balcony', 'v-bed2:05-bedroom', 'v-bed4:06-bedroom-b',
+          'v-safe:07-safe-room', 'v-bath1:08-bathroom', 'v-master:09-main-bedroom', 'g-master:10-main-bedroom-b'],
+    'mp1-8a': ['g-living:01-living', 'v-kitchen:02-kitchen', 'v-terrace:03-terrace', 'v-master:04-main-bedroom', 'v-bed2:05-bedroom',
+               'v-safe:06-safe-room', 'v-bath:07-bathroom'],
+    'mp2-8a': ['k-entry:01-living', 'k-living-w:02-living-b', 'k-loggia:03-terrace', 'k-bed1:04-main-bedroom', 'k-bed2:05-bedroom', 'k-safe:06-safe-room'],
+    'ph1-8a': ['g-kitchen:01-kitchen', 'k-master:02-main-bedroom', 'k-bed2:03-bedroom', 'k-bed3:04-bedroom-b', 'k-safe:05-safe-room'],
 }
+SITE_DIR = {'a+': 'a', 'mp1-8a': 'mp1', 'mp2-8a': 'mp2'}   # box folder -> site folder (default: the same name)
 PLANS = {'A': 'A TYP', 'A00': 'A 00', 'A01': 'A 01', 'B': 'B TYP', 'B00': 'B 00', 'C': 'C', 'D': 'D', 'E': 'E', 'F': 'F', 'G8A': 'G 8A', 'G8B': 'G 8B',
          'MP1': 'MP1', 'MP2': 'MP2', 'PH1-8A': 'PH1 8A', 'PH1-8B': 'PH1 8B', 'PH2': 'PH2'}
 
@@ -64,13 +73,14 @@ def main():
             im.thumbnail((2600, 2600), Image.LANCZOS)
             webp(im, OUT / f'media/plans/{key}.webp', q=88)
     # apartment stills (work in progress on the box: the current generated views)
-    for apt, items in STILLS.items():
+    for key, items in STILLS.items():
+        apt, site = key.rstrip('+'), SITE_DIR.get(key, key)
         for item in items:
             src, name = item.split(':')
-            webp(Image.open(SRC / f'{apt}/keyframes/generated/{src}.png'), OUT / f'media/{apt}/w1/{name}.webp', (2048, 1152))
+            webp(Image.open(SRC / f'{apt}/keyframes/generated/{src}.png'), OUT / f'media/{site}/w1/{name}.webp', (2048, 1152))
         top = SRC / f'{apt}/keyframes/generated/top.png'
-        if top.exists():
-            webp(Image.open(top), OUT / f'media/{apt}/w1/top.webp')
+        if top.exists() and not key.endswith('+'):
+            webp(Image.open(top), OUT / f'media/{site}/w1/top.webp')
     # the buildings in pictures: the client's own renders, and our daytime close-ups (building/hero-v03/review).
     # No aerial (source/New/Drone Day): the neighbourhood in it is imagined, not the real one.
     for src, name in (('source/New/Camera 1.png', 'park'), ('source/New/Camera 2.png', 'evening'),
