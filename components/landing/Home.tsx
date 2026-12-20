@@ -64,7 +64,7 @@ const SOCIALS = [
  { name: 'YouTube', href: 'https://www.youtube.com/@ResidenceTech-p4t', icon: <svg {...ICON}><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800ZM9.600 15.500v-7l6 3.500-6 3.500Z"/></svg> },
 ];
 
-export default function Home({ buildingFrames, penthouseFrames, heritageFrames, spinFrames, tower }: { buildingFrames: string[]; penthouseFrames: string[]; heritageFrames: string[]; spinFrames: string[]; tower: { frames: string[]; skies: string[] } }) {
+export default function Home({ buildingFrames, penthouseFrames, heritageFrames, spinFrames, tower, baronTurn }: { buildingFrames: string[]; penthouseFrames: string[]; heritageFrames: string[]; spinFrames: string[]; tower: { frames: string[]; skies: string[] }; baronTurn: string[] }) {
  const lang = useLang();
  const t = copy[lang];
  const filmLang = lang === 'he' ? 'he' : 'en';
@@ -111,7 +111,7 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
    </section>
 
    <Process t={t.process} />
-   <Package t={t.package} spinFrames={spinFrames} buildingFrames={tower.frames} />   {/* the building card: Rua da Lapa's 360-view orbit */}
+   <Package t={t.package} spinFrames={spinFrames} buildingFrames={baronTurn} />   {/* the building card: HaBaron Hirsh's drone turn */}
    <FilmsSection />
    <StylesSection />
    <TrialForm t={t.form} lang={filmLang} />

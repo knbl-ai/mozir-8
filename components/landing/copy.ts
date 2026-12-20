@@ -53,9 +53,9 @@ export type LandingCopy = {
 const en: LandingCopy = {
  nav: { how: 'How it works', package: 'What you get', projects: 'Projects', trial: 'Let’s talk' },
  hero: {
-  lead: 'Turn floor plans',
-  to: 'into a complete',
-  words: ['sales package.'],
+  lead: 'Creative. Technology.',
+  to: '',
+  words: ['Professional know\u2011how.'],
   lede: 'Everything you need to market your project – unit walkthroughs, 3D visuals, social-ready assets and a project marketing film.',
   cta: 'Get started',
   watch: 'Watch the film',
@@ -75,15 +75,15 @@ const en: LandingCopy = {
  package: {
   title: 'What you get',
   lede: '',
-  example: 'Shown with N°8 KLEE, apartment 2, Tel Aviv, and Alma Bay: made from the plans above.',
+  example: 'Shown with HaBaron Hirsh 1-3-5, Tel Aviv: apartment 28 (type E), and the three buildings in drone photos of the site.',
   items: {
    film: { title: 'Walkthrough film', body: 'A cinematic tour of the home, with natural sound.' },
    model: { title: '3D floor plan', body: 'A furnished model buyers turn and zoom.' },
    images: { title: 'Photoreal images', body: 'Every room, plus a view from above.' },
-   building: { title: 'Building and availability', body: 'Turn the building, see what’s still for sale.' },
+   building: { title: 'The building in 360°', body: 'Turn the whole project, placed in real drone photos of the site.' },
    site: { title: 'Sales page', body: 'Film, plan, images and 3D on one link, on any phone.' },
    languages: { title: 'Every language you sell in', body: 'English, Hebrew, Portuguese and more.' },
-   brand: { title: 'Project brand film', body: 'The whole development in 27 seconds: arrival, homes, gardens, amenities and a closing card.' },
+   brand: { title: 'Project brand film', body: 'A cinematic film of your whole project: arrival, homes, views and amenities, ready for the launch and your ads.' },
   },
   spinNote: '360°',
   forSale: 'For sale', sold: 'Sold',
@@ -194,9 +194,9 @@ const en: LandingCopy = {
 const he: LandingCopy = {
  nav: { how: 'איך זה עובד', package: 'מה מקבלים', projects: 'פרויקטים', trial: 'בואו נדבר' },
  hero: {
-  lead: 'הופכים את תוכניות הקומה שלכם',
+  lead: 'קריאייטיב. טכנולוגיה.',
   to: '',
-  words: ['לחבילת מכירה מלאה'],
+  words: ['ידע מקצועי.'],
   ledeLead: ['תנו למתעניינים ', 'להרגיש', ' את העתיד במקום סתם לדמיין אותו:'],
   lede: 'אתר פרויקט עם סיורי דירות בווידאו, הדמיות 3D מעוצבות, חומרים לסושיאל וסרט שיווקי ממותג שמחבר הכל.',
   cta: 'בואו נתחיל',
@@ -217,15 +217,15 @@ const he: LandingCopy = {
  package: {
   title: 'טעימה מהתוצרים שתקבלו באתר הפרויקט',
   lede: '',
-  example: 'בדוגמה: N°8 KLEE, דירה 2, תל אביב, ו־Alma Bay — מהתוכניות שלמעלה.',
+  example: 'בדוגמה: הברון הירש 1-3-5, תל אביב — דירה 28 (טיפוס E), ושלושת הבניינים בצילומי רחפן של המגרש.',
   items: {
    film: { title: 'סרטון סיור בדירה', body: 'כולל סאונד ומראה מקום של היכן נמצאים בדירה בכל רגע.' },
    model: { title: 'תוכנית בתלת־\u2060מימד', body: 'מודל 3D שהרוכש יכול לסובב ולהגדיל כדי לקבל המחשה מדוייקת של החלל' },
    images: { title: 'הדמיות פוטוריאליסטיות', body: 'כל חדר מקבל תמונה שתעזור לרוכש לדמיין את הבית הבא שלו.' },
-   building: { title: 'הבניין והזמינות', body: 'מסובבים את הבניין ורואים אילו דירות עוד זמינות לרכישה.' },
+   building: { title: 'הבניין ב־360°', body: 'מסובבים את כל הפרויקט, בתוך צילומי רחפן אמיתיים של המגרש.' },
    site: { title: 'עמוד מכירה', body: 'סרטון, תוכנית, הדמיות ותלת־\u2060מימד בקישור אחד, בכל טלפון.' },
    languages: { title: 'בכל שפה שמוכרים בה', body: 'עברית, אנגלית, פורטוגזית ועוד.' },
-   brand: { title: 'סרט ממותג לכל הפרויקט', body: 'כל הפרויקט ב־27 שניות: הגעה, דירות, גינות, שירותים וסגיר מכירתי.' },
+   brand: { title: 'סרט ממותג לכל הפרויקט', body: 'סרט קולנועי לכל הפרויקט: הגעה, דירות, נופים ושירותים, מוכן להשקה ולמודעות.' },
   },
   spinNote: '360°',
   forSale: 'למכירה', sold: 'נמכר',

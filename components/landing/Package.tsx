@@ -4,12 +4,12 @@ import BuildingPreview from './BuildingPreview';
 import FilmPreview from './FilmPreview';
 import { FilmIcon, ImagesIcon, BuildingIcon, ModelIcon, SiteIcon } from './icons';
 import type { DeliverableKey, LandingCopy } from './copy';
-import { useLang } from '@/lib/i18n';
-import { film } from './media';
+import { film, landingFilm } from './media';
 import s from './landing.module.css';
 
-const STILLS = ['/projects/klee-8/media/apt-2/v-living.webp', '/projects/klee-8/media/apt-2/v-master.webp', '/projects/klee-8/media/apt-2/v-balcony.webp', '/projects/klee-8/media/apt-2/top.webp'];
-const TABS = [0, 1, 2, 3].map(i => `/landing/phone/apt2-tab-${i}.webp`);   // the KLEE apt 2 page on a phone: film, plan, images, 3D
+// HaBaron Hirsh 1-3-5, apartment 28 (type E), Tel Aviv (RESID-97): its stills, its page on a phone and its film.
+const STILLS = ['02-balcony', '03b-kitchen', '07-bedroom', '01-entry'].map(n => `/landing/baron-e/v-${n}.webp`);
+const TABS = [0, 1, 2].map(i => `/landing/phone/baron-e-tab-${i}.webp`);   // the apartment's page on a phone: film, images, floor plan
 
 // A card is "active" while pointed at or focused; on touch screens, while it is mostly on screen.
 function useActive<T extends HTMLElement>() {
@@ -67,7 +67,6 @@ function Phone({ active }: { active: boolean }) {
 
 export default function Package({ t, spinFrames, buildingFrames }: { t: LandingCopy['package']; spinFrames: string[]; buildingFrames: string[] }) {
  const it = t.items;
- const he = useLang() === 'he';
  return <section id="package" className={s.packageSection} aria-labelledby="package-title">
   <div className={s.sectionHead}>
    <div>
@@ -77,20 +76,20 @@ export default function Package({ t, spinFrames, buildingFrames }: { t: LandingC
   </div>
   <div className={s.cards}>
    <Card id="film" item={it.film} Icon={FilmIcon} wide>
-    {a => <FilmPreview poster="/projects/klee-8/media/apt-2/poster.webp" film={film("/projects/klee-8/media/apt-2/film.mp4")} active={a} />}
+    {a => <FilmPreview poster="/landing/baron-e/poster.webp" film={landingFilm('/landing/baron-e/film-preview.mp4')} active={a} />}
    </Card>
    <Card id="site" item={it.site} Icon={SiteIcon} tall>{a => <Phone active={a} />}</Card>
    <Card id="model" item={it.model} Icon={ModelIcon}>
-    {a => <><BuildingPreview frames={spinFrames} active={a} fit="contain" fps={24} zoom={1.15} /><span className={s.mediaNote}>{t.spinNote}</span></>}
+    {a => <><BuildingPreview frames={spinFrames} active={a} fit="contain" fps={7} zoom={1.45} /><span className={s.mediaNote}>{t.spinNote}</span></>}
    </Card>
    <Card id="images" item={it.images} Icon={ImagesIcon}>{a => <Stills active={a} />}</Card>
+   {/* HaBaron Hirsh's drone turn, as on its page */}
    <Card id="building" item={it.building} Icon={BuildingIcon}>
-    {a => <><BuildingPreview frames={buildingFrames} active={a} span={0.84} centre={0.515} zoom={1.12} />   {/* the tower roof to street (rows 58–585 of 625) filling the card */}
-     <span className={s.chips}><span data-status="sale">{t.forSale}</span><span data-status="sold">{t.sold}</span></span></>}
+    {a => <><BuildingPreview frames={buildingFrames} active={a} fps={12} /><span className={s.mediaNote}>{t.spinNote}</span></>}
    </Card>
-   {/* Alma Bay's presentation film, full width under the grid */}
+   {/* the one-minute residence.tech showreel, full width under the grid */}
    <Card id="brand" item={it.brand} Icon={FilmIcon} full>
-    {a => <FilmPreview key={he ? 'he' : 'en'} poster={`/projects/alma-bay/film/poster${he ? '-he' : ''}.webp`} film={film(`/projects/alma-bay/film/presentation-${he ? 'he' : 'en'}-720.mp4`)} active={a} />}
+    {a => <FilmPreview poster="/landing/showreel/poster.webp?v=3" film={film('/showreel/residence-tech-showreel-60s-v5.mp4')} active={a} />}
    </Card>
   </div>
   <p className={s.note}>{t.example}</p>
