@@ -126,7 +126,7 @@ export const MEDIA: Record<string, HomeMedia> = {
    ['Children’s room', 'חדר הילדים', 'Storage along one wall leaves the floor free for play.', 'אחסון לאורך קיר אחד משאיר את הרצפה פנויה למשחק.'],
    ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath, easy for children’s bath time.', 'חדר רחצה משפחתי עם אמבטיה, נוח לשעת הרחצה של הילדים.'],
    ['Parents’ suite', 'סוויטת הורים', 'The parents’ own corner, with a private bathroom and plenty of light.', 'הפינה של ההורים, עם חדר רחצה פרטי והרבה אור.']]) },
- // Type E = building 3, apartment 28 (box e/, RESID-70 design rounds 2026-12-13): the dressed 3D model with design furniture,
+ // Type E = apartment 28 (produced as building 3's; shown as building 1's since 3-28 is not E, RESID-45 12-20) (box e/, RESID-70 design rounds 2026-12-13): the dressed 3D model with design furniture,
  // the client style "Oak & Travertine Calm" (oak doors, travertine TV wall, steel safe-room door, blinds in the glazing),
  // GPT Image 2.6 stills + Nano Banana 3 edits, and the Happy Wan 1080p film (RIFE 48 fps per clip), in walkthrough order.
  // Folder w2 so the cache never serves the w1 walk-test set.
@@ -137,7 +137,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   // the earlier one stays in ${E_DOLLHOUSE}/28.glb
   model: `${BASE}/media/models/e-r93.glb`, modelPoster: `${BASE}/media/models/e-r93-poster.webp`,
   modelOrbit: '122deg 52deg 100%', modelOutdoorOrbit: '97deg 58deg 72%',
-  source: shown('apartment 28', 3), stills: [
+  source: shown('apartment 28', 1), stills: [   // building 1, same plan: 3-28 is not type E (client, RESID-45 2026-12-20)
   still(E_W4, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
   still(E_W4, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
   still(E_W5, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
