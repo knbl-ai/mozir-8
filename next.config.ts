@@ -9,6 +9,8 @@ const MEDIA = { source: '/:dir(projects|media|models|downloads|landing)/:file(.*
 const dev = process.env.NODE_ENV === 'development';
 const config: NextConfig = {
   images: { unoptimized: true },
+  // the office box's own names, so `next dev` there can be opened from the team's machines over Tailscale
+  allowedDevOrigins: ['knbl-office', '100.126.132.9'],
   ...(dev ? { rewrites: async () => ({ beforeFiles: [], afterFiles: [], fallback: [MEDIA] }) } : {}),
 };
 export default config;

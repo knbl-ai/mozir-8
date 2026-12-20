@@ -10,9 +10,14 @@ const readFrames = (project: string): BuildingFrame[] => {
  return fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')) : [];
 };
 const everySecond = (frames: BuildingFrame[]) => frames.filter((_, i) => i % 2 === 0).map(f => f.src);
-// The apartment turntable (KLEE apt 2, the baked HQ dollhouse: pipeline/hq/blender/turntable_web.py): 72 frames, 5° apart.
+// The apartment turntable (HaBaron Hirsh apt 28, type E: its web GLB e-r93 in model-viewer, 36 frames 10° apart, RESID-97).
 const readSpin = (): string[] => {
- const manifest = path.join(process.cwd(), 'public/landing/spin-apt2/spin.json');
+ const manifest = path.join(process.cwd(), 'public/landing/spin-baron-e/spin.json');
+ return fs.existsSync(manifest) ? (JSON.parse(fs.readFileSync(manifest, 'utf8')) as { src: string }[]).map(f => f.src) : [];
+};
+// HaBaron Hirsh 1-3-5's drone turn (every second view of the page's hero, from its opening view), for What you get
+const readBaronTurn = (): string[] => {
+ const manifest = path.join(process.cwd(), 'public/landing/baron-turn/frames.json');
  return fs.existsSync(manifest) ? (JSON.parse(fs.readFileSync(manifest, 'utf8')) as { src: string }[]).map(f => f.src) : [];
 };
 // Rua da Lapa's (Porto) 360-view orbit (one view a degree): every 10th view, with each view's sky colour for the band above the tower
@@ -25,5 +30,5 @@ const readTower = (): { frames: string[]; skies: string[] } => {
 export default function Page() {
  // The display face sets the first screen: fetch it with the HTML, not after the CSS.
  preload('/fonts/archivo-var-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
- return <Home buildingFrames={everySecond(readFrames('building-preview'))} penthouseFrames={everySecond(readFrames('afk-urban-comfort'))} heritageFrames={everySecond(readFrames('borges-15'))} spinFrames={readSpin()} tower={readTower()} />;
+ return <Home buildingFrames={everySecond(readFrames('building-preview'))} penthouseFrames={everySecond(readFrames('afk-urban-comfort'))} heritageFrames={everySecond(readFrames('borges-15'))} spinFrames={readSpin()} tower={readTower()} baronTurn={readBaronTurn()} />;
 }
