@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding, master window to the floor)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -139,13 +139,13 @@ export const MEDIA: Record<string, HomeMedia> = {
   modelOrbit: '122deg 52deg 100%', modelOutdoorOrbit: '97deg 58deg 72%',
   source: shown('apartment 28', 1), stills: [   // building 1, same plan: 3-28 is not type E (client, RESID-45 2026-12-20)
   still(E_W4, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
-  still(E_W4, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
+  still(E_W7, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
   still(E_W5, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
   still(E_W5, '03b-kitchen', ['Kitchen', 'מטבח', 'A calm L-shaped kitchen in warm taupe, with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי רגוע בגוון טאופ חם, עם תנור בילט-אין ומקרר נירוסטה.']),
   still(E_W5, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
   still(E_W3, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
   still(E_W4, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
-  still(E_W2, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
+  still(E_W7, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
  // Type F = building 3, apartment 33 (box apt33, Sandra + admin rounds 2026-12-14..16): the dressed 3D model with design
  // furniture, GPT Image 2.6 stills + Nano Banana 3 edits (street view from the front building, continuous balcony slats),
  // and the Happy Wan 1080p film (RIFE 48 fps per clip, corner map), in walkthrough order. Folder w1 = this production.
