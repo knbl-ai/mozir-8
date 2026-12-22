@@ -284,12 +284,12 @@ export const ARTICLE = {
    body: { en: 'Only two apartments per floor, each with a private storage room and underground parking, for privacy, good looks and everyday comfort.', he: 'שתי דירות בלבד בקומה לצד מחסן פרטי וחניה תת-קרקעית, מעניקים פרטיות, אסתטיקה ונוחות מקסימלית.' } },
   { img: 3, title: { en: 'Luxury you feel in every detail', he: 'יוקרה שמרגישים בכל פרט' },
    body: { en: 'A new standard of living, with careful design, an exceptional level of finish and a rich specification made for everyday life at home.', he: 'סטנדרט חדש של איכות חיים עם עיצוב מוקפד, רמת גימור יוצאת דופן ומפרט עשיר המותאם לחוויית מגורים מושלמת.' } },
+  { img: 7, title: { en: 'Parking under the building', he: 'חניה מתחת לבניין' },
+   body: { en: 'The entrance to the underground car park is beside building 5, and every apartment has its own parking.', he: 'הכניסה לחניון התת-קרקעי נמצאת ליד בניין 5, ולכל דירה מוצמדת חניה.' } },
   { img: 5, title: { en: 'A home for every stage of life', he: 'בית לכל שלב בחיים' },
    body: { en: 'From 2, 3 and 4-room apartments to spacious penthouses on the top floor.', he: 'מדירות 2, 3 ו-4 חדרים ועד דירות פנטהאוז מרווחות בקומה העליונה.' } },
   { img: 6, title: { en: 'A green street front', he: 'חזית ירוקה אל הרחוב' },
    body: { en: 'Lawn, shrubs and trees along building 5, on HaBaron Hirsh Street.', he: 'מדשאה, שיחים ועצים לאורך בניין 5, ברחוב הברון הירש.' } },
-  { img: 7, title: { en: 'Parking under the building', he: 'חניה מתחת לבניין' },
-   body: { en: 'The entrance to the underground car park is beside building 5, and every apartment has its own parking.', he: 'הכניסה לחניון התת-קרקעי נמצאת ליד בניין 5, ולכל דירה מוצמדת חניה.' } },
  ],
 };
 
