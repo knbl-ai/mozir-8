@@ -260,7 +260,7 @@ export const STILLS: Still[] = [
  { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings on HaBaron Hirsh Street', he: 'שלושת הבניינים ברחוב הברון הירש' } },
  { src: `${BASE}/stills/reading_corner-r3.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
  { src: `${BASE}/stills/court.webp`, label: { en: 'Landscaped areas between the buildings', he: 'השטחים המגוננים בין הבניינים' } },
- { src: `${BASE}/stills/street_ends-r2.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
+ { src: `${BASE}/stills/street_ends-r3.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
  { src: `${BASE}/stills/balconies-r3.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
  { src: `${BASE}/stills/corner_high.webp`, label: { en: 'The corner of HaBaron Hirsh and Reading streets, from above', he: 'פינת הרחובות הברון הירש ורדינג, במבט מלמעלה' } },
  { src: `${BASE}/stills/street_b5.webp`, label: { en: 'Building 5 on HaBaron Hirsh Street', he: 'בניין 5 ברחוב הברון הירש' } },
