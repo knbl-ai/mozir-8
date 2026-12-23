@@ -282,8 +282,11 @@ export const STILLS: Still[] = [
  { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings on HaBaron Hirsh Street', he: 'שלושת הבניינים ברחוב הברון הירש' } },
  { src: `${BASE}/stills/reading_corner-r3.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
  { src: `${BASE}/stills/court.webp`, label: { en: 'Landscaped areas between the buildings', he: 'השטחים המגוננים בין הבניינים' } },
- { src: `${BASE}/stills/street_ends.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
+ { src: `${BASE}/stills/street_ends-r3.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
  { src: `${BASE}/stills/balconies-r3.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
+ { src: `${BASE}/stills/corner_high.webp`, label: { en: 'The corner of HaBaron Hirsh and Reading streets, from above', he: 'פינת הרחובות הברון הירש ורדינג, במבט מלמעלה' } },
+ { src: `${BASE}/stills/street_b5.webp`, label: { en: 'Building 5 on HaBaron Hirsh Street', he: 'בניין 5 ברחוב הברון הירש' } },
+ { src: `${BASE}/stills/entrance-r2.webp`, label: { en: 'The car-park entrance beside building 5', he: 'הכניסה לחניון ליד בניין 5' } },
 ];
 
 // "The buildings": an article, as on the Rua da Lapa page. Figures, then one block per still (title + one sentence).
@@ -303,6 +306,12 @@ export const ARTICLE = {
    body: { en: 'Only two apartments per floor, each with a private storage room and underground parking, for privacy, good looks and everyday comfort.', he: 'שתי דירות בלבד בקומה לצד מחסן פרטי וחניה תת-קרקעית, מעניקים פרטיות, אסתטיקה ונוחות מקסימלית.' } },
   { img: 3, title: { en: 'Luxury you feel in every detail', he: 'יוקרה שמרגישים בכל פרט' },
    body: { en: 'A new standard of living, with careful design, an exceptional level of finish and a rich specification made for everyday life at home.', he: 'סטנדרט חדש של איכות חיים עם עיצוב מוקפד, רמת גימור יוצאת דופן ומפרט עשיר המותאם לחוויית מגורים מושלמת.' } },
+  { img: 7, title: { en: 'Parking under the building', he: 'חניה מתחת לבניין' },
+   body: { en: 'The entrance to the underground car park is beside building 5, and every apartment has its own parking.', he: 'הכניסה לחניון התת-קרקעי נמצאת ליד בניין 5, ולכל דירה מוצמדת חניה.' } },
+  { img: 5, title: { en: 'A home for every stage of life', he: 'בית לכל שלב בחיים' },
+   body: { en: 'From 2, 3 and 4-room apartments to spacious penthouses on the top floor.', he: 'מדירות 2, 3 ו-4 חדרים ועד דירות פנטהאוז מרווחות בקומה העליונה.' } },
+  { img: 6, title: { en: 'A green street front', he: 'חזית ירוקה אל הרחוב' },
+   body: { en: 'Lawn, shrubs and trees along building 5, on HaBaron Hirsh Street.', he: 'מדשאה, שיחים ועצים לאורך בניין 5, ברחוב הברון הירש.' } },
  ],
 };
 
