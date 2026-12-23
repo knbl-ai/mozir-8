@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding, master window to the floor)
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, E_W8 = `${BASE}/media/e/w8`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w3`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window), w8 = RESID-98 film (new balcony, en-suite seen from the bedroom, corner map); F: f/w3 = RESID-95 new design 2026-12-22 (f/w2 = the earlier design)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -132,7 +132,7 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Folder w2 so the cache never serves the w1 walk-test set.
  // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
  E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
-  film: { src: `${E_W6}/film-1080p.mp4`, poster: `${E_W6}/film-poster.webp`, res: '1080p' },
+  film: { src: `${E_W8}/film-1080p.mp4`, poster: `${E_W8}/film-poster.webp`, res: '1080p' },
   // RESID-93 (2026-12-17): the baked dollhouse after the client's notes (bathrooms cut, wooden balcony wall and slats, real sofas);
   // the earlier one stays in ${E_DOLLHOUSE}/28.glb
   model: `${BASE}/media/models/e-r93.glb`, modelPoster: `${BASE}/media/models/e-r93-poster.webp`,
@@ -145,7 +145,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(E_W5, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
   still(E_W3, '05-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A cheerful study by the window that also hosts overnight guests.', 'חדר עבודה שמח ליד החלון, שמארח גם אורחים ללילה.']),
   still(E_W4, '06-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A warm stone bathroom with a bath for slow evenings.', 'חדר רחצה חמים באבן, עם אמבטיה לערבים רגועים.']),
-  still(E_W7, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
+  still(E_W2, '07-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with its own bathroom, at the quiet end of the home.', 'חדר שינה שקט עם חדר רחצה צמוד, בקצה השקט של הבית.'])] },
  // Type F = building 3, apartment 33 (box apt33, Sandra + admin rounds 2026-12-14..16): the dressed 3D model with design
  // furniture, GPT Image 2.6 stills + Nano Banana 3 edits (street view from the front building, continuous balcony slats),
  // and the Happy Wan 1080p film (RIFE 48 fps per clip, corner map), in walkthrough order. Folder w1 = this production.
@@ -155,11 +155,11 @@ export const MEDIA: Record<string, HomeMedia> = {
   source: shown('apartment 33', 3), stills: [
   still(F_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the living room opens toward the balcony, with the dining table close by.', 'נכנסים והסלון נפתח אל המרפסת, ושולחן האוכל ממש קרוב.']),
   still(F_W2, '02-balcony', ['Balcony', 'מרפסת', 'A balcony along the whole front, for morning coffee among the treetops.', 'מרפסת לאורך כל החזית, לקפה של בוקר בין צמרות העצים.']),
-  still(F_W2, '04-kitchen', ['Kitchen', 'מטבח', 'A warm oak kitchen beside the dining area, so cooking stays part of family life.', 'מטבח עץ אלון חמים ליד פינת האוכל, כך שהבישול נשאר חלק מחיי המשפחה.']),
+  still(F_W2, '04-kitchen', ['Kitchen', 'מטבח', 'A calm cream kitchen beside the dining area, so cooking stays part of family life.', 'מטבח רגוע בגוון שמנת ליד פינת האוכל, כך שהבישול נשאר חלק מחיי המשפחה.']),
   still(F_W2, '05-living-b', ['Kitchen, dining and living', 'מטבח, פינת אוכל וסלון', 'One open space from the kitchen to the sofa and the balcony.', 'חלל פתוח אחד מהמטבח ועד הספה והמרפסת.']),
-  still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet oak-door corridor leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות אלון מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
+  still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet corridor with white doors leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות לבנות מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
   still(F_W2, '07-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A study by the window that also sleeps a guest.', 'חדר עבודה ליד החלון, שמארח גם אורח ללילה.']),
-  still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and sage-green tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בירוק מרווה.']),
+  still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and soft light tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בהירים ורכים.']),
   still(F_W2, '09-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A soft, quiet bedroom with its own bathroom.', 'חדר שינה רך ושקט עם חדר רחצה צמוד.']),
   still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
