@@ -177,7 +177,7 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
  // Type A = building 3, apartment 30 (floor 4, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23). The images were
  // produced on the same type A plan (box apt11, the project's one approved design): GPT Image 2.6 stills + Nano Banana 3 edits.
- // Areas: the developer's table for type A. No plan drawing yet (the booklet sheet shows the neighbours too).
+ // Areas: the developer's table for type A. The plan is per apartment (UNIT_MEDIA): windows differ by floor.
  A: { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
   source: shown('apartment 30', 3), stills: A_CAPS.map(([n, c]) => still(A_W1, n, c)) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
@@ -221,7 +221,9 @@ const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor
 const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcony, plan: `${PLANS}/A-mirror.webp`,
  source: { en: 'The images show the same plan as apartment 30, building 3, mirrored', he: 'ההדמיות מציגות את אותה תוכנית כמו דירה 30, בניין 3, בתמונת מראה' },
  stills: A_CAPS.map(([n, c]) => still(`${BASE}/media/a-mirror/w1`, n, c)) };
-export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6 };
+// 3-30: type A with its own plan, drawn on the developer's floor-4 sheet (inside as floor 1, some windows moved).
+const A_3_30: HomeMedia = { ...MEDIA.A!, plan: `${PLANS}/A-3-30.webp` };
+export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6, '3-30': A_3_30 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images. The last paragraph is the note on areas and the illustrative furniture.
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
