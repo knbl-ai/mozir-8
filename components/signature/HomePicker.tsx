@@ -28,27 +28,25 @@ export default function HomePicker() {
  const [floor, setFloor] = useState(OPEN), [peek, setPeek] = useState<number | null>(null);   // the chosen floor; the one under the pointer
  const [over, setOver] = useState<RoomId | null>(null);
  const [room, setRoom] = useState<RoomId | null>(null), [dive, setDive] = useState<'off' | 'load' | 'on'>('off'), [landed, setLanded] = useState(false);
- const films = useRef<Partial<Record<RoomId, HTMLVideoElement | null>>>({}), root = useRef<HTMLDivElement>(null), view = useRef<HTMLDivElement>(null), bars = useRef<Partial<Record<RoomId, HTMLElement | null>>>({}), shown = useRef(false), playing = useRef<RoomId | null>(null);
+ const films = useRef<Partial<Record<RoomId, HTMLVideoElement | null>>>({}), root = useRef<HTMLDivElement>(null), view = useRef<HTMLDivElement>(null), bars = useRef<Partial<Record<RoomId, HTMLElement | null>>>({}), hand = useRef(false), playing = useRef<RoomId | null>(null);
  const now = dive === 'off' ? peek ?? floor : floor, open = now === OPEN, cur = ROOMS.find(r => r.id === room), hot = dive === 'off' ? ROOMS.find(r => r.id === over) : undefined;
 
  const surface = () => { playing.current = null; Object.values(films.current).forEach(v => v?.pause()); setDive('off'); setLanded(false); setRoom(null); };
- const pick = (n: number) => { shown.current = true; surface(); setPeek(null); setFloor(n); };
+ const pick = (n: number) => { surface(); setPeek(null); setFloor(n); };
  const enter = (id: RoomId) => {
   const v = films.current[id]; if (!v) return;
-  shown.current = true; Object.values(films.current).forEach(o => { if (o !== v) o?.pause(); });
+  Object.values(films.current).forEach(o => { if (o !== v) o?.pause(); });
   playing.current = id; setFloor(OPEN); setPeek(null); setOver(null); setLanded(false); setRoom(id); setDive('load');
   if (innerWidth <= 860 && view.current) scrollTo({ top: view.current.getBoundingClientRect().top + scrollY - 130, behavior: 'smooth' });
   v.currentTime = 0; v.play().catch(() => { if (playing.current === id) surface(); });
  };
  const warm = (id: RoomId) => { const v = films.current[id]; if (v && v.preload !== 'auto') v.preload = 'auto'; };   // the pointer is on it: fetch it before the press
 
- useEffect(() => {   // seen for the first time, the light runs down the floors and stops on the open home
-  const el = root.current; if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ids: number[] = [], io = new IntersectionObserver(([e]) => {
-   if (!e.isIntersecting) return; io.disconnect();
-   [32, 31, 30, 29, 28, 29, null].forEach((n, i) => ids.push(window.setTimeout(() => { if (!shown.current) setPeek(n); }, 350 + i * 260)));
-  }, { threshold: .55 });
-  io.observe(el); return () => { io.disconnect(); ids.forEach(clearTimeout); };
+ useEffect(() => {   // a floor answers the visitor's own hand only: not a page that scrolls under a resting mouse
+  let x = -1, y = -1, scrolled = -1e9;
+  const move = (e: PointerEvent) => { hand.current = x >= 0 && (e.clientX !== x || e.clientY !== y) && performance.now() - scrolled > 160; x = e.clientX; y = e.clientY; }, scroll = () => { scrolled = performance.now(); hand.current = false; setPeek(null); };
+  addEventListener('pointermove', move, true); addEventListener('scroll', scroll, { passive: true });
+  return () => { removeEventListener('pointermove', move, true); removeEventListener('scroll', scroll); };
  }, []);
  useEffect(() => {   // the playing room: its progress line, and the caption only while the camera is down in the room
   if (dive !== 'on' || !cur) return; const v = films.current[cur.id]; let id = 0;
@@ -56,7 +54,7 @@ export default function HomePicker() {
   id = requestAnimationFrame(tick); return () => cancelAnimationFrame(id);
  }, [dive, cur]);
 
- const floorHover = (n: number) => hover(() => { shown.current = true; setPeek(n); }, () => setPeek(null)), roomHover = (id: RoomId) => hover(() => { setOver(id); warm(id); }, () => setOver(null));
+ const floorHover = (n: number) => ({ onPointerMove: (e: React.PointerEvent) => { if (e.pointerType === 'mouse' && hand.current) setPeek(n); }, onPointerLeave: () => setPeek(null) }), roomHover = (id: RoomId) => hover(() => { setOver(id); warm(id); }, () => setOver(null));
  return <section className={s.pick} ref={root} data-dive={dive === 'off' ? undefined : dive} onKeyDown={e => { if (e.key === 'Escape') surface(); }} aria-label={SELECTOR.title}>
   <header className={s.pickHead}><h3 className={s.h3}>{SELECTOR.title}</h3><p>{SELECTOR.text}</p></header>
 
