@@ -38,7 +38,7 @@ export default function SignatureSite() {
  }, []);
  const go = useCallback((id: 'enquire' | 'creative') => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), []);
 
- return <div className={s.page} ref={page}>
+ return <div className={s.page} ref={page} lang="en" dir="ltr">
   <nav className={s.nav} aria-label="Top">
    <span className={s.navLogo}><Mark /><span className={s.word}>residence<span>.tech</span></span></span>
    <button type="button" className={s.navCta} onClick={() => go('enquire')}>Let’s talk</button>
