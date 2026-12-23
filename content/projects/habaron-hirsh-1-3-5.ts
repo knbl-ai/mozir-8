@@ -102,6 +102,19 @@ export type HomeMedia = {
 const PLANS = `${BASE}/media/plans`;
 const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
+// Type A stills (box apt11): file name + caption, the same for the mirrored home (images flipped, folder a-mirror/w1).
+const A_CAPS: [string, Cap][] = [
+  ['01-living', ['Living and dining', 'סלון ופינת אוכל', 'The living room opens to the balcony through wide sliding doors, with the dining table beside it.', 'הסלון נפתח אל המרפסת דרך דלתות הזזה רחבות, ושולחן האוכל לצידו.']],
+  ['02-living-back', ['Living room', 'סלון', 'A low sofa facing the TV, with the dining area and the kitchen just behind.', 'ספה נמוכה מול הטלוויזיה, ופינת האוכל והמטבח ממש מאחור.']],
+  ['03-balcony', ['Balcony', 'מרפסת', 'A balcony among the treetops, with two woven armchairs for morning coffee.', 'מרפסת בין צמרות העצים, עם שתי כורסאות קלועות לקפה של בוקר.']],
+  ['04-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a tall wardrobe and its own bathroom.', 'חדר שינה רגוע עם ארון גבוה וחדר רחצה צמוד.']],
+  ['05-dining', ['Dining area', 'פינת אוכל', 'A dining table by the tall window, between the living room and the kitchen.', 'שולחן אוכל ליד החלון הגבוה, בין הסלון למטבח.']],
+  ['06-kitchen', ['Kitchen', 'מטבח', 'A light corner kitchen with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי בהיר עם תנור בילט-אין ומקרר נירוסטה.']],
+  ['07-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk along the window.', 'חדר שינה מואר עם שולחן כתיבה לאורך החלון.']],
+  ['08-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room makes a quiet guest room or study.', 'הממ״ד משמש כחדר אורחים שקט או כחדר עבודה.']],
+  ['09-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול מוביל אל החדרים הפרטיים.']],
+  ['10-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath behind a glass screen.', 'חדר רחצה משפחתי עם אמבטיה ומחיצת זכוכית.']],
+  ['11-main-bathroom', ['Main bathroom', 'חדר הרחצה של ההורים', 'The parents’ own bathroom with a glass shower.', 'חדר הרחצה של ההורים עם מקלחון זכוכית.']]];
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
   film: { src: `${BASE}/media/c1/film-480p.mp4`, poster: `${BASE}/media/c1/film-poster.webp` }, model: `${BASE}/media/models/c1-r5.glb`, modelPoster: `${BASE}/media/models/c1-r5-poster.webp`,
@@ -166,18 +179,7 @@ export const MEDIA: Record<string, HomeMedia> = {
  // produced on the same type A plan (box apt11, the project's one approved design): GPT Image 2.6 stills + Nano Banana 3 edits.
  // Areas: the developer's table for type A. No plan drawing yet (the booklet sheet shows the neighbours too).
  A: { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
-  source: shown('apartment 30', 3), stills: [
-  still(A_W1, '01-living', ['Living and dining', 'סלון ופינת אוכל', 'The living room opens to the balcony through wide sliding doors, with the dining table beside it.', 'הסלון נפתח אל המרפסת דרך דלתות הזזה רחבות, ושולחן האוכל לצידו.']),
-  still(A_W1, '02-living-back', ['Living room', 'סלון', 'A low sofa facing the TV, with the dining area and the kitchen just behind.', 'ספה נמוכה מול הטלוויזיה, ופינת האוכל והמטבח ממש מאחור.']),
-  still(A_W1, '03-balcony', ['Balcony', 'מרפסת', 'A balcony among the treetops, with two woven armchairs for morning coffee.', 'מרפסת בין צמרות העצים, עם שתי כורסאות קלועות לקפה של בוקר.']),
-  still(A_W1, '04-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a tall wardrobe and its own bathroom.', 'חדר שינה רגוע עם ארון גבוה וחדר רחצה צמוד.']),
-  still(A_W1, '05-dining', ['Dining area', 'פינת אוכל', 'A dining table by the tall window, between the living room and the kitchen.', 'שולחן אוכל ליד החלון הגבוה, בין הסלון למטבח.']),
-  still(A_W1, '06-kitchen', ['Kitchen', 'מטבח', 'A light corner kitchen with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי בהיר עם תנור בילט-אין ומקרר נירוסטה.']),
-  still(A_W1, '07-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk along the window.', 'חדר שינה מואר עם שולחן כתיבה לאורך החלון.']),
-  still(A_W1, '08-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room makes a quiet guest room or study.', 'הממ״ד משמש כחדר אורחים שקט או כחדר עבודה.']),
-  still(A_W1, '09-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול מוביל אל החדרים הפרטיים.']),
-  still(A_W1, '10-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath behind a glass screen.', 'חדר רחצה משפחתי עם אמבטיה ומחיצת זכוכית.']),
-  still(A_W1, '11-main-bathroom', ['Main bathroom', 'חדר הרחצה של ההורים', 'The parents’ own bathroom with a glass shower.', 'חדר הרחצה של ההורים עם מקלחון זכוכית.'])] },
+  source: shown('apartment 30', 3), stills: A_CAPS.map(([n, c]) => still(A_W1, n, c)) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
   source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
    ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.'],
@@ -214,7 +216,11 @@ const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor
   ['Children’s room', 'חדר ילדים', 'A bright children’s room with a desk for homework.', 'חדר ילדים מואר עם שולחן לשיעורי בית.'],
   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
 // 3-33 shows its own standard type F production (admin 2026-12-16); 3-34 keeps the architect's merge proposal.
-export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34 };
+// 5-6 (building 5, floor 1, A MIRROR, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23): the type A images flipped.
+const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
+ source: { en: 'The images show the same plan as apartment 30, building 3, mirrored', he: 'ההדמיות מציגות את אותה תוכנית כמו דירה 30, בניין 3, בתמונת מראה' },
+ stills: A_CAPS.map(([n, c]) => still(`${BASE}/media/a-mirror/w1`, n, c)) };
+export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images. The last paragraph is the note on areas and the illustrative furniture.
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
@@ -251,7 +257,7 @@ const ABOUT_33_34 = { en: [
   'האדריכל מציע לאחד את דירות 33 ו־34 לבית אחד בן שבעה חדרים. הסלון, פינת האוכל והמטבח יוצרים חלל פתוח אחד ארוך לאורך שתי מרפסות.',
   'באגף אחד סוויטת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד המשמש כחדר עבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
   'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס דירה רגיל. השטחים משוערים, לפי מדידה על הגיליון: כ־145 מ״ר פנים וכ־21 מ״ר מרפסות. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] };
-export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
+export const aboutOf = (u: Unit) => (u.id === '3-34' ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images,
 // except the families listed in FILM_FAMILIES (admin-approved films: E, 2026-12-09; F = apt33, 2026-12-16).
 export const FILMS_READY = false;
