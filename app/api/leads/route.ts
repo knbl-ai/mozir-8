@@ -4,6 +4,7 @@ import { sendMail } from '@/lib/server/gmail';
 import { teamMail, userMail } from '@/lib/server/lead-emails';
 import { appendLeads } from '@/lib/server/sheets';
 import { env } from '@/lib/server/env';
+import { leadSource } from '@/lib/lead-sources';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v: unknown, max: number) => typeof v === 'string' ? v.trim().slice(0, max) : '';
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
   plan,
   newsletter: body.newsletter === true,
   lang: body.lang === 'he' ? 'he' : 'en',
-  source: body.source === 'conference' ? 'conference' : 'landing',
+  source: leadSource(body.source),
   status: trapped ? 'suspect' : 'new',
   ip,
   userAgent: str(request.headers.get('user-agent'), 300),
