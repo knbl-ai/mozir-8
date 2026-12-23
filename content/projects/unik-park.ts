@@ -70,6 +70,7 @@ export type HomeMedia = {
  film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string;
 };
 const PLANS = `${BASE}/media/plans/f1`;   // f1: the developer's sales sheets with the furniture drawn (source/Clean plans with furniture, 2026-12-20)
+// h1: the same sheets of type A turned level, without the sheet frame and legend (2026-12-23)
 const B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
 const A_W2 = `${BASE}/media/a/w2`, B_W2 = `${BASE}/media/b/w2`;   // w2 = the new views of 2026-12-23
 const A_W3 = `${BASE}/media/a/w3`;   // w3 = later the same day
@@ -149,8 +150,8 @@ const PH1_STILLS: Still[] = [
 const A_BASE = { area: 133.7, outdoorArea: 15.8, outdoor: balcony };
 const B_BASE = { area: 124.5, outdoorArea: 15.8, outdoor: balcony };
 export const MEDIA: Record<string, HomeMedia> = {
- A: { ...A_BASE, plan: `${PLANS}/A.webp`, source: shown('A'), stills: A_STILLS },
- A01: { ...A_BASE, plan: `${PLANS}/A01.webp`, source: shown('A'), stills: A_STILLS },
+ A: { ...A_BASE, plan: `${BASE}/media/plans/h1/A-h.webp`, source: shown('A'), stills: A_STILLS },
+ A01: { ...A_BASE, plan: `${BASE}/media/plans/h1/A01-h.webp`, source: shown('A'), stills: A_STILLS },
  A00: { area: 133.7, plan: `${PLANS}/A00.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
  B: { ...B_BASE, plan: `${PLANS}/B.webp`, source: shown('B'), stills: B_STILLS },
  B00: { area: 124.5, plan: `${PLANS}/B00.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
