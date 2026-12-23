@@ -217,7 +217,8 @@ const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor
   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
 // 3-33 shows its own standard type F production (admin 2026-12-16); 3-34 keeps the architect's merge proposal.
 // 5-6 (building 5, floor 1, A MIRROR, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23): the type A images flipped.
-const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
+// Plan = the mirrored unit of the developer's floor-1 sheet with the furniture of the type A images, drawn like the type E sheet.
+const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcony, plan: `${PLANS}/A-mirror.webp`,
  source: { en: 'The images show the same plan as apartment 30, building 3, mirrored', he: 'ההדמיות מציגות את אותה תוכנית כמו דירה 30, בניין 3, בתמונת מראה' },
  stills: A_CAPS.map(([n, c]) => still(`${BASE}/media/a-mirror/w1`, n, c)) };
 export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6 };
