@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, E_W8 = `${BASE}/media/e/w8`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w3`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window), w8 = RESID-98 film (new balcony, en-suite seen from the bedroom, corner map); F: f/w3 = RESID-95 new design 2026-12-22 (f/w2 = the earlier design)
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, E_W8 = `${BASE}/media/e/w8`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w3`, A_W1 = `${BASE}/media/a/w1`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window), w8 = RESID-98 film (new balcony, en-suite seen from the bedroom, corner map); F: f/w3 = RESID-95 new design 2026-12-22 (f/w2 = the earlier design)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -162,6 +162,22 @@ export const MEDIA: Record<string, HomeMedia> = {
   still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and soft light tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בהירים ורכים.']),
   still(F_W2, '09-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A soft, quiet bedroom with its own bathroom.', 'חדר שינה רך ושקט עם חדר רחצה צמוד.']),
   still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
+ // Type A = building 3, apartment 30 (floor 4, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23). The images were
+ // produced on the same type A plan (box apt11, the project's one approved design): GPT Image 2.6 stills + Nano Banana 3 edits.
+ // Areas: the developer's table for type A. No plan drawing yet (the booklet sheet shows the neighbours too).
+ A: { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
+  source: shown('apartment 30', 3), stills: [
+  still(A_W1, '01-living', ['Living and dining', 'סלון ופינת אוכל', 'The living room opens to the balcony through wide sliding doors, with the dining table beside it.', 'הסלון נפתח אל המרפסת דרך דלתות הזזה רחבות, ושולחן האוכל לצידו.']),
+  still(A_W1, '02-living-back', ['Living room', 'סלון', 'A low sofa facing the TV, with the dining area and the kitchen just behind.', 'ספה נמוכה מול הטלוויזיה, ופינת האוכל והמטבח ממש מאחור.']),
+  still(A_W1, '03-balcony', ['Balcony', 'מרפסת', 'A balcony among the treetops, with two woven armchairs for morning coffee.', 'מרפסת בין צמרות העצים, עם שתי כורסאות קלועות לקפה של בוקר.']),
+  still(A_W1, '04-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a tall wardrobe and its own bathroom.', 'חדר שינה רגוע עם ארון גבוה וחדר רחצה צמוד.']),
+  still(A_W1, '05-dining', ['Dining area', 'פינת אוכל', 'A dining table by the tall window, between the living room and the kitchen.', 'שולחן אוכל ליד החלון הגבוה, בין הסלון למטבח.']),
+  still(A_W1, '06-kitchen', ['Kitchen', 'מטבח', 'A light corner kitchen with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי בהיר עם תנור בילט-אין ומקרר נירוסטה.']),
+  still(A_W1, '07-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk along the window.', 'חדר שינה מואר עם שולחן כתיבה לאורך החלון.']),
+  still(A_W1, '08-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room makes a quiet guest room or study.', 'הממ״ד משמש כחדר אורחים שקט או כחדר עבודה.']),
+  still(A_W1, '09-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול מוביל אל החדרים הפרטיים.']),
+  still(A_W1, '10-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath behind a glass screen.', 'חדר רחצה משפחתי עם אמבטיה ומחיצת זכוכית.']),
+  still(A_W1, '11-main-bathroom', ['Main bathroom', 'חדר הרחצה של ההורים', 'The parents’ own bathroom with a glass shower.', 'חדר הרחצה של ההורים עם מקלחון זכוכית.'])] },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
   source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
    ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.'],
