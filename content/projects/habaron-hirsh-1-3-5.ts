@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window)
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, E_W8 = `${BASE}/media/e/w8`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window), w8 = RESID-98 film (new balcony, en-suite seen from the bedroom, corner map)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -132,7 +132,7 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Folder w2 so the cache never serves the w1 walk-test set.
  // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
  E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
-  film: { src: `${E_W6}/film-1080p.mp4`, poster: `${E_W6}/film-poster.webp`, res: '1080p' },
+  film: { src: `${E_W8}/film-1080p.mp4`, poster: `${E_W8}/film-poster.webp`, res: '1080p' },
   // RESID-93 (2026-12-17): the baked dollhouse after the client's notes (bathrooms cut, wooden balcony wall and slats, real sofas);
   // the earlier one stays in ${E_DOLLHOUSE}/28.glb
   model: `${BASE}/media/models/e-r93.glb`, modelPoster: `${BASE}/media/models/e-r93-poster.webp`,
