@@ -223,8 +223,9 @@ const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcon
  stills: A_CAPS.map(([n, c]) => still(`${BASE}/media/a-mirror/w3`, n, c)) };
 // 3-30: type A with its own plan, drawn on the developer's floor-4 sheet (inside as floor 1, some windows moved).
 // Its own living and main bedroom images: on floor 4 some windows stand elsewhere and the tall ones are split by a transom (the shared type A images show floor 1).
+// No separate dining image: its table stands by the balcony, already seen in 01-living.
 const A_3_30: HomeMedia = { ...MEDIA.A!, plan: `${PLANS}/A-3-30.webp`,
- stills: A_CAPS.map(([n, c]) => still(['01-living', '04-main-bedroom'].includes(n) ? `${BASE}/media/a-3-30/w1` : A_W3, n, c)) };
+ stills: A_CAPS.filter(([n]) => n !== '05-dining').map(([n, c]) => still(['01-living', '04-main-bedroom'].includes(n) ? `${BASE}/media/a-3-30/w1` : A_W3, n, c)) };
 export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6, '3-30': A_3_30 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images. The last paragraph is the note on areas and the illustrative furniture.
