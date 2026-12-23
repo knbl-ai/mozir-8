@@ -1,6 +1,7 @@
 import 'server-only';
 import { MongoClient, type Db } from 'mongodb';
 import { env } from './env';
+import type { LeadSource } from '@/lib/lead-sources';
 
 // One client per warm serverless instance.
 const g = globalThis as typeof globalThis & { __leadsMongo?: Promise<MongoClient> };
@@ -36,7 +37,7 @@ export type Lead = {
  /** agreed to receive the newsletter (checkbox on the form, checked by default); absent on older leads */
  newsletter?: boolean;
  lang: 'en' | 'he';
- source: 'landing' | 'conference';
+ source: LeadSource;
  status: 'new' | 'suspect';
  ip: string;
  userAgent: string;
