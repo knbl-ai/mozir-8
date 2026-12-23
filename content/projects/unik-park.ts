@@ -71,6 +71,7 @@ export type HomeMedia = {
 };
 const PLANS = `${BASE}/media/plans/f1`;   // f1: the developer's sales sheets with the furniture drawn (source/Clean plans with furniture, 2026-12-20)
 const A_W1 = `${BASE}/media/a/w1`, B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
+const A_W2 = `${BASE}/media/a/w2`;   // w2 = new living room, parents' bedroom and balcony views, 2026-12-23
 const balcony: L = { en: 'Balcony', he: 'מרפסת שמש' };
 const terrace: L = { en: 'Roof terrace', he: 'מרפסת גג' };
 const D_W1 = `${BASE}/media/d/w1`, MP1_W1 = `${BASE}/media/mp1/w1`, MP2_W1 = `${BASE}/media/mp2/w1`, PH1_W1 = `${BASE}/media/ph1-8a/w1`;   // the views on the box on 2026-12-20
@@ -78,14 +79,14 @@ const shown = (type: string, floor = 7): L => ({ en: `The images show type ${typ
 // Captions for buyers: a short title and one sentence about the room and its use, checked against each image and the
 // sales plan. No production words, no invented views or specifications.
 const A_STILLS: Still[] = [
- still(A_W1, '01-entry', ['Living room', 'סלון', 'One long room for the whole family: the sofa, the kitchen island and the balcony straight ahead.', 'חלל אחד ארוך לכל המשפחה: הספה, אי המטבח והמרפסת ממש מולכם.']),
+ still(A_W2, '01-entry', ['Living room', 'סלון', 'One long room for the whole family: the sofa, the kitchen island and the balcony straight ahead.', 'חלל אחד ארוך לכל המשפחה: הספה, אי המטבח והמרפסת ממש מולכם.']),
  still(A_W1, '02-kitchen', ['Kitchen and dining', 'מטבח ופינת אוכל', 'A stone island with the dining table joined to it, so cooking and dinner happen together.', 'אי אבן ששולחן האוכל מחובר אליו, כך שהבישול והארוחה קורים יחד.']),
- still(A_W1, '10-balcony', ['Balcony', 'מרפסת', 'Armchairs and a round table on the balcony, with the city on the horizon.', 'כורסאות ושולחן עגול במרפסת, והעיר באופק.']),
+ still(A_W2, '10-balcony', ['Balcony', 'מרפסת', 'Armchairs and a round table on the balcony, with room for an olive tree.', 'כורסאות ושולחן עגול במרפסת, ומקום לעץ זית.']),
  still(A_W1, '03-corridor', ['Hallway', 'מסדרון', 'A hallway with built-in storage leads to the children’s rooms.', 'מסדרון עם ארונות אחסון מובנים מוביל אל חדרי הילדים.']),
  still(A_W1, '05-bedroom', ['Children’s room', 'חדר ילדים', 'A bright room with a bed under the window and a desk for homework.', 'חדר מואר עם מיטה מתחת לחלון ושולחן לשיעורי בית.']),
  still(A_W1, '07-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room is a full bedroom, with a bed and a desk by the window.', 'הממ״ד הוא חדר שינה לכל דבר, עם מיטה ושולחן כתיבה ליד החלון.']),
  still(A_W1, '08-art', ['Entrance to the parents’ suite', 'הכניסה לסוויטת ההורים', 'A quiet corner off the living room, where the parents’ own passage begins.', 'פינה שקטה לצד הסלון, שממנה מתחיל המעבר הפרטי של ההורים.']),
- still(A_W1, '09-main-bedroom',['Parents’ bedroom', 'חדר שינה הורים', 'A calm bedroom with a wide window, set apart from the rest of the home.', 'חדר שינה רגוע עם חלון רחב, מופרד משאר הבית.']),
+ still(A_W2, '09-main-bedroom',['Parents’ bedroom', 'חדר שינה הורים', 'A calm bedroom with a wide window, set apart from the rest of the home.', 'חדר שינה רגוע עם חלון רחב, מופרד משאר הבית.']),
  still(A_W1, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the family space in the middle, the bedrooms around it.', 'חמישה חדרים ומרפסת: חלל המשפחה במרכז, וחדרי השינה סביבו.']),
 ];
 const B_STILLS: Still[] = [
