@@ -70,7 +70,9 @@ export type HomeMedia = {
  film?: { src: string; poster: string; res?: FilmRes }; model?: string; modelPoster?: string; modelOrbit?: string; modelOutdoorOrbit?: string;
 };
 const PLANS = `${BASE}/media/plans/f1`;   // f1: the developer's sales sheets with the furniture drawn (source/Clean plans with furniture, 2026-12-20)
-const A_W1 = `${BASE}/media/a/w1`, B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
+const B_W1 = `${BASE}/media/b/w1`;   // w1 = the views on the box on 2026-12-17 (a new set gets a new folder)
+const A_W2 = `${BASE}/media/a/w2`, B_W2 = `${BASE}/media/b/w2`;   // w2 = the new views of 2026-12-23
+const A_W3 = `${BASE}/media/a/w3`;   // w3 = later the same day
 const balcony: L = { en: 'Balcony', he: 'מרפסת שמש' };
 const terrace: L = { en: 'Roof terrace', he: 'מרפסת גג' };
 const D_W1 = `${BASE}/media/d/w1`, MP1_W1 = `${BASE}/media/mp1/w1`, MP2_W1 = `${BASE}/media/mp2/w1`, PH1_W1 = `${BASE}/media/ph1-8a/w1`;   // the views on the box on 2026-12-20
@@ -78,26 +80,31 @@ const shown = (type: string, floor = 7): L => ({ en: `The images show type ${typ
 // Captions for buyers: a short title and one sentence about the room and its use, checked against each image and the
 // sales plan. No production words, no invented views or specifications.
 const A_STILLS: Still[] = [
- still(A_W1, '01-entry', ['Living room', 'סלון', 'One long room for the whole family: the sofa, the kitchen island and the balcony straight ahead.', 'חלל אחד ארוך לכל המשפחה: הספה, אי המטבח והמרפסת ממש מולכם.']),
- still(A_W1, '02-kitchen', ['Kitchen and dining', 'מטבח ופינת אוכל', 'A stone island with the dining table joined to it, so cooking and dinner happen together.', 'אי אבן ששולחן האוכל מחובר אליו, כך שהבישול והארוחה קורים יחד.']),
- still(A_W1, '10-balcony', ['Balcony', 'מרפסת', 'Armchairs and a round table on the balcony, with the city on the horizon.', 'כורסאות ושולחן עגול במרפסת, והעיר באופק.']),
- still(A_W1, '03-corridor', ['Hallway', 'מסדרון', 'A hallway with built-in storage leads to the children’s rooms.', 'מסדרון עם ארונות אחסון מובנים מוביל אל חדרי הילדים.']),
- still(A_W1, '05-bedroom', ['Children’s room', 'חדר ילדים', 'A bright room with a bed under the window and a desk for homework.', 'חדר מואר עם מיטה מתחת לחלון ושולחן לשיעורי בית.']),
- still(A_W1, '07-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room is a full bedroom, with a bed and a desk by the window.', 'הממ״ד הוא חדר שינה לכל דבר, עם מיטה ושולחן כתיבה ליד החלון.']),
- still(A_W1, '08-art', ['Entrance to the parents’ suite', 'הכניסה לסוויטת ההורים', 'A quiet corner off the living room, where the parents’ own passage begins.', 'פינה שקטה לצד הסלון, שממנה מתחיל המעבר הפרטי של ההורים.']),
- still(A_W1, '09-main-bedroom',['Parents’ bedroom', 'חדר שינה הורים', 'A calm bedroom with a wide window, set apart from the rest of the home.', 'חדר שינה רגוע עם חלון רחב, מופרד משאר הבית.']),
- still(A_W1, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the family space in the middle, the bedrooms around it.', 'חמישה חדרים ומרפסת: חלל המשפחה במרכז, וחדרי השינה סביבו.']),
+ still(A_W2, '01-entry', ['Living room', 'סלון', 'One long room for the whole family: the sofa, the kitchen island and the balcony straight ahead.', 'חלל אחד ארוך לכל המשפחה: הספה, אי המטבח והמרפסת ממש מולכם.']),
+ still(A_W2, '02-kitchen', ['Kitchen and dining', 'מטבח ופינת אוכל', 'A stone island with the dining table joined to it, so cooking and dinner happen together.', 'אי אבן ששולחן האוכל מחובר אליו, כך שהבישול והארוחה קורים יחד.']),
+ still(A_W2, '10-balcony', ['Balcony', 'מרפסת', 'Armchairs and a round table on the balcony, with room for an olive tree.', 'כורסאות ושולחן עגול במרפסת, ומקום לעץ זית.']),
+ still(A_W2, '08-entrance', ['Entrance hall', 'מבואת כניסה', 'A bench, a tall mirror and a wardrobe by the front door, open to the living room.', 'ספסל, מראה גבוהה וארון ליד דלת הכניסה, פתוחים אל הסלון.']),
+ still(A_W2, '03-corridor', ['Hallway', 'מסדרון', 'A wood-panelled hallway leads to the bedrooms.', 'מסדרון בחיפוי עץ מוביל אל חדרי השינה.']),
+ still(A_W2, '05-bedroom', ['Children’s room', 'חדר ילדים', 'A bright room with a bed under the window and a desk for homework.', 'חדר מואר עם מיטה מתחת לחלון ושולחן לשיעורי בית.']),
+ still(A_W2, '06-bedroom-b', ['Children’s room', 'חדר ילדים', 'The same room from the desk: a floor-to-ceiling wardrobe and a tall mirror.', 'אותו חדר במבט משולחן הכתיבה: ארון עד התקרה ומראה גבוהה.']),
+ still(A_W3, '14-bedroom-3', ['Second children’s room', 'חדר ילדים שני', 'A corner bed, a long desk under the window and a floor-to-ceiling wardrobe.', 'מיטה פינתית, שולחן כתיבה ארוך מתחת לחלון וארון עד התקרה.']),
+ still(A_W3, '07-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room is a full bedroom, with a bed and a desk by the window.', 'הממ״ד הוא חדר שינה לכל דבר, עם מיטה ושולחן כתיבה ליד החלון.']),
+ still(A_W2, '12-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A bathtub with a shower, a window and a wide stone basin.', 'אמבטיה עם מקלחת, חלון וכיור אבן רחב.']),
+ still(A_W3, '13-shower-room', ['Shower room', 'חדר מקלחת', 'A wall-to-wall shower with shelves built into its side wall.', 'מקלחון מקיר לקיר עם מדפים בנישה בקיר הצד.']),
+ still(A_W2, '09-main-bedroom',['Parents’ bedroom', 'חדר שינה הורים', 'A calm bedroom with a wide window, set apart from the rest of the home.', 'חדר שינה רגוע עם חלון רחב, מופרד משאר הבית.']),
+ still(A_W2, '11-ensuite', ['Parents’ bathroom', 'חדר הרחצה של ההורים', 'A corner shower, a lit mirror and a towel warmer, for the parents alone.', 'מקלחון פינתי, מראה מוארת ומתקן לחימום מגבות, להורים בלבד.']),
+ still(A_W3, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the family space in the middle, the bedrooms around it.', 'חמישה חדרים ומרפסת: חלל המשפחה במרכז, וחדרי השינה סביבו.']),
 ];
 const B_STILLS: Still[] = [
- still(B_W1, '01-entry', ['Kitchen and dining', 'מטבח ופינת אוכל', 'The table grows out of the kitchen island, with the balcony and the treetops behind it.', 'השולחן ממשיך את אי המטבח, והמרפסת וצמרות העצים מאחוריו.']),
- still(B_W1, '02-living', ['Living room', 'סלון', 'A wide sofa facing a wall of shelves, with the balcony doors open beside it.', 'ספה רחבה מול קיר מדפים, ולצידה דלתות המרפסת הפתוחות.']),
+ still(B_W2, '01-entry', ['Kitchen and dining', 'מטבח ופינת אוכל', 'The table grows out of the kitchen island, with the balcony and the treetops behind it.', 'השולחן ממשיך את אי המטבח, והמרפסת וצמרות העצים מאחוריו.']),
+ still(B_W2, '02-living', ['Living room', 'סלון', 'A wide sofa facing a wall of shelves, with the balcony doors open beside it.', 'ספה רחבה מול קיר מדפים, ולצידה דלתות המרפסת הפתוחות.']),
  still(B_W1, '05-loggia', ['Balcony', 'מרפסת', 'Coffee above the trees: a balcony with room for armchairs and a table.', 'קפה מעל העצים: מרפסת עם מקום לכורסאות ולשולחן.']),
- still(B_W1, '06-hall', ['Entrance', 'מבואת הכניסה', 'A bench by the door, for shoes, bags and a moment to arrive.', 'ספסל ליד הדלת, לנעליים, לתיקים ולרגע של הגעה הביתה.']),
- still(B_W1, '07-bedroom', ['Children’s room', 'חדר ילדים', 'A bed and a long desk under the window, for sleep and for study.', 'מיטה ושולחן ארוך מתחת לחלון, לשינה וללימודים.']),
- still(B_W1, '09-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room as a child’s room, with a desk and shelves for books.', 'הממ״ד כחדר ילדים, עם שולחן כתיבה ומדפים לספרים.']),
- still(B_W1, '10-bathroom', ['Bathroom', 'חדר רחצה', 'A walk-in shower in warm stone tones.', 'מקלחון רחב בגווני אבן חמים.']),
- still(B_W1, '12-main-bedroom-b', ['Parents’ bedroom', 'חדר שינה הורים', 'A quiet bedroom for the parents, with wardrobes along one wall.', 'חדר שינה שקט להורים, עם ארונות לאורך קיר אחד.']),
- still(B_W1, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the living space on one side, the bedrooms on the other.', 'חמישה חדרים ומרפסת: חלל המגורים בצד אחד, וחדרי השינה בצד השני.']),
+ still(B_W2, '06-hall', ['Entrance', 'מבואת הכניסה', 'Timber panelling, warm wall lights and one large artwork to come home to.', 'חיפוי עץ, תאורת קיר חמה ויצירת אמנות אחת גדולה שמקבלת אתכם הביתה.']),
+ still(B_W2, '07-bedroom', ['Children’s room', 'חדר ילדים', 'A bed and a long desk under the window, for sleep and for study.', 'מיטה ושולחן ארוך מתחת לחלון, לשינה וללימודים.']),
+ still(B_W2, '09-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room as a child’s room, with a corner bed, a desk and a wardrobe.', 'הממ״ד כחדר ילדים, עם מיטה פינתית, שולחן כתיבה וארון.']),
+ still(B_W2, '10-bathroom', ['Bathroom', 'חדר רחצה', 'A stone basin under a lit mirror, beside a glass shower in warm stone tones.', 'כיור אבן מתחת למראה מוארת, ולצידו מקלחון זכוכית בגווני אבן חמים.']),
+ still(B_W2, '11-main-bedroom', ['Parents’ bedroom', 'חדר שינה הורים', 'A quiet bedroom for the parents, with wardrobes along one wall.', 'חדר שינה שקט להורים, עם ארונות לאורך קיר אחד.']),
+ still(B_W2, 'top', ['The home from above', 'הדירה במבט מלמעלה', 'Five rooms and a balcony: the living space on one side, the bedrooms on the other.', 'חמישה חדרים ומרפסת: חלל המגורים בצד אחד, וחדרי השינה בצד השני.']),
 ];
 const D_STILLS: Still[] = [
  still(D_W1, '01-living', ['Living room and kitchen', 'סלון ומטבח', 'The sofa, the stone island and a long dining table share one bright room, with the balcony behind them.', 'הספה, אי האבן ושולחן אוכל ארוך חולקים חלל מואר אחד, והמרפסת מאחוריהם.']),

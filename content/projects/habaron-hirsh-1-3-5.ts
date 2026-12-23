@@ -91,7 +91,7 @@ const still = (dir: string, name: string, [en, he, d, dh]: Cap): Still => ({ src
 // view-01… in walkthrough order, each type in its own 's6' folder so the 1-day cache never serves an older image.
 const views = (dir: string, caps: Cap[]): Still[] => caps.map((c, i) => still(dir, `view-${String(i + 1).padStart(2, '0')}`, c));
 const E_DOLLHOUSE = `${BASE}/media/e/dollhouse-85886756`;
-const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w2`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map
+const C1_DIR = `${BASE}/media/c1/s6`, B1_DIR = `${BASE}/media/b1/s6`, H_DIR = `${BASE}/media/h/s6`, E_W2 = `${BASE}/media/e/w2`, E_W3 = `${BASE}/media/e/w3`, E_W4 = `${BASE}/media/e/w4`, E_W5 = `${BASE}/media/e/w5`, E_W6 = `${BASE}/media/e/w6`, E_W7 = `${BASE}/media/e/w7`, E_W8 = `${BASE}/media/e/w8`, F_W1 = `${BASE}/media/f/w1`, F_W2 = `${BASE}/media/f/w3`, A_W3 = `${BASE}/media/a/w3`;  // w3 = RESID-78 corrected stills, w4 = RESID-93 (website versions: 03-living without the slider bar), w5 = RESID-93 r3 (kitchen, even-wall hallway, film 2026-12-16), w6 = the same film with the corner map, w7 = RESID-98 (thin balcony cladding; the bedroom stays on w2, the original window), w8 = RESID-98 film (new balcony, en-suite seen from the bedroom, corner map); F: f/w3 = RESID-95 new design 2026-12-22 (f/w2 = the earlier design)
 // What each plan family has so far. Stills are real where an apartment was produced (C1, B1, F, H, E; 33+34 per unit);
 // plans are the developer's sales plans (source/apartments); areas are measured on those plans (≈; Hadar: "go according
 // to the plan, always").
@@ -102,6 +102,19 @@ export type HomeMedia = {
 const PLANS = `${BASE}/media/plans`;
 const balcony: L = { en: 'Balcony', he: 'מרפסת' };
 const shown = (apt: string, b: number, he = 'דירה'): L => ({ en: `The images show ${apt}, building ${b}`, he: `ההדמיות מציגות את ${he} ${apt.replace(/\D+/g, '')}, בניין ${b}` });
+// Type A stills (box apt11): file name + caption, the same for the mirrored home (images flipped, folder a-mirror/w3). w3 = the tall windows divided by a transom, as in the aluminium drawings (2026-12-23).
+const A_CAPS: [string, Cap][] = [
+  ['01-living', ['Living and dining', 'סלון ופינת אוכל', 'The living room opens to the balcony through wide sliding doors, with the dining table beside it.', 'הסלון נפתח אל המרפסת דרך דלתות הזזה רחבות, ושולחן האוכל לצידו.']],
+  ['02-living-back', ['Living room', 'סלון', 'A low sofa facing the TV, with the dining area and the kitchen just behind.', 'ספה נמוכה מול הטלוויזיה, ופינת האוכל והמטבח ממש מאחור.']],
+  ['03-balcony', ['Balcony', 'מרפסת', 'A balcony among the treetops, with two woven armchairs for morning coffee.', 'מרפסת בין צמרות העצים, עם שתי כורסאות קלועות לקפה של בוקר.']],
+  ['04-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A calm bedroom with a tall wardrobe and its own bathroom.', 'חדר שינה רגוע עם ארון גבוה וחדר רחצה צמוד.']],
+  ['05-dining', ['Dining area', 'פינת אוכל', 'A dining table by the tall window, between the living room and the kitchen.', 'שולחן אוכל ליד החלון הגבוה, בין הסלון למטבח.']],
+  ['06-kitchen', ['Kitchen', 'מטבח', 'A light corner kitchen with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי בהיר עם תנור בילט-אין ומקרר נירוסטה.']],
+  ['07-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk along the window.', 'חדר שינה מואר עם שולחן כתיבה לאורך החלון.']],
+  ['08-safe-room', ['Safe room as a bedroom', 'ממ״ד כחדר שינה', 'The safe room makes a quiet guest room or study.', 'הממ״ד משמש כחדר אורחים שקט או כחדר עבודה.']],
+  ['09-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול מוביל אל החדרים הפרטיים.']],
+  ['10-bathroom', ['Family bathroom', 'חדר רחצה משפחתי', 'A family bathroom with a bath behind a glass screen.', 'חדר רחצה משפחתי עם אמבטיה ומחיצת זכוכית.']],
+  ['11-main-bathroom', ['Main bathroom', 'חדר הרחצה של ההורים', 'The parents’ own bathroom with a glass shower.', 'חדר הרחצה של ההורים עם מקלחון זכוכית.']]];
 export const MEDIA: Record<string, HomeMedia> = {
  C1: { area: 87, outdoorArea: 10, outdoor: balcony, plan: `${PLANS}/C1.webp`,
   film: { src: `${BASE}/media/c1/film-480p.mp4`, poster: `${BASE}/media/c1/film-poster.webp` }, model: `${BASE}/media/models/c1-r5.glb`, modelPoster: `${BASE}/media/models/c1-r5-poster.webp`,
@@ -132,14 +145,14 @@ export const MEDIA: Record<string, HomeMedia> = {
  // Folder w2 so the cache never serves the w1 walk-test set.
  // Areas and plan per the developer (RESID-70: 79.5 m² + 10.4 m² balcony); plan = the architect's furnished E-3 sheet, cropped, shown in its own (landscape) proportions.
  E: { area: 79.5, outdoorArea: 10.4, outdoor: balcony, plan: `${E_W2}/plan-e3-h.webp`,
-  film: { src: `${E_W6}/film-1080p.mp4`, poster: `${E_W6}/film-poster.webp`, res: '1080p' },
+  film: { src: `${E_W8}/film-1080p.mp4`, poster: `${E_W8}/film-poster.webp`, res: '1080p' },
   // RESID-93 (2026-12-17): the baked dollhouse after the client's notes (bathrooms cut, wooden balcony wall and slats, real sofas);
   // the earlier one stays in ${E_DOLLHOUSE}/28.glb
   model: `${BASE}/media/models/e-r93.glb`, modelPoster: `${BASE}/media/models/e-r93-poster.webp`,
   modelOrbit: '122deg 52deg 100%', modelOutdoorOrbit: '97deg 58deg 72%',
   source: shown('apartment 28', 1), stills: [   // building 1, same plan: 3-28 is not type E (client, RESID-45 2026-12-20)
   still(E_W4, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the whole home opens up: the table, the sofa and the light from the balcony.', 'נכנסים והבית כולו נפתח: השולחן, הספה והאור מהמרפסת.']),
-  still(E_W4, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
+  still(E_W7, '02-balcony', ['Balcony', 'מרפסת', 'A covered balcony along the whole front, for morning coffee in the shade.', 'מרפסת מקורה לאורך כל החזית, לקפה של בוקר בצל.']),
   still(E_W5, '03-living', ['Living room', 'סלון', 'Back from the balcony, the living room waits with a low sofa and soft light.', 'חוזרים מהמרפסת, והסלון מחכה עם ספה נמוכה ואור רך.']),
   still(E_W5, '03b-kitchen', ['Kitchen', 'מטבח', 'A calm L-shaped kitchen in warm taupe, with a built-in oven and a stainless-steel fridge.', 'מטבח פינתי רגוע בגוון טאופ חם, עם תנור בילט-אין ומקרר נירוסטה.']),
   still(E_W5, '04-hallway', ['Hallway', 'מסדרון', 'A quiet hallway with a large painting leads to the private rooms.', 'מסדרון שקט עם ציור גדול על הקיר מוביל אל החדרים הפרטיים.']),
@@ -155,13 +168,18 @@ export const MEDIA: Record<string, HomeMedia> = {
   source: shown('apartment 33', 3), stills: [
   still(F_W2, '01-entry', ['Living and dining', 'סלון ופינת אוכל', 'Step in and the living room opens toward the balcony, with the dining table close by.', 'נכנסים והסלון נפתח אל המרפסת, ושולחן האוכל ממש קרוב.']),
   still(F_W2, '02-balcony', ['Balcony', 'מרפסת', 'A balcony along the whole front, for morning coffee among the treetops.', 'מרפסת לאורך כל החזית, לקפה של בוקר בין צמרות העצים.']),
-  still(F_W2, '04-kitchen', ['Kitchen', 'מטבח', 'A warm oak kitchen beside the dining area, so cooking stays part of family life.', 'מטבח עץ אלון חמים ליד פינת האוכל, כך שהבישול נשאר חלק מחיי המשפחה.']),
+  still(F_W2, '04-kitchen', ['Kitchen', 'מטבח', 'A calm cream kitchen beside the dining area, so cooking stays part of family life.', 'מטבח רגוע בגוון שמנת ליד פינת האוכל, כך שהבישול נשאר חלק מחיי המשפחה.']),
   still(F_W2, '05-living-b', ['Kitchen, dining and living', 'מטבח, פינת אוכל וסלון', 'One open space from the kitchen to the sofa and the balcony.', 'חלל פתוח אחד מהמטבח ועד הספה והמרפסת.']),
-  still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet oak-door corridor leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות אלון מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
+  still(F_W2, '06-corridor', ['Corridor', 'מסדרון', 'A quiet corridor with white doors leads to the bedrooms and the family bathroom.', 'מסדרון שקט עם דלתות לבנות מוביל לחדרי השינה ולחדר הרחצה המשפחתי.']),
   still(F_W2, '07-safe-room', ['Safe room as a study', 'ממ״ד כחדר עבודה', 'A study by the window that also sleeps a guest.', 'חדר עבודה ליד החלון, שמארח גם אורח ללילה.']),
-  still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and sage-green tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בירוק מרווה.']),
+  still(F_W2, '08-bathroom-b', ['Family bathroom', 'חדר רחצה משפחתי', 'A calm bathroom with a bath and soft light tiles.', 'חדר רחצה רגוע עם אמבטיה ואריחים בהירים ורכים.']),
   still(F_W2, '09-main-bedroom', ['Main bedroom', 'חדר השינה הראשי', 'A soft, quiet bedroom with its own bathroom.', 'חדר שינה רך ושקט עם חדר רחצה צמוד.']),
   still(F_W2, '10-bedroom', ['Bedroom', 'חדר שינה', 'A bright bedroom with a desk by the window.', 'חדר שינה מואר עם שולחן כתיבה ליד החלון.'])] },
+ // Type A = building 3, apartment 30 (floor 4, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23). The images were
+ // produced on the same type A plan (box apt11, the project's one approved design): GPT Image 2.6 stills + Nano Banana 3 edits.
+ // Areas: the developer's table for type A. The plan is per apartment (UNIT_MEDIA): windows differ by floor.
+ A: { area: 94.8, outdoorArea: 10.4, outdoor: balcony,
+  source: shown('apartment 30', 3), stills: A_CAPS.map(([n, c]) => still(A_W3, n, c)) },
  H: { area: 96, outdoorArea: 69, outdoor: { en: 'Two roof terraces', he: 'שתי מרפסות גג' }, plan: `${PLANS}/H.webp`,
   source: shown('penthouse 43', 1, 'פנטהאוז'), stills: views(H_DIR, [
    ['Kitchen', 'מטבח', 'Breakfast at the island, with the terraces on both sides.', 'ארוחת בוקר ליד האי, והמרפסות משני הצדדים.'],
@@ -198,7 +216,16 @@ const MERGE_33_34: HomeMedia = { rooms: 7, area: 145, outdoorArea: 21.4, outdoor
   ['Children’s room', 'חדר ילדים', 'A bright children’s room with a desk for homework.', 'חדר ילדים מואר עם שולחן לשיעורי בית.'],
   ['Safe room as a children’s room', 'ממ״ד כחדר ילדים', 'The second safe room makes a cosy room for another child.', 'הממ״ד השני הופך לחדר נעים לילד נוסף.']]) };
 // 3-33 shows its own standard type F production (admin 2026-12-16); 3-34 keeps the architect's merge proposal.
-export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34 };
+// 5-6 (building 5, floor 1, A MIRROR, unsold per the developer's list of 2026-12-01; Sandra 2026-12-23): the type A images flipped.
+// Plan = the mirrored unit of the developer's floor-1 sheet with the furniture of the type A images, drawn like the type E sheet.
+const A_MIRROR_5_6: HomeMedia = { area: 94.8, outdoorArea: 10.4, outdoor: balcony, plan: `${PLANS}/A-mirror.webp`,
+ source: { en: 'The images show the same plan as apartment 30, building 3, mirrored', he: 'ההדמיות מציגות את אותה תוכנית כמו דירה 30, בניין 3, בתמונת מראה' },
+ stills: A_CAPS.map(([n, c]) => still(`${BASE}/media/a-mirror/w3`, n, c)) };
+// 3-30: type A with its own plan, drawn on the developer's floor-4 sheet (inside as floor 1, some windows moved).
+// Its own living and main bedroom images: on floor 4 some windows stand elsewhere and the tall ones are split by a transom (the shared type A images show floor 1).
+const A_3_30: HomeMedia = { ...MEDIA.A!, plan: `${PLANS}/A-3-30.webp`,
+ stills: A_CAPS.map(([n, c]) => still(['01-living', '04-main-bedroom'].includes(n) ? `${BASE}/media/a-3-30/w1` : A_W3, n, c)) };
+export const UNIT_MEDIA: Record<string, HomeMedia> = { '3-34': MERGE_33_34, '5-6': A_MIRROR_5_6, '3-30': A_3_30 };
 // "About the home" (the apartment page's story on scroll): only for the types that were produced, from their plans and
 // images. The last paragraph is the note on areas and the illustrative furniture.
 export const ABOUT: Record<string, { en: string[]; he: string[] }> = {
@@ -235,7 +262,7 @@ const ABOUT_33_34 = { en: [
   'האדריכל מציע לאחד את דירות 33 ו־34 לבית אחד בן שבעה חדרים. הסלון, פינת האוכל והמטבח יוצרים חלל פתוח אחד ארוך לאורך שתי מרפסות.',
   'באגף אחד סוויטת ההורים עם חדר ארונות וחדר רחצה צמוד, חדר כביסה וממ״ד המשמש כחדר עבודה. באגף השני חדר ילדים, חדר שינה שלישי עם חדר מקלחת צמוד, חדר רחצה משפחתי וממ״ד שני כחדר ילדים. שירותי אורחים ליד הכניסה.',
   'זוהי אפשרות המוצגת בגיליון האדריכל, לא טיפוס דירה רגיל. השטחים משוערים, לפי מדידה על הגיליון: כ־145 מ״ר פנים וכ־21 מ״ר מרפסות. הריהוט והגמרים המוצגים הם עיצוב אפשרי אחד.'] };
-export const aboutOf = (u: Unit) => (UNIT_MEDIA[u.id] ? ABOUT_33_34 : ABOUT[family(u.type)]);
+export const aboutOf = (u: Unit) => (u.id === '3-34' ? ABOUT_33_34 : ABOUT[family(u.type)]);
 // The films are not ready for the client yet: every home shows "coming soon" on its Film tab and opens on Images,
 // except the families listed in FILM_FAMILIES (admin-approved films: E, 2026-12-09; F = apt33, 2026-12-16).
 export const FILMS_READY = false;
@@ -260,8 +287,11 @@ export const STILLS: Still[] = [
  { src: `${BASE}/stills/aerial.webp`, label: { en: 'The three buildings on HaBaron Hirsh Street', he: 'שלושת הבניינים ברחוב הברון הירש' } },
  { src: `${BASE}/stills/reading_corner-r3.webp`, label: { en: 'Building 1, on the corner of Reading Street', he: 'בניין 1, בפינת רחוב רדינג' } },
  { src: `${BASE}/stills/court.webp`, label: { en: 'Landscaped areas between the buildings', he: 'השטחים המגוננים בין הבניינים' } },
- { src: `${BASE}/stills/street_ends.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
+ { src: `${BASE}/stills/street_ends-r3.webp`, label: { en: 'Along HaBaron Hirsh Street', he: 'לאורך רחוב הברון הירש' } },
  { src: `${BASE}/stills/balconies-r3.webp`, label: { en: 'Balconies', he: 'מרפסות' } },
+ { src: `${BASE}/stills/corner_high.webp`, label: { en: 'The corner of HaBaron Hirsh and Reading streets, from above', he: 'פינת הרחובות הברון הירש ורדינג, במבט מלמעלה' } },
+ { src: `${BASE}/stills/street_b5.webp`, label: { en: 'Building 5 on HaBaron Hirsh Street', he: 'בניין 5 ברחוב הברון הירש' } },
+ { src: `${BASE}/stills/entrance-r2.webp`, label: { en: 'The car-park entrance beside building 5', he: 'הכניסה לחניון ליד בניין 5' } },
 ];
 
 // "The buildings": an article, as on the Rua da Lapa page. Figures, then one block per still (title + one sentence).
@@ -281,6 +311,12 @@ export const ARTICLE = {
    body: { en: 'Only two apartments per floor, each with a private storage room and underground parking, for privacy, good looks and everyday comfort.', he: 'שתי דירות בלבד בקומה לצד מחסן פרטי וחניה תת-קרקעית, מעניקים פרטיות, אסתטיקה ונוחות מקסימלית.' } },
   { img: 3, title: { en: 'Luxury you feel in every detail', he: 'יוקרה שמרגישים בכל פרט' },
    body: { en: 'A new standard of living, with careful design, an exceptional level of finish and a rich specification made for everyday life at home.', he: 'סטנדרט חדש של איכות חיים עם עיצוב מוקפד, רמת גימור יוצאת דופן ומפרט עשיר המותאם לחוויית מגורים מושלמת.' } },
+  { img: 7, title: { en: 'Parking under the building', he: 'חניה מתחת לבניין' },
+   body: { en: 'The entrance to the underground car park is beside building 5, and every apartment has its own parking.', he: 'הכניסה לחניון התת-קרקעי נמצאת ליד בניין 5, ולכל דירה מוצמדת חניה.' } },
+  { img: 5, title: { en: 'A home for every stage of life', he: 'בית לכל שלב בחיים' },
+   body: { en: 'From 2, 3 and 4-room apartments to spacious penthouses on the top floor.', he: 'מדירות 2, 3 ו-4 חדרים ועד דירות פנטהאוז מרווחות בקומה העליונה.' } },
+  { img: 6, title: { en: 'A green street front', he: 'חזית ירוקה אל הרחוב' },
+   body: { en: 'Lawn, shrubs and trees along building 5, on HaBaron Hirsh Street.', he: 'מדשאה, שיחים ועצים לאורך בניין 5, ברחוב הברון הירש.' } },
  ],
 };
 
