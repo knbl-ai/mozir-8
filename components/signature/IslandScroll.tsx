@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Logo from '@/components/brand/Logo';
 import { INTRO, MEDIA } from './content';
-import { follow, openFilm, type ScrollFilm } from './film';
+import { follow, openFilm, type ScrollFilm } from '@/components/films/scrollFilm';
 import { drawRoute, type Route } from './route';
 import { BRINGING, TO_LIFE } from './outlines';
 import { PARTS } from '@/components/brand/pillars';

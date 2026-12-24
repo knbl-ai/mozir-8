@@ -16,6 +16,7 @@
 // Without a manifest the stage stays empty (deep green).
 // Caption: master suite 42.9 m², its terrace 24.8 m² (sheet A102, content plan).
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { MEDIA } from './content';
 import { Edge, m916Hd, usePortrait, type Tone } from './Parts';
 import { Motif } from './Brand';
@@ -56,20 +57,10 @@ export default function SuiteScroll({ top, bottom }: { top: Tone; bottom: Tone }
   const el = root.current; if (!el || man === undefined) return;
   const cv = canvas.current, ctx = cv?.getContext('2d') ?? null, F = man?.frames ?? 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let cur = 0, target = 0, raf = 0, live = true, shown = -1, p = 0;
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < F; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   if (!ctx || !cv || !F) return;
-   const a = Math.floor(f), b = Math.min(F - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100;
-   if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
-  };
+  let cur = 0, target = 0, raf = 0, live = true, p = 0;
+  const SET = `${DIR}/${!man ? '' : (man.m916 ? m916Hd() : innerWidth > 900) ? man.dir : man.md}`;
+  const pic = F ? scrollFrames({ film: `villa-suite${man?.m916 ? '-m916' : ''}`, el, frames: F, big: man?.m916 ? m916Hd() : wideScreen(), picture: i => `${SET}/${String(i + 1).padStart(4, '0')}.webp` }) : null;
+  const draw = (f: number) => { if (ctx) pic?.draw(ctx, f); };
   const read = () => {
    const r = el.getBoundingClientRect(), eh = el.querySelector<SVGElement>(':scope > svg[data-side="bottom"]')?.getBoundingClientRect().height ?? 0;
    p = clamp(-r.top / Math.max(1, r.height - innerHeight - eh));
@@ -85,18 +76,10 @@ export default function SuiteScroll({ top, bottom }: { top: Tone; bottom: Tone }
    draw(cur);
    raf = requestAnimationFrame(tick);
   };
-  const SET = `${DIR}/${!man ? '' : (man.m916 ? m916Hd() : innerWidth > 900) ? man.dir : man.md}`;
-  const order: number[] = F ? [0, F - 1] : [], seen = new Set(order);
-  for (const step of [8, 4, 2, 1]) for (let i = 0; i < F; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-  for (let i = 0; i < F; i++) imgs.push(new Image());
-  let next = 0;
-  const load = () => { if (!live || next >= order.length) return; const i = order[next++], im = imgs[i]; im.decoding = 'async';
-   im.onload = im.onerror = () => { shown = -1; load(); }; im.src = `${SET}/${String(i + 1).padStart(4, '0')}.webp`; };
-  for (let k = 0; k < 6; k++) load();
   read();
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
-  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); pic?.close(); };
  }, [man]);
 
  const skip = () => { const el = root.current; if (el) scrollTo({ top: el.getBoundingClientRect().bottom + scrollY - innerHeight, behavior: 'smooth' }); };

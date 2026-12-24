@@ -23,6 +23,7 @@
 // Logo: pipeline/signature/film/nigeria/assets/brand/davinci-color-on-dark.png (the film's end card; recoloured there
 // from source/villa/davinci-logo.jpg), turned into one bone tone → public/projects/banana-island-villa/brand/davinci-bone.png.
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { MEDIA, PROJECT } from './content';
 import { Edge, m916Hd, usePortrait } from './Parts';
 import { Icon, Motif, Stitch, Wordmark } from './Brand';
@@ -77,18 +78,9 @@ export default function Hero({ onGo }: { onGo: (id: 'film' | 'floors' | 'enquire
   if (!el || !cv || !ctx || !man) return;
   const F = man.frames, SET = `${DIR}/${(man.m916 ? m916Hd() : innerWidth > 900) || !man.md ? man.dir ?? 'fr' : man.md}`;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = Array.from({ length: F }, () => new Image());
-  let cur = 0, target = 0, raf = 0, live = true, shown = -1;
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < F; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   const a = Math.floor(f), b = Math.min(F - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100; if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
-  };
+  let cur = 0, target = 0, raf = 0, live = true;
+  const pic = scrollFrames({ film: `villa-intro${man.m916 ? '-m916' : ''}`, el, frames: F, big: man.m916 ? m916Hd() : wideScreen(), first: true, picture: i => `${SET}/${String(i + 1).padStart(4, '0')}.webp` });
+  const draw = (f: number) => pic.draw(ctx, f);
   const read = () => {
    const r = el.getBoundingClientRect(), eh = el.querySelector<SVGElement>(':scope > svg[data-side="bottom"]')?.getBoundingClientRect().height ?? 0;
    // the scrub's share of scroll; the last HOLD px of the stage keep the end frame, titles, actions and lines (admin 12-03)
@@ -102,16 +94,9 @@ export default function Hero({ onGo }: { onGo: (id: 'film' | 'floors' | 'enquire
    el.toggleAttribute('data-end', p >= B.end);
   };
   const tick = () => { if (!live) return; cur = still ? target : cur + (target - cur) * .14; /* a light lerp on the frame index: flicks glide, never jump */ if (Math.abs(target - cur) < .01) cur = target; draw(cur); raf = requestAnimationFrame(tick); };
-  // frame 1 first (the hero appears at once), then the last, then progressively finer
-  const order: number[] = [0, F - 1], seen = new Set(order);
-  for (const step of [8, 4, 2, 1]) for (let i = 0; i < F; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-  let next = 0;
-  const load = () => { if (!live || next >= order.length) return; const i = order[next++], im = imgs[i]; im.decoding = 'async';
-   im.onload = im.onerror = () => { shown = -1; load(); }; im.src = `${SET}/${String(i + 1).padStart(4, '0')}.webp`; };
-  load(); setTimeout(() => { for (let k = 0; k < 5; k++) load(); }, 60);
   read(); addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
-  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.onload = i.onerror = null; i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); pic.close(); };
  }, [man]);
 
  return <header ref={root} className={v.heroStage} data-m916={man?.m916 || undefined} aria-label="Banana Island Villa: scroll to fly in from the lagoon">

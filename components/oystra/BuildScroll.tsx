@@ -2,6 +2,7 @@
 // The living room builds itself as the page scrolls: one take cut into frames (the finished room, empty → furnished,
 // curtains last; the camera never moves), drawn on a canvas by scroll position, with a caption per stage over the picture. Frames: public/projects/oystra/<dir>/hd, 1080p (the 480p drafts stay beside them in fr).
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { MEDIA } from './content';
 import { m916Hd, usePortrait } from './portrait';
 import s from './oystra.module.css';
@@ -74,21 +75,11 @@ export default function BuildScroll({ film, lead, before, after = 'pearl', over,
   const set = m916 ? `m916/v1/${m916Hd() ? 'hd' : 'md'}` : 'hd';
   const frame = (i: number) => `${MEDIA}/${dir}/${set}/${String(i + 1).padStart(4, '0')}.webp`;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let shown = -1, cur = 0, target = 0, raf = 0, live = true;
+  let cur = 0, target = 0, raf = 0, live = true;
 
-  const draw = (i: number) => {
-   // the nearest frame that has arrived, so the picture never goes blank while frames load
-   let k = i;
-   while (k > 0 && !(imgs[k]?.complete && imgs[k].naturalWidth)) k--;
-   const im = imgs[k];
-   if (!im?.complete || !im.naturalWidth || k === shown) return;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.drawImage(im, 0, 0);
-   shown = k;
-  };
+  const pic = scrollFrames({ film: `oystra-${dir}${m916 ? '-m916' : ''}`, el, frames: FRAMES, big: m916 ? m916Hd() : wideScreen(), picture: frame });
+  const draw = (i: number) => pic.draw(ctx, i);
   const read = () => {
-   if (m916) near();
    const r = el.getBoundingClientRect();
    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
    target = p * (FRAMES - 1);
@@ -106,26 +97,11 @@ export default function BuildScroll({ film, lead, before, after = 'pearl', over,
    draw(Math.round(cur));
    raf = requestAnimationFrame(tick);
   };
-  // phones (9:16 take): the frames are asked for only when the section is within three screens, so the opening's own frames arrive first
-  let started = false;
-  const start = () => {
-   if (started) return;
-   started = true;
-   for (let i = 0; i < FRAMES; i++) {
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = frame(i);
-    if (i === 0) im.onload = () => draw(0);
-    imgs.push(im);
-   }
-  };
-  const near = () => { if (!started && el.getBoundingClientRect().top < innerHeight * 3) start(); };
-  if (m916) near(); else start();
   read();
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
-  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); };
+  return () => { live = false; pic.close(); cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); };
  }, [FRAMES, STAGES, dir, m916, portrait]);
 
  return <>

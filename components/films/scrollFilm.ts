@@ -4,7 +4,7 @@
 // The small copy (lo) of the film on the screen comes first and whole, then the small copies of the films further down, so a fast
 // scroll always has a moving picture; the full copy arrives around the visitor and makes it sharp.
 // Browsers without WebCodecs get null from openFilm.
-// Files + film.json are made by data/projects/Residence-Signature-Site/site/blockout/scripts/scroll_film.py, then scroll_parts.py.
+// Files + film.json are made by pipeline/signature/web/scroll_film.py in the pipeline repo.
 type Stream = { src: string; codec: string; desc?: string; parts: number[]; size: number[]; pts: number[] };   // parts: the first group of each file
 type Size = { w: number; h: number; av1: Stream; h264: Stream };
 type Index = { frames: number; fps: number; gop: number; sets: Record<string, Size> };
@@ -35,6 +35,7 @@ export class ScrollFilm {
  private shots: Map<number, (ImageBitmap | undefined)[]>[];   // per size: group → its decoded frames
  constructor(private base: string, public ix: Index, private tiers: Tier[]) { this.shots = tiers.map(() => new Map()); films.push(this); }
 
+ get size() { const t = this.tiers[this.tiers.length - 1]; return { w: t.w, h: t.h }; }   // of the full copy
  private get groups() { return Math.ceil(this.ix.frames / this.ix.gop); }
  seek(f: number) { const g = Math.floor(f / this.ix.gop), was = Math.floor(this.at / this.ix.gop); const now = performance.now(), dt = Math.min(.5, (now - this.when) / 1000);
   if (dt > .1) { this.speed += (Math.abs(f - this.from) / this.ix.gop / dt - this.speed) * .4; this.from = f; this.when = now; this.work(); pump(); }
@@ -91,6 +92,7 @@ export class ScrollFilm {
  // the small copy fills what the full one does not have yet; the full copy waits while this computer cannot decode it at the speed of the scroll
  private next(t: number) {
   const top = this.tiers.length - 1;
+  if (t === top && top > 0 && this.next(0) >= 0) return -1;   // the moving picture first, also on the processor
   if (t === top && top > 0 && this.speed * pace * this.tiers[t].w * this.tiers[t].h > .6) return -1;
   for (const h of this.around(t)) if (!this.shots[t].has(h) && this.tiers[t].data[h] && !(t < top && this.shots[top].has(h))) return h;
   return -1;
@@ -101,7 +103,7 @@ export class ScrollFilm {
   if (this.working[t] || !this.near) return; this.working[t] = true;
   try { for (let g = this.next(t); g >= 0 && this.live && this.near; g = this.next(t)) await this.decode(t, g); }
   catch { this.fails++; delete this.dec[t]; }
-  this.working[t] = false;
+  this.working[t] = false; if (t === 0 && this.tiers.length > 1 && this.live) this.run(this.tiers.length - 1);
   if (this.live && this.fails && this.fails < 8 && this.next(t) >= 0) setTimeout(() => this.run(t), 100);
  }
  private async decode(t: number, g: number) {
@@ -147,7 +149,7 @@ export async function openFilm(base: string, big: boolean): Promise<ScrollFilm |
   const r = await fetch(`${base}/film.json`); if (!r.ok) return null;
   const ix: Index = await r.json(), nav = navigator as Navigator & { connection?: { saveData?: boolean; downlink?: number }; deviceMemory?: number };
   const weak = nav.connection?.saveData || (nav.connection?.downlink ?? 10) < 3 || (nav.deviceMemory ?? 8) < 4;
-  const names = ['lo', (big && !weak) || !ix.sets.md ? 'hd' : 'md'].filter(n => ix.sets[n]), top = ix.sets[names[names.length - 1]];
+  const names = ['lo', ((big && !weak) || !ix.sets.md) && ix.sets.hd ? 'hd' : 'md'].filter(n => ix.sets[n]), top = ix.sets[names[names.length - 1]];
   const [a, h] = await Promise.all([chip(top, 'av1', ix.fps), chip(top, 'h264', ix.fps)]);
   for (const c of !a && h ? ['h264', 'av1'] as const : ['av1', 'h264'] as const) {
    const ok = await Promise.all(names.map(n => { const z = ix.sets[n]; return VideoDecoder.isConfigSupported({ codec: z[c].codec, codedWidth: z.w, codedHeight: z.h }).then(q => q.supported, () => false); }));

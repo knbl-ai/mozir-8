@@ -8,6 +8,7 @@
 // 24 fps, 313 frames; the page reads frames 1–281 and a 2 s hold: the camera settles at ~11.5 s), its own hold still
 // intro/hero.m916.webp and lines intro/lines.m916.json (1080 × 1920). Without a manifest the section shows its designed empty slot under the hero screen.
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { HOME, MEDIA, PROJECT, TODO } from './content';
 import { I, Icon, Slot, Todo, m916Hd, usePortrait } from './Parts';
 import s from './opening.module.css';
@@ -62,8 +63,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   const caps = man.captions ?? [];
   const cv = canvas.current, ctx = cv?.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let cur = 0, target = 0, hold = 0, raf = 0, live = true, shown = -1, moved = 0, snapped = true, segEnd = N - 1;
+  let cur = 0, target = 0, hold = 0, raf = 0, live = true, moved = 0, snapped = true, segEnd = N - 1;
   const sharp = man.sharpness?.length === N ? man.sharpness : null;
   // lines along the building's edges (intro/lines.json: traced on the first and last frames, followed by optical flow)
   const t0 = performance.now();
@@ -110,18 +110,8 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
    if (veil.current) veil.current.style.opacity = String((1 - ease(f / 9)) * (.62 + .38 * (1 - ease(load))));   // dark at first, settles, lifts as the flight begins
    void openOn;
   };
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < 40; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   if (!ctx || !cv) return;
-   const a = Math.floor(f), b = Math.min(N - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100;
-   if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
-  };
+  const pic = scrollFrames({ film: `solaire-intro${man.m916 ? '-m916' : ''}`, el, frames: N, big: man.m916 ? m916Hd() : wideScreen(), first: true, picture: i => `${MEDIA}/intro/${res}/${String(i + 1).padStart(4, '0')}.webp` });
+  const draw = (f: number) => { if (ctx) pic.draw(ctx, f); };
   const read = () => {
    const r = el.getBoundingClientRect();
    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
@@ -164,16 +154,11 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
    }
    raf = requestAnimationFrame(tick);
   };
-  for (let i = 0; i < N; i++) {
-   const im = new Image(); im.decoding = 'async';
-   if (i === 0) { im.fetchPriority = 'high'; im.onload = () => { shown = -1; draw(cur); }; }
-   im.src = `${MEDIA}/intro/${res}/${String(i + 1).padStart(4, '0')}.webp`; imgs.push(im);
-  }
   read();
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
   el.setAttribute('data-in', '');
-  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); pic.close(); };
  }, [man]);
 
  const heldIm = man?.segments?.find(g => g.t === 'hold') as { im?: string } | undefined;

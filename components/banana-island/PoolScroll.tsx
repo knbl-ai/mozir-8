@@ -23,6 +23,7 @@
 //   Phones upright with the 9:16 take (12-07): the table, drink and sunglasses arrive at the LOWER LEFT, under where the downloads
 //   sheet rises, so the sheet waits until the take has finished (.66) and the furnished terrace is seen whole first.
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { MEDIA } from './content';
 import { Edge, m916Hd, usePortrait, type Tone } from './Parts';
 import { Motif, Stitch } from './Brand';
@@ -33,8 +34,6 @@ import v from './villa.module.css';
 // shifted and re-sharpened) and that read as a "switch to image" (admin 12-03). The stage uses frames 1–93 and holds 93.
 const N16 = 93, N916 = 105;
 const dirFor = (m916: boolean) => `${MEDIA}/pool/${m916 ? `m916/v1/${m916Hd() ? 'hd' : 'md'}` : innerWidth > 900 ? 'hd' : 'md'}`;
-// frame 1, then every 8th, 4th, 2nd, then all: the order the frames are requested in
-const orderFor = (N: number) => { const o: number[] = [0], seen = new Set(o); for (const step of [8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); o.push(i); } if (!seen.has(N - 1)) o.splice(1, 0, N - 1); return o; };
 // admin 12-03 (2): the cards arrive DURING the pop-up phase, both at the same height (the 9:16 take: the downloads after it, above)
 const B = { take0: 0, take1: .62, cap: .20, dl: .27, form: .42 }, DL916 = .66;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -50,21 +49,11 @@ export default function PoolScroll({ top, bottom }: { top: Tone; bottom: Tone })
  useEffect(() => {
   const el = root.current, cv = canvas.current, ctx = cv?.getContext('2d');
   if (!el || !cv || !ctx || portrait === undefined) return;
-  const m916 = portrait, N = m916 ? N916 : N16, ORDER = orderFor(N), dl = m916 ? DL916 : B.dl;
+  const m916 = portrait, N = m916 ? N916 : N16, dl = m916 ? DL916 : B.dl;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let cur = 0, target = 0, raf = 0, live = true, shown = -1, p = 0;
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < N; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   const a = Math.floor(f), b = Math.min(N - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100;
-   if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
-  };
+  let cur = 0, target = 0, raf = 0, live = true, p = 0;
+  const DIR = dirFor(m916), pic = scrollFrames({ film: `villa-pool${m916 ? '-m916' : ''}`, el, frames: N, big: m916 ? m916Hd() : wideScreen(), picture: i => `${DIR}/${String(i + 1).padStart(4, '0')}.webp` });
+  const draw = (f: number) => pic.draw(ctx, f);
   const read = () => {
    // progress ends where the curved bottom edge reaches the screen, so the furnished view is whole at 100 %; the last stretch
    // of scroll (the edge's height) holds it while the next band's curve rises over it
@@ -84,17 +73,10 @@ export default function PoolScroll({ top, bottom }: { top: Tone; bottom: Tone })
    draw(cur);
    raf = requestAnimationFrame(tick);
   };
-  const DIR = dirFor(m916);
-  for (let i = 0; i < N; i++) imgs.push(new Image());
-  // progressive: a few requests at a time, in ORDER; every arrival redraws if it is nearer the wanted frame
-  let next = 0;
-  const load = () => { if (!live || next >= ORDER.length) return; const i = ORDER[next++], im = imgs[i]; im.decoding = 'async';
-   im.onload = im.onerror = () => { shown = -1; load(); }; im.src = `${DIR}/${String(i + 1).padStart(4, '0')}.webp`; };
-  for (let k = 0; k < 6; k++) load();
   read();
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
-  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); pic.close(); };
  }, [phone, portrait]);
 
  const skip = () => { const el = root.current; if (el) scrollTo({ top: el.getBoundingClientRect().bottom + scrollY - innerHeight, behavior: 'smooth' }); };
