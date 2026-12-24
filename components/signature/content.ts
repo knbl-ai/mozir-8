@@ -37,7 +37,7 @@ export const FORMATS = {
 export const FILM = {
  label: 'The campaign film', note: '',
  chapters: [{ name: 'Marketing', at: 3 }, { name: 'Technology', at: 21 }, { name: 'Expertise', at: 41.3 }],      // seconds of the film
- speech: [[0.30, 3.89], [4.30, 12.62], [13.30, 18.53], [21.80, 26.73], [28.60, 31.18], [33.80, 39.45], [42.10, 50.48], [52.60, 58.45]] as [number, number][],      // when the narrator speaks (film-v2/voice.mp4)
+ speech: [[0.25, 9.3], [10.7, 17.95], [21.4, 29.05], [30.7, 39.0], [40.3, 49.9], [51.05, 58.65]] as [number, number][],      // when the narrator speaks (film-v3/voice.mp4)
 };
 // Scroll 2's first frame (the film is not made yet)
 export const PLAN = { eyebrow: 'Technology', title: 'It starts with the architect’s plan.', note: 'First frame of Scroll 2 · the camera will drop to the door, walk in towards the terrace, and the drawing becomes the home' };

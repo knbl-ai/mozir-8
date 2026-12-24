@@ -23,7 +23,7 @@ import { film } from './media';
 import s from './landing.module.css';
 
 // The campaign film (English for every visitor), told in the same three parts as the page; the buttons under it open each part. Phones get the 720p cut.
-const FILM = '/projects/signature/film-v2';
+const FILM = '/projects/signature/film-v3';
 const CHAPTERS = [3, 21, 41.3];      // seconds of the film
 function PromoFilm({ t, names, start, onStart }: { t: LandingCopy['hero']; names: string[]; start: number | null; onStart: (at: number) => void }) {
  const video = useRef<HTMLVideoElement>(null);
@@ -35,8 +35,8 @@ function PromoFilm({ t, names, start, onStart }: { t: LandingCopy['hero']; names
    {start !== null
     ? <video ref={video} className={s.filmMedia} controls autoPlay playsInline poster={`${FILM}/poster.webp`} aria-label={t.filmLabel}
       onLoadedMetadata={e => { e.currentTarget.currentTime = start; }} onTimeUpdate={e => { const at = e.currentTarget.currentTime; setNow(CHAPTERS.findLastIndex(c => at >= c - 0.05)); }}>
-      <source src={film(`${FILM}/campaign-film-narrated-720.mp4`)} type="video/mp4" media="(max-width: 800px)" />
-      <source src={film(`${FILM}/campaign-film-narrated.mp4`)} type="video/mp4" />
+      <source src={film(`${FILM}/film-narrated-720.mp4`)} type="video/mp4" media="(max-width: 800px)" />
+      <source src={film(`${FILM}/film-narrated.mp4`)} type="video/mp4" />
      </video>
     : <button type="button" className={s.filmStart} onClick={() => onStart(0)} aria-label={`${t.play}: ${t.filmLabel}`}>
       <img src={`${FILM}/poster.webp`} alt="" className={s.filmMedia} />
