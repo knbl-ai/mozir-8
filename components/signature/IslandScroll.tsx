@@ -88,7 +88,7 @@ export default function IslandScroll({ onGo }: { onGo: (id: 'enquire' | 'creativ
   // the film itself where the browser can play it frame by frame; the pictures (four times the weight) where it cannot
   let film: ScrollFilm | null = null, unfollow = () => {};
   const pictures = () => { for (let k = 0; k < 6; k++) pump(); };
-  openFilm(base, set === 'hd').then(f => {
+  openFilm(`${MEDIA}/scroll-v1/${man.m916 ? 'intro-m916' : 'intro'}`, set === 'hd').then(f => {
    if (!live) return f?.close();
    if (!f) return pictures();
    film = f; f.seek(Math.round(Math.min(N - 1, cur * fps))); unfollow = follow(f, el);
@@ -142,6 +142,8 @@ export default function IslandScroll({ onGo }: { onGo: (id: 'enquire' | 'creativ
  if (man === null) return <section className={s.introEmpty} aria-label="The island"><Empty /></section>;
  return <section ref={root} className={s.intro} data-m916={man?.m916 || undefined} aria-label="The island">
   <div className={s.stage}>
+   {/* the first frame as a picture, on the screen before any script has run; the canvas covers it */}
+   <picture><source media="(max-aspect-ratio: 1/1)" srcSet={`${MEDIA}/intro-m916/md/0001.webp`} /><img className={s.canvas} src={`${MEDIA}/intro/md/0001.webp`} alt="" fetchPriority="high" style={{ objectFit: 'cover' }} /></picture>
    <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
    {/* a brand line along the edges of the mark: the island on the first frame, the building on the last (traced on frames 1 and 745, 1920 × 1080) */}
    <svg className={s.edges} viewBox={`0 0 ${box[0]} ${box[1]}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">

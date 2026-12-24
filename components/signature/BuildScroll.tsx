@@ -58,7 +58,7 @@ export default function BuildScroll() {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: '150% 0px' });
   // the film where the browser can play it frame by frame, else the pictures
   let film: ScrollFilm | null = null, unfollow = () => {};
-  openFilm(`${MEDIA}/${tall ? 'build-m916' : 'build'}`, !tall && set === 'hd').then(f => { if (!live) return f?.close(); if (!f) { if (tall) wide(); else io.observe(el); return; } film = f; unfollow = follow(f, el); });
+  openFilm(`${MEDIA}/scroll-v1/${tall ? 'build-m916' : 'build'}`, !tall && set === 'hd').then(f => { if (!live) return f?.close(); if (!f) { if (tall) wide(); else io.observe(el); return; } film = f; unfollow = follow(f, el); });
 
   // a browser that cannot play the upright film gets the wide one
   const wide = () => { fetch(`${MEDIA}/build/manifest.json`).then(r => r.ok ? r.json() : null).then(m => { if (live) setMan(m); }).catch(() => {}); };

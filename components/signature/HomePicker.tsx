@@ -59,7 +59,7 @@ export default function HomePicker() {
   <header className={s.pickHead}><h3 className={s.h3}>{SELECTOR.title}</h3><p>{SELECTOR.text}</p></header>
 
   <div className={s.tower}>
-   <img src={`${MEDIA}/home/tower.webp`} width={1400} height={2260} alt="The upper floors of a wide glass residential tower at sunset, palms on its roof; the home on floor 30 is open and lit" />
+   <img src={`${MEDIA}/home/tower.webp`} loading="lazy" width={1400} height={2260} alt="The upper floors of a wide glass residential tower at sunset, palms on its roof; the home on floor 30 is open and lit" />
    <svg className={s.towerLine} viewBox="0 0 1400 2260" aria-hidden="true">
     <defs><linearGradient id="pickFloor" x1="0" x2="1"><stop offset="0" stopColor="#ff9a68" stopOpacity=".5" /><stop offset=".45" stopColor="#ee6a2b" stopOpacity=".42" /><stop offset="1" stopColor="#ee6a2b" stopOpacity=".78" /></linearGradient></defs>
     {FLOORS.map(f => <path key={f.n} data-on={f.n === now || undefined} data-free={f.n === OPEN || undefined} d={f.d} {...floorHover(f.n)} onClick={() => pick(f.n)} />)}
@@ -81,12 +81,12 @@ export default function HomePicker() {
    <div className={s.view} ref={view} data-off={open ? undefined : ''}>
     <div className={s.scene}>
      <div className={s.home}>
-      <img src={`${MEDIA}/home/home.webp`} width={1220} height={1040} alt="Residence 30A in 3D with its ceiling removed, seen from above" />
+      <img src={`${MEDIA}/home/home.webp`} loading="lazy" width={1220} height={1040} alt="Residence 30A in 3D with its ceiling removed, seen from above" />
       <svg viewBox="0 0 1220 1040" aria-hidden="true">
        <path className={s.homeDim} data-on={hot ? '' : undefined} fillRule="evenodd" d={`M0 0H1220V1040H0Z${(hot ?? ROOMS[0]).d}`} />
        {ROOMS.map(r => <path key={r.id} className={s.room} data-on={r.id === hot?.id || undefined} d={r.d} pathLength={1} {...roomHover(r.id)} onClick={() => enter(r.id)} />)}
       </svg>
-      <img className={s.planOff} src={`${MEDIA}/home/plan.webp`} width={1220} height={1040} alt="" />
+      <img className={s.planOff} src={`${MEDIA}/home/plan.webp`} loading="lazy" width={1220} height={1040} alt="" />
       {ROOMS.map((r, i) => <button type="button" key={r.id} className={s.pin} data-on={r.id === hot?.id || undefined} data-load={(dive === 'load' && r.id === room) || undefined} style={{ left: `${r.pin[0] / 12.2}%`, top: `${r.pin[1] / 10.4}%`, ['--i' as string]: i }} tabIndex={open && dive === 'off' ? 0 : -1} aria-label={`Play the video of the ${r.name.toLowerCase()}, ${r.m2} square metres`} {...roomHover(r.id)} onFocus={() => warm(r.id)} onClick={() => enter(r.id)}><i><Play /></i><b>{r.name}</b></button>)}
      </div>
      {ROOMS.map(r => <video key={r.id} ref={v => { films.current[r.id] = v; }} className={s.dive} data-on={r.id === room || undefined} aria-hidden={r.id !== room || undefined} src={`${MEDIA}/home/${r.dive}`} muted playsInline preload="none" aria-label={`A walk through the ${r.name.toLowerCase()} of ${HOME.name}`} onPlaying={() => { if (playing.current === r.id) setDive('on'); }} onEnded={() => { if (playing.current === r.id) surface(); }} onError={() => { if (playing.current === r.id) surface(); }} />)}

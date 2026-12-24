@@ -14,4 +14,8 @@ export const metadata: Metadata = {
  },
  twitter: { card: 'summary_large_image' },
 };
-export default function Page() { return <SignatureSite />; }
+// the opening film's lists, asked for with the page itself instead of one after the other once the scripts run
+const LISTS = [['(min-aspect-ratio: 1001/1000)', 'intro'], ['(max-aspect-ratio: 1/1)', 'intro-m916']];
+export default function Page() {
+ return <>{LISTS.flatMap(([media, dir]) => [`${dir}/manifest.json`, `scroll-v1/${dir}/film.json`].map(f => <link key={f} rel="preload" as="fetch" crossOrigin="anonymous" media={media} href={`/projects/signature/${f}`} />))}<SignatureSite /></>;
+}
