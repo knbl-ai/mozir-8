@@ -16,7 +16,7 @@ import DimensionLine from './DimensionLine';
 import Process from './Process';
 import Package from './Package';
 import StylesSection from './StylesSection';
-import Pillar, { HeroMark, HeroTitle, PILLAR_IDS, PlanToHome, usePillarTurn } from './pillars';
+import Pillar, { HeroMark, HeroPillars, ORDER, PILLAR_IDS, PlanToHome, usePillarTurn } from './pillars';
 import TrialForm from './TrialForm';
 import WhatsAppButton from './WhatsAppButton';
 import { film } from './media';
@@ -100,7 +100,7 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
   <header ref={header} className={s.header} data-scrolled={scrolled || undefined}>
    <Link href="/" className={s.brand} aria-label="residence.tech"><Logo /></Link>
    <nav className={s.nav} aria-label="Main">
-    {t.pillars.map((c, i) => <a key={c.name} href={`#${PILLAR_IDS[i]}`} aria-current={here === PILLAR_IDS[i] || undefined}>{c.name}</a>)}
+    {ORDER.map(i => <a key={i} href={`#${PILLAR_IDS[i]}`} aria-current={here === PILLAR_IDS[i] || undefined}>{t.pillars[i].name}</a>)}
     <a href="#projects" aria-current={here === 'projects' || undefined}>{t.nav.projects}</a>
    </nav>
    <LanguageSwitch id="home-lang" compact />
@@ -111,8 +111,8 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
    <section className={s.hero}>
     <div className={s.heroStage}>
      <div className={s.heroWords}>
-      <HeroTitle pillars={t.pillars} turn={turn} />
-      <p className={s.lede}>{t.hero.ledeLead && <strong className={s.ledeLead}>{t.hero.ledeLead[0]}<u>{t.hero.ledeLead[1]}</u>{t.hero.ledeLead[2]}</strong>}{t.hero.lede}</p>
+      <h1 className={s.title}>{t.hero.title[0]} <em>{t.hero.title[1]}</em></h1>
+      <p className={s.lede}>{t.hero.sub}</p>
       <div className={s.heroActions}>
        <Button href="#try">{t.hero.cta}</Button>
        <Button variant="ghost" icon={Play} onClick={watch}>{t.hero.watch}</Button>
@@ -120,17 +120,18 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
      </div>
      <div className={s.heroMark}><HeroMark turn={turn} /></div>
     </div>
+    <HeroPillars pillars={t.pillars} turn={turn} />
     <PromoFilm t={t.hero} names={t.pillars.map(c => c.name)} start={start} onStart={setStart} />
    </section>
 
    {/* The page in three parts, one per pillar; each opens with its message and proves it with the work */}
+   <Pillar part={1} c={t.pillars[1]} tone="forest" aside={<PlanToHome t={t.compare} />}>
+    <Process t={t.process} />
+   </Pillar>
    <Pillar part={0} c={t.pillars[0]} tone="paper">
     <Package t={t.package} spinFrames={spinFrames} buildingFrames={baronTurn} />   {/* the building card: HaBaron Hirsh's drone turn */}
    </Pillar>
    <FilmsSection />
-   <Pillar part={1} c={t.pillars[1]} tone="forest" aside={<PlanToHome t={t.compare} />}>
-    <Process t={t.process} />
-   </Pillar>
    <Pillar part={2} c={t.pillars[2]} tone="sage">
     <StylesSection />
    </Pillar>

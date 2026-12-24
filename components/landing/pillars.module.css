@@ -1,14 +1,16 @@
 /* The three pillars on the landing (hero + the page's three parts). Tokens come from the landing's .page. */
 
-/* Hero headline: three names, each a link to its part of the page */
-.title { font-size: clamp(44px, 7.5vw, 118px); line-height: 0.98; font-weight: 640; font-stretch: 125%; letter-spacing: -0.05em; }
-.word { display: block; width: fit-content; color: var(--forest); text-decoration: none; transition: color 0.45s var(--ease); animation: rise 0.9s var(--ease) both; animation-delay: calc(var(--i) * 110ms); }
-.word[data-on] { color: var(--orange); }
-:global(html[lang=he]) .title { font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; font-size: clamp(56px, 8.4vw, 134px); }
-@keyframes rise { from { opacity: 0; transform: translateY(0.3em); } to { opacity: 1; transform: none; } }
-.phrase { display: grid; margin: clamp(20px, 2.4vw, 32px) 0 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.25; font-weight: 560; font-stretch: 112%; letter-spacing: -0.02em; color: var(--ink); }
-.phrase span { grid-area: 1 / 1; opacity: 0; transform: translateY(0.4em); transition: opacity 0.2s, transform 0.2s; }
-.phrase span[data-on] { opacity: 1; transform: none; transition: opacity 0.45s var(--ease) 0.15s, transform 0.6s var(--ease) 0.15s; }
+/* The three pillars under the headline */
+.trio { list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: clamp(14px, 1.8vw, 24px); background: var(--sage); overflow: hidden; }
+.trio a { position: relative; display: grid; align-content: start; gap: 16px; height: 100%; padding: clamp(22px, 2.4vw, 34px); color: inherit; text-decoration: none; }
+.trio a::before { content: ''; position: absolute; inset-inline: 0; top: 0; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease); }
+:global([dir=rtl]) .trio a::before { transform-origin: right; }
+.trio a[data-on]::before { transform: none; }
+.trio a:focus-visible { outline-offset: -4px; }
+.trio svg { color: var(--orange); }
+.trio strong { display: block; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; font-weight: 620; font-stretch: 116%; letter-spacing: -0.03em; color: var(--forest); }
+:global(html[lang=he]) .trio strong { font-weight: 600; letter-spacing: -0.01em; }
+.trio strong + span { display: block; margin-top: 10px; max-width: 34ch; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 
 /* The mark as three windows; the current one steps outwards in full colour, the others wait under a forest veil */
 .heroMark { display: block; width: 100%; height: auto; overflow: visible; }
@@ -47,6 +49,7 @@ section.band[data-tone] { max-width: none; margin: 0; padding-inline: 0; }
 
 .message { margin-top: clamp(28px, 4vw, 56px); }
 .words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(40px, 6vw, 96px); }
+.words[data-plain] { grid-template-columns: 1fr; }
 .text { margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
 .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .points li { display: grid; align-content: start; gap: 14px; }
@@ -86,14 +89,14 @@ section.band[data-tone] { max-width: none; margin: 0; padding-inline: 0; }
   .text { max-width: 52ch; }
 }
 @media (max-width: 640px) {
-  .title { font-size: 13.4vw; }
-  :global(html[lang=he]) .title { font-size: 17.5vw; }
+  .trio { grid-template-columns: 1fr; }
+  .trio a { grid-template-columns: auto 1fr; gap: 18px; }
   .points { grid-template-columns: 1fr; }
   .points li { grid-template-columns: auto 1fr; gap: 18px; }
   .heading { font-size: 10.4vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .word, .sign[data-in] path[data-on] { animation: none; }
-  .block, .veil, .built, .phrase span { transition: none; }
+  .sign[data-in] path[data-on] { animation: none; }
+  .block, .veil, .built, .trio a::before { transition: none; }
   .block[data-on] .built { transition: none; }
 }

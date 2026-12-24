@@ -2,34 +2,37 @@
 // The three pillars on the landing. The mark's three blocks stand for them everywhere: three windows in the hero, a sign beside each heading.
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
+import { Cpu, DraftingCompass, Route } from 'lucide-react';
 import { PARTS, PILLAR_ICONS, type IconName, type Part } from '@/components/brand/pillars';
 import type { LandingCopy, PillarCopy } from './copy';
 import s from './pillars.module.css';
 
+/** The order they are told in, on the page and in the menu (the numbers are the mark's blocks) */
+export const ORDER: Part[] = [1, 0, 2];
+const SIGNS = [Route, Cpu, DraftingCompass];
 export const PILLAR_IDS = ['marketing', 'technology', 'expertise'] as const;
 const PICS = '/projects/signature';
 const HOLD = 3600;      // how long the hero stays on one pillar
 
 // Which pillar the hero shows: it moves on by itself until the visitor points at one; still for reduced motion.
 export function usePillarTurn() {
- const [on, setOn] = useState<Part>(0);
+ const [on, setOn] = useState<Part>(ORDER[0]);
  const [held, setHeld] = useState(false);
  useEffect(() => {
   if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const id = setTimeout(() => setOn(n => ((n + 1) % 3) as Part), HOLD);
+  const id = setTimeout(() => setOn(n => ORDER[(ORDER.indexOf(n) + 1) % 3]), HOLD);
   return () => clearTimeout(id);
  }, [on, held]);
  return { on, pick: (i: Part) => { setOn(i); setHeld(true); }, release: () => setHeld(false) };
 }
 export type Turn = ReturnType<typeof usePillarTurn>;
 
-/** The headline: the three names, one under the other; the current one is orange and finishes its sentence below. */
-export function HeroTitle({ pillars, turn }: { pillars: LandingCopy['pillars']; turn: Turn }) {
- return <>
-  <h1 className={s.title}>{pillars.map((p, i) => <a key={p.name} href={`#${PILLAR_IDS[i]}`} className={s.word} data-on={turn.on === i || undefined} style={{ '--i': i } as React.CSSProperties}
-   onPointerEnter={e => e.pointerType === 'mouse' && turn.pick(i as Part)} onPointerLeave={turn.release} onFocus={() => turn.pick(i as Part)} onBlur={turn.release}>{p.name}.{' '}</a>)}</h1>
-  <p className={s.phrase} aria-hidden>{pillars.map((p, i) => <span key={p.name} data-on={turn.on === i || undefined}>{p.name} {p.title}</span>)}</p>
- </>;
+/** The three pillars under the headline; the current one is marked, and its window in the mark is lit. */
+export function HeroPillars({ pillars, turn }: { pillars: LandingCopy['pillars']; turn: Turn }) {
+ return <ul className={s.trio}>{ORDER.map(i => { const p = pillars[i], Icon = SIGNS[i]; return <li key={p.name}>
+  <a href={`#${PILLAR_IDS[i]}`} data-on={turn.on === i || undefined} onPointerEnter={e => e.pointerType === 'mouse' && turn.pick(i)} onPointerLeave={turn.release} onFocus={() => turn.pick(i)} onBlur={turn.release}>
+   <Icon size={38} strokeWidth={1.7} aria-hidden /><span><strong>{p.name}.</strong><span>{p.short}</span></span>
+  </a></li>; })}</ul>;
 }
 
 /** The mark as three windows: the project's film picture, the plan that becomes a home, the designed room. */
@@ -67,8 +70,8 @@ export default function Pillar({ part, c, tone, aside, children }: { part: Part;
   <header className={s.head}>
    <h2 id={`${id}-title`} className={s.heading}><span className={s.name}><Sign part={part} />{c.name}</span>{' '}<span className={s.rest}>{c.title}</span></h2>
    <div className={s.message} data-aside={aside ? '' : undefined}>
-    <div className={s.words}>
-     <p className={s.text}>{c.text}</p>
+    <div className={s.words} data-plain={c.text ? undefined : ''}>
+     {c.text && <p className={s.text}>{c.text}</p>}
      <ul className={s.points}>{c.points.map(([icon, title, body]) => <li key={title}><PointIcon name={icon} /><div><h3>{title}</h3><p>{body}</p></div></li>)}</ul>
     </div>
     {aside}
