@@ -14,7 +14,7 @@ import { INTRO, MEDIA } from './content';
 import { follow, openFilm, type ScrollFilm } from './film';
 import { drawRoute, type Route } from './route';
 import { BRINGING, TO_LIFE } from './outlines';
-import { PARTS } from './PillarMark';   // the mark's three parts = the three pillars
+import { PARTS } from '@/components/brand/pillars';
 import ScrollSign from './ScrollSign';
 import s from './signature.module.css';
 

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, type Variants } from 'motion/react';
 import { Check, FileText, Link2, RotateCcw } from 'lucide-react';
+import { PARTS } from '@/components/brand/pillars';
 import Button from './Button';
 import { FilmIcon, ImagesIcon, BuildingIcon, LanguagesIcon, ModelIcon, SiteIcon } from './icons';
 import type { DeliverableKey, LandingCopy } from './copy';
@@ -10,8 +11,6 @@ import s from './landing.module.css';
 const ICONS: [DeliverableKey, (p: { size?: number }) => React.ReactNode][] = [
  ['film', FilmIcon], ['model', ModelIcon], ['images', ImagesIcon], ['building', BuildingIcon], ['site', SiteIcon], ['languages', LanguagesIcon],
 ];
-// The courtyard mark, split into its three blocks so it can build itself.
-const BLOCKS = ['M0 26H46V108H32V127H71V166H0Z', 'M55 0H168V67H122V46H55Z', 'M122 76H168V185H97V127H122Z'];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const T = { doc: 0, progress: 0.15, wireIn: 0.7, blocks: 0.9, wireOut: 1.15, pkg: 1.2, icons: 1.3 };
@@ -52,7 +51,7 @@ function Flow({ t }: { t: LandingCopy['process'] }) {
    <span className={s.wire}><motion.i variants={grow} custom={at(T.wireIn)} /><motion.i className={s.wireY} variants={growY} custom={at(T.wireIn)} /></span>
    <motion.div className={s.node} variants={pop} custom={at(T.blocks - 0.2)}>
     <svg viewBox="-20 -20 208 225" className={s.nodeMark}>
-     {BLOCKS.map((d, i) => <motion.path key={d} d={d} variants={pop} custom={at(T.blocks + i * 0.08)} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />)}
+     {PARTS.map((d, i) => <motion.path key={d} d={d} variants={pop} custom={at(T.blocks + i * 0.08)} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />)}
     </svg>
     {t.engine.note && <motion.span className={s.nodeNote} variants={rise} custom={at(T.blocks + 0.25)}>{t.engine.note}</motion.span>}
    </motion.div>
