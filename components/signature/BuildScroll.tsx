@@ -1,5 +1,5 @@
 'use client';
-// Scroll 3 · The room furnishes itself (Architecture): camera locked, an empty penthouse salon with its curtains
+// Scroll 3 · The room furnishes itself (Expertise): camera locked, an empty penthouse salon with its curtains
 // closed → carpet, sofas, table, fireplace, chairs, daybed, painting, olive tree, brass mobile → the curtains part on the sunset.
 // The same principle as Scroll 1 (a take cut into frames, drawn on a canvas by scroll position), played slowly: SLOW svh of
 // scroll per second of film. Media contract (public/projects/signature/README.md): build/manifest.json = { frames, fps, sets }

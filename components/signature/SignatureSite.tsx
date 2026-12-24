@@ -1,7 +1,7 @@
 'use client';
 // /landmark: the luxury version of the residence.tech landing (RESID-59). Three messages, one per section, each told the same way:
 // message + three points → its picture → what the client gets. Scroll 1 · The island opens the page; Marketing = the campaign film;
-// Technology = Scroll 2 (plan → home) + the home selector; Architecture = Scroll 3 (the room furnishes itself); then the enquiry.
+// Technology = Scroll 2 (plan → home) + the home selector; Expertise = Scroll 3 (the room furnishes itself); then the enquiry.
 // Look: residence.tech's own (admin, 2026-12-22): paper, forest, signal orange, Archivo + Plex Mono, line icons, drafting grid.
 import { useCallback, useEffect, useRef } from 'react';
 import Logo, { Mark } from '@/components/brand/Logo';
@@ -59,7 +59,7 @@ export default function SignatureSite() {
    <PlanPreview />
    <section className={s.pickBand}><HomePicker /></section>
 
-   {/* 5 · Architecture: Scroll 3, the room furnishes itself */}
+   {/* 5 · Expertise: Scroll 3, the room furnishes itself */}
    <section className={`${s.band} ${s.sage}`}><Message c={KNOWLEDGE} part={2} /></section>
    <BuildScroll />
 

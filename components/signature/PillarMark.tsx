@@ -1,5 +1,5 @@
 // The mark as a sign for the three pillars (the same reading as on the last frame of Scroll 1): left part = Marketing, top = Technology,
-// right = Architecture. The parts slide together before the heading arrives, then the section's own part hops and turns orange.
+// right = Expertise. The parts slide together before the heading arrives, then the section's own part hops and turns orange.
 import s from './signature.module.css';
 
 export const PARTS = ['M0 26H46V108H32V127H71V166H0Z', 'M55 0H168V67H122V46H55Z', 'M122 76H168V185H97V127H122Z'];
