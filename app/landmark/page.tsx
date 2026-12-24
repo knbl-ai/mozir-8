@@ -8,7 +8,7 @@ export const metadata: Metadata = {
  robots: { index: false, follow: false },
  // the card shown when the link is shared; messengers keep it for long, so a new picture needs a new file name
  openGraph: {
-  type: 'website', siteName: 'residence.tech', url: '/landmark',
+  type: 'website', siteName: 'residence.tech', url: 'https://prime.residence.tech/',
   title: 'Bringing luxury real estate to life', description: 'Films, measured visuals and sales pages for landmark residences.',
   images: [{ url: '/projects/signature/share/landmark-2.jpg', width: 1200, height: 630, alt: 'An island city in the shape of the residence.tech mark' }],
  },
