@@ -10,7 +10,7 @@ export const metadata: Metadata = {
  title: 'We turn real estate projects into digital experiences that sell · residence.tech',
  openGraph: {
   title: 'We turn real estate projects into digital experiences that sell',
-  description: 'Powered by three superpowers that rarely come together: technology, marketing and expertise.',
+  description: 'Powered by 3 superpowers that rarely come together: technology, marketing and expertise.',
   siteName: 'residence.tech',
   images: ['/landing/poster-en.webp'],
  },
