@@ -66,6 +66,7 @@
 .eLine { fill: none; stroke: var(--orange); stroke-width: 4; stroke-linejoin: miter; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .eFill { fill: var(--orange); opacity: 0; }
 .e0 { opacity: calc(1 - var(--s, 0) * 7); }   /* the moving outline on the canvas takes over at once */
+.intro[data-off] .e0 { visibility: hidden; }
 .e0 .eLine { animation: edgeDraw 1.5s calc(.5s + var(--i) * .28s) cubic-bezier(.45, 0, .2, 1) forwards; }
 .e0 .eFill { animation: edgeFlash 1.6s calc(1.5s + var(--i) * .28s) ease-out; }
 @keyframes edgeDraw { to { stroke-dashoffset: 0; } }
@@ -135,8 +136,10 @@
   .skip { bottom: auto; top: 76px; } .intro .skip { opacity: calc(var(--s, 0) - clamp(0, var(--e, 0) * 5, 1)); }   /* the slogan stands there on the first screen */
 }
 
-/* upright phones with their own 9:16 take (not made yet): the picture is whole again, so texts go back to shares of the picture */
-.intro[data-m916] .pic { --W: max(100cqw, 56.25cqh); --H: max(100cqh, 177.778cqw); width: var(--W); height: var(--H); }
+/* the upright take: --W and --H are its own size, texts still go by the screen; the paper light starts on the water under the building */
+.intro[data-m916] .pic { --W: max(100cqw, 56.25cqh); --H: max(100cqh, 177.778cqw); }
+.intro[data-m916] .stage::after { top: 68%; }
+.intro[data-m916] .cap[data-cap='c4'] { top: 77%; text-shadow: 0 1px 2px rgb(8 14 28 / .75), 0 0 14px rgb(8 14 28 / .6), 0 0 30px rgb(8 14 28 / .5); }   /* over palms and a pale quay */
 
 /* ───────── Scroll 3 · the room furnishes itself (same stage, canvas and picture box as Scroll 1) ───────── */
 /* Scroll 2: 30 seconds at 42svh per second plus the pinned viewport. */
@@ -162,6 +165,9 @@
 .planFill i svg[data-solid] { position: absolute; left: 0; top: 0; color: #ff9a68; clip-path: inset(-10% calc(100% - var(--f, 0) * 100%) -10% -2%); }
 /* upright phones: the picture is a band across the middle, the titles stand on the green under it */
 @media (max-aspect-ratio: 1/1) { .planCaps .cap[data-cap] { left: 6%; right: 6%; top: calc(100% + 26px); translate: none; } .planCaps .cap .capTitle { font-size: min(8.2vw, 58px); white-space: nowrap; } .cap .planFill b { flex-wrap: wrap; gap: .1em .2em; } }
+/* phones: the walk fills the screen; the words stand on the bare floor (p1, p2) and in the sky (p3) */
+.planPrev[data-m916] :is(.planCanvas, .planPrevFrame) { object-fit: cover; }
+.planPrev[data-m916] .planCaps { width: 100vw; height: 100svh; } .planPrev[data-m916] .cap[data-cap] { left: 24px; right: 24px; top: 76%; } .planPrev[data-m916] .cap[data-cap='p3'] { top: 15%; }
 .build { position: relative; height: var(--len, 900svh); background: #2a1c10; }
 /* the story over the film (BuildStory.tsx): --u is the scroll's second, --a and --b a stroke's own; --p is how much of it is drawn, --o whether it is still there */
 .page .story { --ink-on-gold: #21301f; width: var(--W); height: var(--H); text-shadow: none; } .sketch { inset: 0; width: 100%; height: 100%; max-width: none; }   /* on phones .pic shrinks to the screen; this one stays on the picture, its drawings are tied to it */
@@ -187,8 +193,13 @@
 @media (max-aspect-ratio: 1/1) {
   .say[data-cap] { left: calc(var(--cx) + 22px); width: calc(100cqw - 44px); translate: none; } .say[data-cap='b3'] { top: 38%; } .sayTitle { font-size: clamp(26px, 7.4cqw, 52px); } .sayIcon { width: 60px; margin-bottom: 10px; } .buyer { font-size: 15px; } .buyer li > span { width: 54px; } .buyer li + li::before { right: calc(50% + 33px); top: 26px; width: calc(100% - 66px); } .reason { font-size: 15px; } .say[data-cap='b3'] .sayTitle > span { text-wrap: balance; }
   .buyer { justify-content: space-between; margin-top: 18px; } .buyer li { width: 33%; }
-  .reason:not(:nth-of-type(2)) { display: none; }   /* only the table stands in the visible strip */
+  .build:not([data-m916]) .reason:not(:nth-of-type(2)) { display: none; }   /* only the table stands in the visible strip */
 }
+/* the upright furnishing film: the picture's box is upright too */
+.build[data-m916] .pic { --W: max(100cqw, 56.25cqh); --H: max(100cqh, 177.778cqw); }
+/* on the curtain, clear of the dark walnut wall */
+.build[data-m916] .say:is([data-cap='b1'], [data-cap='b2']) { left: 21%; width: calc(79% - var(--cx) - 12px); top: max(13%, calc(var(--cy) + 104px)); } .build[data-m916] .say:is([data-cap='b1'], [data-cap='b2']) .sayTitle { font-size: min(6.9cqw, 46px); } .build[data-m916] .say[data-cap='b3'] { top: 37%; }
+@media (max-height: 700px) { .build[data-m916] .say:is([data-cap='b1'], [data-cap='b2']) { top: calc(var(--cy) + 66px); } .build[data-m916] .sayIcon { width: 46px; } }
 
 /* ───────── the bands ───────── */
 .band { position: relative; z-index: 1; padding: clamp(72px, 8.5vw, 150px) 0; background-color: var(--paper); }
