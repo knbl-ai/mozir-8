@@ -149,8 +149,10 @@ const PH1_STILLS: Still[] = [
 // figure was not read for a variant (ground-floor gardens, other balconies) the figure is left out, not guessed.
 const A_BASE = { area: 133.7, outdoorArea: 15.8, outdoor: balcony };
 const B_BASE = { area: 124.5, outdoorArea: 15.8, outdoor: balcony };
+// The film draws the typical plan, so it belongs to floors 2–13 only (floor 1 has its own plan).
+const A_FILM = { src: `${BASE}/media/a/film1/type-a.mp4`, poster: `${BASE}/media/a/film1/poster.webp`, res: '1080p' as const };
 export const MEDIA: Record<string, HomeMedia> = {
- A: { ...A_BASE, plan: `${BASE}/media/plans/h1/A-h.webp`, source: shown('A'), stills: A_STILLS },
+ A: { ...A_BASE, film: A_FILM, plan: `${BASE}/media/plans/h1/A-h.webp`, source: shown('A'), stills: A_STILLS },
  A01: { ...A_BASE, plan: `${BASE}/media/plans/h1/A01-h.webp`, source: shown('A'), stills: A_STILLS },
  A00: { area: 133.7, plan: `${PLANS}/A00.webp`, outdoor: { en: 'Private garden', he: 'גינה פרטית' }, stills: [] },
  B: { ...B_BASE, plan: `${PLANS}/B.webp`, source: shown('B'), stills: B_STILLS },
