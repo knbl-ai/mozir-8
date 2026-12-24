@@ -242,6 +242,10 @@
 } }
 @keyframes filmOpen { from { clip-path: inset(0 var(--gutter) round 28px); } to { clip-path: inset(0 0 round 0px); } }
 .filmKeys { position: absolute; left: calc(var(--gutter) - 10px); bottom: clamp(10px, 2.4vw, 40px); display: flex; }
+.chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 36px); width: min(100%, 100svh * 16 / 9); margin-inline: auto; padding: 8px var(--gutter) 0; }
+.page .chapter { position: relative; display: flex; align-items: baseline; gap: 10px; min-width: 0; height: 60px; padding-top: 22px; font-size: 17px; color: var(--ink2); text-align: left; transition: color .25s; } .page .chapter:hover, .page .chapter[aria-current] { color: var(--ink); }
+.chapter small { font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapter i { position: absolute; inset: 8px 0 auto; height: 2px; background: linear-gradient(#ff7a3d 0 0) 0 / calc(var(--p, 0) * 100%) 100% no-repeat rgb(14 42 33 / .18); }
 .page .filmKey { display: grid; place-items: center; width: 48px; height: 48px; color: var(--white); transition: color .25s; } .page .filmKey:hover { color: #ff9a68; }
 .filmKey svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgb(8 20 16 / .7)); } .filmKey path[data-wave] { animation: soundWave 1.6s infinite ease-in-out; } .filmKey path[data-wave] + path[data-wave] { animation-delay: .25s; } @keyframes soundWave { 50% { opacity: .3; } } @media (prefers-reduced-motion: reduce) { .filmKey path[data-wave] { animation: none; } }
 .filmNote { width: min(1480px, 100% - 2 * var(--gutter)); margin: 12px auto 0; font-size: 13px; color: var(--ink2); }
@@ -330,6 +334,7 @@
   .points li { display: grid; grid-template-columns: 38px 1fr; column-gap: 16px; } .points h3 { margin: 0 0 4px; } .icon { grid-row: span 2; margin: 0; } .points p { font-size: 16px; }
   .formatRow { grid-template-columns: 1fr 1fr; row-gap: 28px; }   .formatRow [data-kind='film'], .formatRow [data-kind='image'] { grid-column: 1 / -1; } .formatRow [data-kind='image'] { order: 3; } .formatRow [data-kind='page'] .formatPic { aspect-ratio: 9 / 16; }
   .filmKeys { left: 6px; bottom: 4px; }
+  .page .chapter { flex-direction: column; gap: 1px; height: 64px; padding-top: 18px; font-size: 14px; } .chapter small { font-size: 13px; }
   .slot { aspect-ratio: 4 / 5; }
 }
 @media (prefers-reduced-motion: reduce) {

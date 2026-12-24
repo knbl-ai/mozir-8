@@ -4,7 +4,7 @@ export const MEDIA = '/projects/signature';
 
 // Scroll 1 · The island. Times are seconds of the film (one second of scroll = one second of picture). Film v2 = one 31 s take (S1c).
 export const INTRO = {
- start: { title: ['Explore real estate', 'before it’s built.'] },   // over the island on the first frame; drawn from outlines.ts, so new words need new outlines there
+ start: { title: ['Bringing luxury', 'real estate to life'] },   // over the island on the first frame; drawn from outlines.ts, so new words need new outlines there
  gives: ['Project film', 'Walkthroughs', 'Social cuts', 'Photoreal images', 'Interactive 3D', 'Sales page'],   // under the island: what we deliver
  // from/to: seconds of the film. ink = forest letters (bright sunset sky); without it the letters are pearl
  captions: [
@@ -13,7 +13,7 @@ export const INTRO = {
   { id: 'c3', from: 17.7, to: 20, title: ['Any', 'complexity.'], text: 'A villa, a tower or a whole island.', ink: true },              // the bright sky right of the tower
   { id: 'c4', from: 21.7, to: 24.4, title: ['Made', 'to sell.'], text: 'For your sales and marketing teams.' },                        // the sky right of the building
  ] as { id: string; from: number; to: number; title: string[]; text: string; ink?: boolean }[],
- hero: { pillars: ['Marketing', 'Technology', 'Architecture'], secondary: 'See how we work' },
+ hero: { pillars: ['Marketing', 'Technology', 'Expertise'], secondary: 'See how we work' },
 };
 
 // One message per section, always built the same way: the pillar's name + what it does for the project, three points with icons,
@@ -34,7 +34,11 @@ export const FORMATS = {
  ],
 } as const;
 // The campaign film. note = a line under it, normally empty.
-export const FILM = { label: 'The campaign film', note: '' };
+export const FILM = {
+ label: 'The campaign film', note: '',
+ chapters: [{ name: 'Marketing', at: 3 }, { name: 'Technology', at: 21 }, { name: 'Expertise', at: 41.3 }],      // seconds of the film
+ speech: [[0.30, 3.89], [4.30, 12.62], [13.30, 18.53], [21.80, 26.73], [28.60, 31.18], [33.80, 39.45], [42.10, 50.48], [52.60, 58.45]] as [number, number][],      // when the narrator speaks (film-v2/voice.mp4)
+};
 // Scroll 2's first frame (the film is not made yet)
 export const PLAN = { eyebrow: 'Technology', title: 'It starts with the architect’s plan.', note: 'First frame of Scroll 2 · the camera will drop to the door, walk in towards the terrace, and the drawing becomes the home' };
 // Titles over Scroll 2 (PlanPreview). from/to = seconds of its 30 s film: 0–17 the drawing, 17–30 the home; the last one stays.
@@ -69,10 +73,10 @@ export const BUILD = {
  buyer: [['see', 'They see it'], ['want', 'They want it'], ['yes', 'They say yes']] as ['see' | 'want' | 'yes', string][],
 };
 export const KNOWLEDGE = {
- name: 'Architecture', title: 'behind every image.',
- text: 'Deep architectural expertise, from technical blueprints to the finest details.',
+ name: 'Expertise', title: 'behind every image.',
+ text: 'Deep architectural knowledge, from technical blueprints to the finest details.',
  points: [['architect', 'Architects and designers', 'People who design homes compose every room.'], ['plan', 'Fluent in blueprints', 'We read your technical drawings the way an architect does.'], ['interior', 'Interior excellence', 'Rooms worthy of a magazine cover, piece by piece.']],
 } as const;
-export const ENQUIRY = { title: 'See your project this way.', text: 'Leave your details. We’ll get back to you fast.' };   // reply promise as on the landing
+export const ENQUIRY = { title: 'Bring your vision to life', text: 'Leave your details. We’ll get back to you fast.' };   // reply promise as on the landing
 
 export const LEAD_SOURCE: LeadSource = 'landmark';   // the tag of this page's leads in the sheet

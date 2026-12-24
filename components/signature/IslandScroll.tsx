@@ -13,7 +13,7 @@ import Logo from '@/components/brand/Logo';
 import { INTRO, MEDIA } from './content';
 import { follow, openFilm, type ScrollFilm } from './film';
 import { drawRoute, type Route } from './route';
-import { BEFORE, EXPLORE } from './outlines';
+import { BRINGING, TO_LIFE } from './outlines';
 import { PARTS } from './PillarMark';   // the mark's three parts = the three pillars
 import ScrollSign from './ScrollSign';
 import s from './signature.module.css';
@@ -154,7 +154,7 @@ export default function IslandScroll({ onGo }: { onGo: (id: 'enquire' | 'creativ
     {/* first frame: the island is the mark, so the name stands either side of it; the promise over it, what we deliver under it */}
     <span className={`${s.word} ${s.sideL} ${s.s0}`} aria-hidden="true">residence</span>
     <span className={`${s.word} ${s.sideR} ${s.s0}`} aria-hidden="true"><i>.</i>tech</span>
-    <p className={s.promise} aria-hidden="true"><Letters o={EXPLORE} solid /><Letters o={BEFORE} /></p>
+    <p className={s.promise} aria-hidden="true"><Letters o={BRINGING} solid /><Letters o={TO_LIFE} /></p>
     <ul className={s.gives}>{INTRO.gives.map((name, i) => <li key={name} style={{ ['--i' as string]: i }}>{name}</li>)}</ul>
     {/* the last frame: the building is the mark; its three parts are the three pillars */}
     <div className={s.hero} role="group" aria-label="residence.tech">
