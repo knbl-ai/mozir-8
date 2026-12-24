@@ -7,6 +7,7 @@
 // and <dir>/<res>/0001.webp …. Phones upright (≤ 760 px, Parts.tsx usePortrait) read <dir>/manifest.m916.json and <dir>/m916/v1/{hd,md}/
 // (1080 × 1920 / 720 × 1280; md under 428 css px), 12-14. Without a manifest the section shows its designed empty slot and still runs its captions.
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { MEDIA, HOME } from './content';
 import { Edge, Slot, m916Hd, usePortrait } from './Parts';
 import s from './louvre.module.css';
@@ -49,21 +50,10 @@ export default function ScrollFilm({ film, over, top = 'deep', bottom = 'ivory' 
   const cv = canvas.current, ctx = cv?.getContext('2d');
   const N = man?.frames ?? 0, res = man?.m916 ? `m916/v1/${m916Hd() ? 'hd' : 'md'}` : man?.res ?? 'hd';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let cur = 0, target = 0, raf = 0, live = true, shown = -1, moved = 0, snapped = true;
+  let cur = 0, target = 0, raf = 0, live = true, moved = 0, snapped = true;
   const sharp = man?.sharpness?.length === N ? man.sharpness : null;
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < 40; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   if (!ctx || !cv || !N) return;
-   const a = Math.floor(f), b = Math.min(N - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100;
-   if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }   // the neighbour frame, blended
-  };
+  const pic = N ? scrollFrames({ film: `louvre-${dir}${man?.m916 ? '-m916' : ''}`, el, frames: N, big: man?.m916 ? m916Hd() : wideScreen(), picture: i => `${MEDIA}/${dir}/${res}/${String(i + 1).padStart(4, '0')}.webp` }) : null;
+  const draw = (f: number) => { if (ctx) pic?.draw(ctx, f); };
   const read = () => {
    const r = el.getBoundingClientRect();
    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
@@ -91,11 +81,10 @@ export default function ScrollFilm({ film, over, top = 'deep', bottom = 'ivory' 
    if (snapped && Math.abs(target - cur) < .02) cur = target;
    draw(cur); raf = requestAnimationFrame(tick);
   };
-  for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `${MEDIA}/${dir}/${res}/${String(i + 1).padStart(4, '0')}.webp`; if (i === 0) im.onload = () => { shown = -1; draw(0); }; imgs.push(im); }
   read();
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
-  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); removeEventListener('scroll', read); removeEventListener('resize', read); pic?.close(); };
  }, [man, dir, stages]);
 
  return <section ref={root} id={id} className={s.scrollFilm} aria-label={film.label} data-m916={man?.m916 || undefined}>

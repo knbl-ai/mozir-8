@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { MEDIA, PLAN_TITLES } from './content';
-import { follow, openFilm, type ScrollFilm } from './film';
+import { follow, openFilm, type ScrollFilm } from '@/components/films/scrollFilm';
 import { FEEL, PLAN_OF, PRECISION, THAT, TRANSFORMED, VISUALS } from './outlines';
 import { useUpright } from './upright';
 import s from './signature.module.css';

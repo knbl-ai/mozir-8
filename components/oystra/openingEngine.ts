@@ -3,6 +3,7 @@
 // a canvas draws the frame sequence by eased scroll time, and every title has its own scroll-tied reveal.
 // Plain DOM code on purpose: it is the prototype's script, scoped to one root element, with a clean-up.
 // Timings are in seconds of scroll time (one second of scroll time = one second of film).
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 const BASE = '/projects/oystra/opening';
 const FRAMES = 344;
 // Phones held upright (≤ 760 px, portrait; portrait.ts) play the 9:16 CONDENSED story instead: 193 frames at 24 fps (public/projects/oystra/opening/m916/v1/{hd,md}):
@@ -26,9 +27,10 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
   const hd = innerWidth >= 428;   // phones: 1080 × 1920 frames on big screens, 720 × 1280 on the rest
   if (phone) { cv.width = hd ? 1080 : 720; cv.height = hd ? 1920 : 1280; root.setAttribute('data-m916', ''); }
   const W = cv.width, H = cv.height, dot = $('#dot'), hint = $('#hint'), hero = $('.oyhero'), stage = $('.stage');
-  const load = (src: string) => { const i = new Image(); i.decoding = 'async'; i.src = src; return i; };
+  const load = (src: string) => { const i = new Image(); i.decoding = 'async'; i.fetchPriority = 'low'; i.src = src; return i; };
   const NF = phone ? PH_FRAMES : FRAMES;
-  const fr = Array.from({ length: NF }, (_, i) => load(phone ? `${M916}/${hd ? 'hd' : 'md'}/${String(i + 1).padStart(4, '0')}.webp` : `${BASE}/fr/${String(i + 1).padStart(4, '0')}.webp`));
+  const fr = scrollFrames({ film: phone ? 'oystra-opening-m916' : 'oystra-opening', el: root, frames: NF, big: phone ? hd : wideScreen(), first: true, changed: () => { if (!raf && !dead) draw(cur); },
+    picture: i => phone ? `${M916}/${hd ? 'hd' : 'md'}/${String(i + 1).padStart(4, '0')}.webp` : `${BASE}/fr/${String(i + 1).padStart(4, '0')}.webp` });
   const st: Record<string, HTMLImageElement> = phone ? { hero: load(`${M916}/hero.webp`) }
     : Object.fromEntries(['day', 'golden', 'blue', 'night'].map(k => [`hd-front-${k}`, load(`${BASE}/hd-front-${k}.webp`)]));
   // frames play, then four aligned stills cross-fade from day to night, then the night view holds and drifts closer
@@ -39,15 +41,14 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
   const SEGS = phone ? SEGP : SEG;
   const TOTAL = SEGS.reduce((s, x) => s + x.w, 0);
   const ok = (i: any) => i && i.complete && i.naturalWidth;
-  function put(i: any, alpha = 1, zoom = 1, dy = 0) { if (!ok(i)) return; cx.globalAlpha = alpha; const w = W * zoom, h = H * zoom; cx.drawImage(i, (W - w) / 2, (H - h) / 2 + dy * H, w, h); cx.globalAlpha = 1; }
-  const near = (k: number) => { for (let d = 0; d < 60; d++) { if (ok(fr[k - d])) return fr[k - d]; if (ok(fr[k + d])) return fr[k + d]; } return null; };
+  function put(i: any, alpha = 1, zoom = 1, dy = 0) { if (!i || (i instanceof HTMLImageElement && !ok(i))) return; cx.globalAlpha = alpha; const w = W * zoom, h = H * zoom; cx.drawImage(i, (W - w) / 2, (H - h) / 2 + dy * H, w, h); cx.globalAlpha = 1; }
   let beatsFn: ((sec: number) => void) | null = null;
   function draw(sec: number) {
     let s = sec, g: any = SEGS[SEGS.length - 1], u = 1;
     for (const x of SEGS) { if (s <= x.w) { g = x; u = x.w ? s / x.w : 0; break; } s -= x.w; }
-    if (g.t === 'frames') { const f = g.a + u * (g.b - g.a), a = Math.floor(f), b = Math.min(g.b, a + 1); put(near(a)); if (f - a > .01 && ok(fr[b])) put(fr[b], f - a); }
+    if (g.t === 'frames') { const f = g.a + u * (g.b - g.a), a = Math.floor(f), b = Math.min(g.b, a + 1); const p = fr.get(a), q = f - a > .01 && p && p.i === a ? fr.exact(b) : null; put(p?.im); if (q && q.tier === p.tier) put(q.im, f - a); }
     else if (g.t === 'fade') { const f = u * (g.im.length - 1), a = Math.floor(f), b = Math.min(g.im.length - 1, a + 1); put(st[g.im[a]]); if (f - a > .001) put(st[g.im[b]], smooth(f - a)); }
-    else if (g.t === 'xf') { put(near(PH_FRAMES - 1)); put(st.hero, smooth(u)); }
+    else if (g.t === 'xf') { put(fr.get(PH_FRAMES - 1)?.im); put(st.hero, smooth(u)); }
     else if (g.t === 'hold') { phone ? put(st[g.im]) : put(st[g.im], 1, 1 + .08 * u, .035 * u); }
     dot.style.top = (sec / TOTAL * 113) + 'px'; hint.style.opacity = sec > .3 ? 0 : 1;
     hero.classList.toggle('on', sec >= +hero.dataset.s && sec < +hero.dataset.e);
@@ -59,7 +60,7 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
   function tick() { if (dead) return; cur += (target - cur) * (reduce ? 1 : .12); if (Math.abs(target - cur) < .002) cur = target; draw(cur); raf = cur === target ? 0 : requestAnimationFrame(tick); }
   function onScroll() { target = progress(); if (!raf) raf = requestAnimationFrame(tick); }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
-  [...fr, ...Object.values(st)].forEach(i => i.addEventListener('load', () => { if (!raf && !dead) draw(cur); }, { once: true }));
+  Object.values(st).forEach(i => i.addEventListener('load', () => { if (!raf && !dead) draw(cur); }, { once: true }));
 
   // ── titles ─────────────────────────────────────────────────────────────────
   // split a headline into characters or words, keeping <br>
@@ -190,5 +191,5 @@ export function mountOpening(root: HTMLElement, gsap: any, go: (id: string) => v
 
   return () => { dead = true; root.removeAttribute('data-m916'); cancelAnimationFrame(raf); clearTimeout(fgT); mo.disconnect(); ctx.revert();
     removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); root.removeEventListener('click', onGo);
-    fr.forEach(i => { i.src = ''; }); };
+    fr.close(); };
 }

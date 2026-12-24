@@ -10,6 +10,7 @@
 // intro/hero-end-lines.m916.svg (slab edges on its last frame), drawn as the film settles on the held frame.
 // Without a manifest the section shows its designed empty slot under the hero screen.
 import { useEffect, useRef, useState } from 'react';
+import { scrollFrames, wideScreen } from '@/components/films/scrollFrames';
 import { BUILDING, MEDIA, PROJECT } from './content';
 import { I, Icon, Slot, m916Hd, usePortrait } from './Parts';
 import IntroMotion, { type MotionApi } from './IntroMotion';
@@ -72,8 +73,7 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   const caps = man.captions ?? [];
   const cv = canvas.current, ctx = cv?.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const imgs: HTMLImageElement[] = [];
-  let cur = 0, target = 0, hold = 0, raf = 0, live = true, shown = -1, moved = 0, snapped = true, segEnd = N - 1;
+  let cur = 0, target = 0, hold = 0, raf = 0, live = true, moved = 0, snapped = true, segEnd = N - 1;
   const sharp = man.sharpness?.length === N ? man.sharpness : null;
   // lines along the building's edges (intro/lines.json: traced on the first and last frames, followed by optical flow)
   const t0 = performance.now();
@@ -157,18 +157,8 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
   };
   // frame index → seconds of film (the frame segments in order), for the motion layer
   const filmAt = (f: number) => { let acc = 0; for (const g of segs) { if (g.t !== 'frames') continue; if (f <= g.b) return acc + Math.min(1, Math.max(0, (f - g.a) / Math.max(1, g.b - g.a))) * g.w; acc += g.w; } return acc; };
-  const ok = (i?: HTMLImageElement) => !!i && i.complete && i.naturalWidth > 0;
-  const near = (k: number) => { for (let d = 0; d < 40; d++) { if (ok(imgs[k - d])) return imgs[k - d]; if (ok(imgs[k + d])) return imgs[k + d]; } return null; };
-  const draw = (f: number) => {
-   if (!ctx || !cv) return;
-   const a = Math.floor(f), b = Math.min(N - 1, a + 1), u = f - a, im = near(a);
-   if (!im) return;
-   const key = a + Math.round(u * 20) / 100;
-   if (key === shown) return; shown = key;
-   if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-   ctx.globalAlpha = 1; ctx.drawImage(im, 0, 0, cv.width, cv.height);
-   if (u > .01 && ok(imgs[b])) { ctx.globalAlpha = u; ctx.drawImage(imgs[b], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
-  };
+  const pic = scrollFrames({ film: `louvre-intro${man.m916 ? '-m916' : ''}`, el, frames: N, big: man.m916 ? m916Hd() : wideScreen(), first: true, picture: i => `${MEDIA}/intro/${res}/${String(i + 1).padStart(4, '0')}.webp` });
+  const draw = (f: number) => { if (ctx) pic.draw(ctx, f); };
   const read = () => {
    const r = el.getBoundingClientRect();
    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
@@ -208,16 +198,11 @@ export default function Opening({ onGo }: { onGo: (id: 'enquire' | 'residence') 
    motion.current?.(filmAt(cur), hold, still ? 1 : Math.min(1, (performance.now() - t0) / 2200));
    raf = requestAnimationFrame(tick);
   };
-  for (let i = 0; i < N; i++) {
-   const im = new Image(); im.decoding = 'async';
-   if (i === 0) { im.fetchPriority = 'high'; im.onload = () => { shown = -1; draw(cur); }; }
-   im.src = `${MEDIA}/intro/${res}/${String(i + 1).padStart(4, '0')}.webp`; imgs.push(im);
-  }
   read();
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read);
   raf = requestAnimationFrame(tick);
   el.setAttribute('data-in', '');
-  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); endLn.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); imgs.forEach(i => { i.src = ''; }); };
+  return () => { live = false; cancelAnimationFrame(raf); lines.forEach(x => x.el.remove()); endLn.forEach(x => x.el.remove()); tip.remove(); removeEventListener('scroll', read); removeEventListener('resize', read); pic.close(); };
  }, [man]);
 
  const total = man ? (man.segments ?? []).reduce((n, g) => n + (g.t === 'hold' ? Math.min(g.w, HOLD_MAX) : g.w), 0) || man.frames / (man.fps ?? 8) : 0;

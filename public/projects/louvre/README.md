@@ -30,3 +30,7 @@ JSON files (manifests, geo, selector) are small and committed. Box folder for th
 - `sharpness` (optional): one number per frame, for the stop on a sharp frame.
 
 Frames: WebP 1920×1080 (hd) or 854×480 (fr), quality ~80.
+
+## Scroll films (2026-12-24)
+
+The three pinned films play from `/projects/scroll/<page>-<film>[-m916]/` (`film.json` here in git, the small video files in the bucket), through `components/films/scrollFrames.ts`. The WebP frames above are only the fallback for browsers without WebCodecs; frame 1 is also the first picture. A changed film needs a new folder name.

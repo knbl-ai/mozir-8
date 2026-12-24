@@ -30,3 +30,7 @@ JSON files (manifests, geo, selector) are small and committed.
   (1 s of scroll = 1 s of picture). The storyboard: 7 beats, ~52 s (7 · 10 · 6 · 6 · 8 · 6 · hold).
 
 Frames: WebP 1920×1080 (hd) or 854×480 (fr), quality ~80, same framing across a joined pair.
+
+## Scroll films (2026-12-24)
+
+The three pinned films play from `/projects/scroll/<page>-<film>[-m916]/` (`film.json` here in git, the small video files in the bucket), through `components/films/scrollFrames.ts`. The WebP frames above are only the fallback for browsers without WebCodecs; frame 1 is also the first picture. A changed film needs a new folder name.
