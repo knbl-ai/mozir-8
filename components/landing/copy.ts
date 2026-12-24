@@ -71,7 +71,7 @@ const en: LandingCopy = {
  compare: { plan: 'The plan', home: 'The home', label: 'Slide between the plan and the finished home' },
  hero: {
   title: ['We turn real estate projects into digital experiences', 'that sell.'],
-  sub: 'Powered by three superpowers that rarely come together.',
+  sub: 'Powered by 3 superpowers that rarely come together.',
   cta: 'Get started',
   watch: 'Watch the film',
   play: 'Play video',
@@ -220,7 +220,7 @@ const he: LandingCopy = {
  compare: { plan: 'התוכנית', home: 'הבית', label: 'מעבר בין התוכנית לבית המוכן' },
  hero: {
   title: ['אנחנו הופכים פרויקטי נדל״ן לחוויות דיגיטליות', 'שמוכרות.'],
-  sub: 'בזכות שלושה כוחות־על שלעיתים רחוקות נפגשים.',
+  sub: 'בזכות 3 כוחות־על שלעיתים רחוקות נפגשים.',
   cta: 'בואו נתחיל',
   watch: 'צפו בסרטון',
   play: 'צפו בסרטון',
