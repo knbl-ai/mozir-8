@@ -10,27 +10,34 @@ import { useEffect, useRef, useState } from 'react';
 import { BUILD, MEDIA } from './content';
 import BuildStory from './BuildStory';
 import { follow, openFilm, type ScrollFilm } from './film';
+import { useUpright } from './upright';
 import s from './signature.module.css';
 
-type Manifest = { frames: number; fps: number; sets: Record<string, [number, number]> };
+type Manifest = { frames: number; fps: number; sets: Record<string, [number, number]>; upright?: boolean };
+// Phones: the same furnishing in an upright frame. There the pieces arrive faster, so the scroll goes slower through them: the page's second → the film's second.
+const PACE = [[0, 0], [.8, .3], [2, .95], [6, 3.4], [7.3, 4.65], [9.7, 9], [10, 10]] as const;
+const paced = (u: number) => { const k = Math.max(1, PACE.findIndex(p => p[0] >= u)), [a, x] = PACE[k - 1], [b, y] = PACE[k]; return x + (y - x) * Math.min(1, (u - a) / (b - a)); };
 const SLOW = 62;     // svh of scroll per second of film (Scroll 1 runs at 42): furnishing reads better slowly
 const HOLD = 150;    // svh the furnished room is held before the pin lets go
 
 export default function BuildScroll() {
  const root = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), bar = useRef<HTMLSpanElement>(null);
+ const up = useUpright();
  const [man, setMan] = useState<Manifest | null | undefined>(undefined);
 
  useEffect(() => {
+  if (up === undefined) return;
   let gone = false;
+  if (up && typeof VideoDecoder !== 'undefined') { setMan({ frames: 601, fps: 60, sets: {}, upright: true }); return; }   // the upright film has no pictures to fall back on
   fetch(`${MEDIA}/build/manifest.json`).then(r => r.ok ? r.json() : null).then(m => { if (!gone) setMan(m && m.frames > 0 ? m : null); }).catch(() => { if (!gone) setMan(null); });
   return () => { gone = true; };
- }, []);
+ }, [up]);
 
  useEffect(() => {
   const el = root.current, cv = canvas.current;
   if (!el || !cv || !man) return;
   const ctx = cv.getContext('2d'); if (!ctx) return;
-  const N = man.frames, fps = man.fps, dur = (N - 1) / fps;
+  const N = man.frames, fps = man.fps, dur = (N - 1) / fps, tall = !!man.upright;
   const set = man.sets.md && Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio || 1, 2) <= 1500 ? 'md' : 'hd';
   el.style.setProperty('--len', `${dur * SLOW + HOLD + 100}svh`);
   const imgs: (HTMLImageElement | undefined)[] = new Array(N), ready = new Uint8Array(N);
@@ -51,8 +58,10 @@ export default function BuildScroll() {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: '150% 0px' });
   // the film where the browser can play it frame by frame, else the pictures
   let film: ScrollFilm | null = null, unfollow = () => {};
-  openFilm(`${MEDIA}/build`, set === 'hd').then(f => { if (!live) return f?.close(); if (!f) return io.observe(el); film = f; unfollow = follow(f, el); });
+  openFilm(`${MEDIA}/${tall ? 'build-m916' : 'build'}`, !tall && set === 'hd').then(f => { if (!live) return f?.close(); if (!f) { if (tall) wide(); else io.observe(el); return; } film = f; unfollow = follow(f, el); });
 
+  // a browser that cannot play the upright film gets the wide one
+  const wide = () => { fetch(`${MEDIA}/build/manifest.json`).then(r => r.ok ? r.json() : null).then(m => { if (live) setMan(m); }).catch(() => {}); };
   const nearest = (f: number) => { for (let d = 0; d < N; d++) { if (f - d >= 0 && ready[f - d]) return f - d; if (f + d < N && ready[f + d]) return f + d; } return -1; };
   const size = () => {
    const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2);
@@ -69,7 +78,7 @@ export default function BuildScroll() {
   const read = () => {
    const r = el.getBoundingClientRect(), vh = innerHeight, y = Math.max(0, -r.top);
    const t = Math.min(dur, y / (SLOW * vh / 100));
-   target = t * fps;
+   target = (tall ? paced(t) : t) * fps;
    const on = r.top < vh * .45 && r.bottom > vh * .5;   // the section fills the screen
    u = y / (SLOW * vh / 100);   // runs on while the furnished room is held
    for (const c of BUILD.captions) el.querySelector(`[data-cap='${c.id}']`)?.toggleAttribute('data-on', on && u >= c.from && u <= c.to);
@@ -92,10 +101,10 @@ export default function BuildScroll() {
  const skip = () => { const el = root.current; if (el) scrollTo({ top: el.getBoundingClientRect().bottom + scrollY - innerHeight * .2, behavior: 'smooth' }); };
 
  if (man === null) return null;
- return <section ref={root} className={s.build} aria-label="The room furnishes itself">
+ return <section ref={root} className={s.build} data-m916={man?.upright || undefined} aria-label="The room furnishes itself">
   <div className={s.stage}>
    <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
-   <BuildStory />
+   <BuildStory upright={!!man?.upright} />
    <button type="button" className={s.skip} onClick={skip}>Skip</button>
    <span className={s.bar}><span ref={bar} /></span>
   </div>
