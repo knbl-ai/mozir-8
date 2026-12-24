@@ -122,7 +122,7 @@ export default function PlanPreview({ still = false }: { still?: boolean }) {
    }
   }, { rootMargin: '400% 0px' });
   const big = Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio || 1, 2) > 1500;
-  Promise.all([openFilm(`${MEDIA}${clip.dir}/drawing`, big && !up), openFilm(`${MEDIA}${clip.dir}/gallery`, big && !up)]).then(got => {
+  Promise.all([openFilm(`${MEDIA}/scroll-v1${clip.dir}-drawing`, big && !up), openFilm(`${MEDIA}/scroll-v1${clip.dir}-gallery`, big && !up)]).then(got => {
    if (!live || !got[0] || !got[1]) {
     got.forEach(f => f?.close());
     if (live) { mode = 'videos'; plan.src = MEDIA + clip.drawing; nearby.observe(section); schedule(); }
@@ -169,7 +169,7 @@ export default function PlanPreview({ still = false }: { still?: boolean }) {
    <video ref={film} className={s.planPrevFrame} muted playsInline preload="auto"
     aria-label="The drawing becomes a furnished penthouse overlooking Dubai" />
    <canvas ref={canvas} width={clip.w} height={clip.h} className={s.planCanvas} aria-hidden="true" />
-   <Image src={MEDIA + clip.cover} alt="" unoptimized fill loading="eager"
+   <Image src={MEDIA + clip.cover} alt="" unoptimized fill loading="lazy"
     style={{ objectFit: up ? 'cover' : 'contain', background: 'var(--forest)', opacity: 'var(--plan-cover, 1)', pointerEvents: 'none' }} />
    <div className={s.planCaps}>
     {PLAN_TITLES.map(c => <div key={c.id} className={s.cap} data-cap={c.id}>
