@@ -7,7 +7,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import Logo from '@/components/brand/Logo';
 import { useLang, withLang } from '@/lib/i18n';
-import { copy, type ProjectCopy } from './copy';
+import { copy, type LandingCopy, type ProjectCopy } from './copy';
 import BuildingPreview from './BuildingPreview';
 import FilmPreview from './FilmPreview';
 import FilmsSection from './FilmsSection';
@@ -16,26 +16,35 @@ import DimensionLine from './DimensionLine';
 import Process from './Process';
 import Package from './Package';
 import StylesSection from './StylesSection';
-import Rotator from './Rotator';
+import Pillar, { HeroMark, HeroTitle, PILLAR_IDS, PlanToHome, usePillarTurn } from './pillars';
 import TrialForm from './TrialForm';
 import WhatsAppButton from './WhatsAppButton';
 import { film } from './media';
 import s from './landing.module.css';
 
-// The promo film (English for every visitor). The still shows until play is pressed; phones get the 720p cut.
-function PromoFilm({ lang, play, label, playing, onPlay }: { lang: 'en' | 'he'; play: string; label: string; playing: boolean; onPlay: () => void }) {
+// The campaign film (English for every visitor), told in the same three parts as the page; the buttons under it open each part. Phones get the 720p cut.
+const FILM = '/projects/signature/film-v2';
+const CHAPTERS = [3, 21, 41.3];      // seconds of the film
+function PromoFilm({ t, names, start, onStart }: { t: LandingCopy['hero']; names: string[]; start: number | null; onStart: (at: number) => void }) {
+ const video = useRef<HTMLVideoElement>(null);
+ const [now, setNow] = useState(-1);
+ const jump = (at: number) => { const v = video.current; if (!v) { onStart(at); return; } v.currentTime = at; v.play().catch(() => {}); };
  return <div id="film" className={s.film}>
   {['tl', 'tr', 'bl', 'br'].map(c => <i key={c} className={s.corner} data-c={c} aria-hidden />)}
   <div className={s.filmFrame}>
-   {playing
-    ? <video key={lang} className={s.filmMedia} controls autoPlay playsInline poster={`/landing/poster-${lang}.webp`} aria-label={label}>
-      <source src={film(`/landing/promo-${lang}-720.mp4`)} type="video/mp4" media="(max-width: 800px)" />
-      <source src={film(`/landing/promo-${lang}.mp4`)} type="video/mp4" />
+   {start !== null
+    ? <video ref={video} className={s.filmMedia} controls autoPlay playsInline poster={`${FILM}/poster.webp`} aria-label={t.filmLabel}
+      onLoadedMetadata={e => { e.currentTarget.currentTime = start; }} onTimeUpdate={e => { const at = e.currentTarget.currentTime; setNow(CHAPTERS.findLastIndex(c => at >= c - 0.05)); }}>
+      <source src={film(`${FILM}/campaign-film-narrated-720.mp4`)} type="video/mp4" media="(max-width: 800px)" />
+      <source src={film(`${FILM}/campaign-film-narrated.mp4`)} type="video/mp4" />
      </video>
-    : <button type="button" className={s.filmStart} onClick={onPlay} aria-label={`${play}: ${label}`}>
-      <img src={`/landing/poster-${lang}.webp`} alt="" className={s.filmMedia} />
-      <span className={s.playButton}><span className={s.playChip}><Play size={18} strokeWidth={1.8} fill="currentColor" aria-hidden /></span>{play}</span>
+    : <button type="button" className={s.filmStart} onClick={() => onStart(0)} aria-label={`${t.play}: ${t.filmLabel}`}>
+      <img src={`${FILM}/poster.webp`} alt="" className={s.filmMedia} />
+      <span className={s.playButton} data-low=""><span className={s.playChip}><Play size={18} strokeWidth={1.8} fill="currentColor" aria-hidden /></span>{t.play}</span>
      </button>}
+  </div>
+  <div className={s.chapters} role="group" aria-label={t.chapters}>
+   {CHAPTERS.map((at, i) => <button key={at} type="button" onClick={() => jump(at)} aria-current={now === i || undefined}><small dir="ltr">0:{String(Math.floor(at)).padStart(2, '0')}</small>{names[i]}</button>)}
   </div>
  </div>;
 }
@@ -68,7 +77,9 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
  const lang = useLang();
  const t = copy[lang];
  const filmLang = lang === 'he' ? 'he' : 'en';
- const [playing, setPlaying] = useState(false);
+ const [start, setStart] = useState<number | null>(null);      // the film: not opened yet, or the second it opens at
+ const [here, setHere] = useState('');      // the part of the page on screen, marked in the menu
+ const turn = usePillarTurn();
  const [scrolled, setScrolled] = useState(false);
  const header = useRef<HTMLElement>(null);
  const p = t.projects;
@@ -78,15 +89,19 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
   on(); window.addEventListener('scroll', on, { passive: true });
   return () => window.removeEventListener('scroll', on);
  }, []);
- const watch = () => { document.getElementById('film')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setPlaying(true); };
+ useEffect(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => setHere(was => e.isIntersecting ? e.target.id : was === e.target.id ? '' : was)), { rootMargin: '-45% 0px -54% 0px' });
+  [...PILLAR_IDS, 'projects'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  return () => io.disconnect();
+ }, []);
+ const watch = () => { document.getElementById('film')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setStart(at => at ?? 0); };
 
  return <MotionConfig reducedMotion="user"><div className={s.page}>
   <header ref={header} className={s.header} data-scrolled={scrolled || undefined}>
    <Link href="/" className={s.brand} aria-label="residence.tech"><Logo /></Link>
    <nav className={s.nav} aria-label="Main">
-    <a href="#how">{t.nav.how}</a>
-    <a href="#package">{t.nav.package}</a>
-    <a href="#projects">{t.nav.projects}</a>
+    {t.pillars.map((c, i) => <a key={c.name} href={`#${PILLAR_IDS[i]}`} aria-current={here === PILLAR_IDS[i] || undefined}>{c.name}</a>)}
+    <a href="#projects" aria-current={here === 'projects' || undefined}>{t.nav.projects}</a>
    </nav>
    <LanguageSwitch id="home-lang" compact />
    <Button href="#try" size="sm" className={s.headerCta}>{t.nav.trial}</Button>
@@ -94,26 +109,31 @@ export default function Home({ buildingFrames, penthouseFrames, heritageFrames, 
 
   <main>
    <section className={s.hero}>
-    <h1 className={s.title} aria-label={`${t.hero.lead} ${t.hero.to} ${t.hero.words[0]}`.replace(/\s+/g, ' ')}>
-     <span className={s.titleLine} style={{ '--i': 0 } as React.CSSProperties} aria-hidden>{t.hero.lead}</span>
-     <span className={s.titleLine} style={{ '--i': 1 } as React.CSSProperties} aria-hidden>{t.hero.to && <>{t.hero.to} </>}<Rotator words={t.hero.words} /></span>
-    </h1>
-    <div className={s.heroRow}>
-     <div className={s.heroText}>
+    <div className={s.heroStage}>
+     <div className={s.heroWords}>
+      <HeroTitle pillars={t.pillars} turn={turn} />
       <p className={s.lede}>{t.hero.ledeLead && <strong className={s.ledeLead}>{t.hero.ledeLead[0]}<u>{t.hero.ledeLead[1]}</u>{t.hero.ledeLead[2]}</strong>}{t.hero.lede}</p>
+      <div className={s.heroActions}>
+       <Button href="#try">{t.hero.cta}</Button>
+       <Button variant="ghost" icon={Play} onClick={watch}>{t.hero.watch}</Button>
+      </div>
      </div>
-     <div className={s.heroActions}>
-      <Button href="#try">{t.hero.cta}</Button>
-      <Button variant="ghost" icon={Play} onClick={watch}>{t.hero.watch}</Button>
-     </div>
+     <div className={s.heroMark}><HeroMark turn={turn} /></div>
     </div>
-    <PromoFilm lang="en" play={t.hero.play} label={t.hero.filmLabel} playing={playing} onPlay={() => setPlaying(true)} />
+    <PromoFilm t={t.hero} names={t.pillars.map(c => c.name)} start={start} onStart={setStart} />
    </section>
 
-   <Process t={t.process} />
-   <Package t={t.package} spinFrames={spinFrames} buildingFrames={baronTurn} />   {/* the building card: HaBaron Hirsh's drone turn */}
+   {/* The page in three parts, one per pillar; each opens with its message and proves it with the work */}
+   <Pillar part={0} c={t.pillars[0]} tone="paper">
+    <Package t={t.package} spinFrames={spinFrames} buildingFrames={baronTurn} />   {/* the building card: HaBaron Hirsh's drone turn */}
+   </Pillar>
    <FilmsSection />
-   <StylesSection />
+   <Pillar part={1} c={t.pillars[1]} tone="forest" aside={<PlanToHome t={t.compare} />}>
+    <Process t={t.process} />
+   </Pillar>
+   <Pillar part={2} c={t.pillars[2]} tone="sage">
+    <StylesSection />
+   </Pillar>
    <TrialForm t={t.form} lang={filmLang} />
 
    <section id="projects" className={s.projects} aria-labelledby="projects-title">
