@@ -1,7 +1,7 @@
 'use client';
 // The campaign film, as wide as the screen. It runs in a loop while it is on screen, silent at first. In its corner: play/stop (a film
 // stopped by hand stays stopped), sound and voice, each on its own (both off at first). Under it, evenly along its width: the three chapters.
-// The picture is always muted: film-v2/sound.mp4 (music and interface sounds) and film-v2/voice.mp4 (the narrator) are loaded on the first
+// The picture is always muted: film-v3/sound.mp4 (music and interface sounds) and film-v3/voice.mp4 (the narrator) are loaded on the first
 // press and played by Web Audio in step with it; the music steps back while the narrator speaks (FILM.speech). All three have the same length.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FILM, MEDIA } from './content';
@@ -56,7 +56,7 @@ export default function FilmFrame() {
   }
   const c = ctx.current; c.resume().catch(() => {});
   if (want && !data.current[k]) {
-   try { const r = await fetch(`${MEDIA}/film-v2/${k}.mp4`); if (!r.ok) throw new Error(String(r.status)); data.current[k] = await c.decodeAudioData(await r.arrayBuffer()); }
+   try { const r = await fetch(`${MEDIA}/film-v3/${k}.mp4`); if (!r.ok) throw new Error(String(r.status)); data.current[k] = await c.decodeAudioData(await r.arrayBuffer()); }
    catch { on.current[k] = false; setHeard({ ...on.current }); return; }
    start();
   }
@@ -69,7 +69,7 @@ export default function FilmFrame() {
 
  return <figure className={s.film} id="film">
   <div className={s.filmBox}>
-   <video ref={video} src={`${MEDIA}/film-v2/film.mp4`} poster={`${MEDIA}/film-v2/poster.webp`} muted loop playsInline preload="metadata" aria-label={FILM.label} onPlay={() => setRuns(true)} onPause={() => setRuns(false)} />
+   <video ref={video} src={`${MEDIA}/film-v3/film.mp4`} poster={`${MEDIA}/film-v3/poster.webp`} muted loop playsInline preload="metadata" aria-label={FILM.label} onPlay={() => setRuns(true)} onPause={() => setRuns(false)} />
    <div className={s.filmKeys}>
     <button type="button" className={s.filmKey} aria-label={runs ? 'Stop the film' : 'Play the film'} onClick={run}><svg viewBox="0 0 24 24" aria-hidden="true">{runs ? <path d="M8.5 5.5v13M15.5 5.5v13" /> : <path d="M7.5 5l11 7-11 7z" />}</svg></button>
     <button type="button" className={s.filmKey} aria-pressed={heard.sound} aria-label="Music and sound" title="Sound" onClick={() => toggle('sound')}>
