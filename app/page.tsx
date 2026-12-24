@@ -1,8 +1,20 @@
+import type { Metadata } from 'next';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BuildingFrame } from '@/content/projects';
 import { preload } from 'react-dom';
 import Home from '@/components/landing/Home';
+
+// The landing's own title and link preview: its headline. The other pages without a preview keep the general one in layout.tsx.
+export const metadata: Metadata = {
+ title: 'We turn real estate projects into digital experiences that sell · residence.tech',
+ openGraph: {
+  title: 'We turn real estate projects into digital experiences that sell',
+  description: 'Powered by three superpowers that rarely come together: technology, marketing and expertise.',
+  siteName: 'residence.tech',
+  images: ['/landing/poster-en.webp'],
+ },
+};
 
 // Every second frame of the Sales Gallery's building is enough for the preview's turn.
 const readFrames = (project: string): BuildingFrame[] => {
