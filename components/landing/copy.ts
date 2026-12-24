@@ -5,13 +5,15 @@ export type ProjectCopy = { kind: string; name: string; body: string; cta: strin
 export type Item = { title: string; body: string };
 export type DeliverableKey = 'film' | 'model' | 'images' | 'building' | 'site' | 'languages';
 // One pillar: its name + the rest of the sentence ("Marketing / built around your buyer."), what it means, three points
-export type PillarCopy = { name: string; title: string; text: string; points: [IconName, string, string][] };
+// short = its line under the headline; text = an extra line in its own section, where the short one is not enough
+export type PillarCopy = { name: string; title: string; short: string; text?: string; points: [IconName, string, string][] };
 export type LandingCopy = {
  nav: { projects: string; trial: string };
  /** Marketing, Technology, Expertise: the headline, the menu and the page's three parts all read from here */
  pillars: [PillarCopy, PillarCopy, PillarCopy];
  compare: { plan: string; home: string; label: string };
- hero: { lede: string; ledeLead?: [string, string, string]; cta: string; watch: string; play: string; filmLabel: string; chapters: string };
+ /** title: the sentence, then its last words in orange */
+ hero: { title: [string, string]; sub: string; cta: string; watch: string; play: string; filmLabel: string; chapters: string };
  process: {
   title: string; replay: string;
   step1: Item & { file: string; uploading: string; uploaded: string; planAlt: string };
@@ -59,16 +61,17 @@ export type LandingCopy = {
 const en: LandingCopy = {
  nav: { projects: 'Projects', trial: 'Let’s talk' },
  pillars: [
-  { name: 'Marketing', title: 'built around your buyer.', text: 'Years of experience shaping marketing strategies and customer journeys for major brands, now working for your project.',
+  { name: 'Marketing', title: 'built around your buyer.', short: 'Years of experience shaping marketing strategies and customer journeys for major brands.',
    points: [['story', 'A story for every project', 'One concept leads the film, the images and the page.'], ['camera', 'Directed like cinema', 'Camera, light and pace are planned shot by shot.'], ['share', 'Made to be shared', 'Content people stop for, click and send on.']] },
-  { name: 'Technology', title: 'that turns a plan into a home.', text: 'We build on the architect’s files. What a buyer sees is what will be built.',
+  { name: 'Technology', title: 'that turns a plan into a home.', short: 'Cutting-edge technology. Buyer intelligence. Smart data.', text: 'We build on the architect’s files. What a buyer sees is what will be built.',
    points: [['plan', 'True to the plan', 'Walls, windows and views come from the drawings.'], ['fast', 'Fast', 'Every apartment is made quickly and precisely.'], ['real', 'Photoreal', 'It looks the way it will look in reality.']] },
-  { name: 'Expertise', title: 'behind every image.', text: 'Deep architectural knowledge, from technical blueprints to the finest details.',
+  { name: 'Expertise', title: 'behind every image.', short: 'Deep architectural knowledge, from technical blueprints to the finest details.',
    points: [['architect', 'Architects and designers', 'People who design homes compose every room.'], ['plan', 'Fluent in blueprints', 'We read your technical drawings the way an architect does.'], ['interior', 'Interior excellence', 'Rooms worthy of a magazine cover, piece by piece.']] },
  ],
  compare: { plan: 'The plan', home: 'The home', label: 'Slide between the plan and the finished home' },
  hero: {
-  lede: 'Send us your floor plans. One team turns them into everything the project needs to sell: walkthrough films, 3D, photoreal images and a website of its own.',
+  title: ['We turn real estate projects into digital experiences', 'that sell.'],
+  sub: 'Powered by three superpowers that rarely come together.',
   cta: 'Get started',
   watch: 'Watch the film',
   play: 'Play video',
@@ -207,17 +210,17 @@ const en: LandingCopy = {
 const he: LandingCopy = {
  nav: { projects: 'פרויקטים', trial: 'בואו נדבר' },
  pillars: [
-  { name: 'שיווק', title: 'שנבנה סביב הקונים שלכם.', text: 'שנים של ניסיון בבניית אסטרטגיות שיווק ומסעות לקוח למותגים מובילים, עכשיו לטובת הפרויקט שלכם.',
+  { name: 'שיווק', title: 'שנבנה סביב הקונים שלכם.', short: 'שנים של ניסיון בבניית אסטרטגיות שיווק ומסעות לקוח למותגים מובילים.',
    points: [['story', 'סיפור לכל פרויקט', 'רעיון אחד מוביל את הסרט, את ההדמיות ואת האתר.'], ['camera', 'בבימוי קולנועי', 'מצלמה, אור וקצב מתוכננים שוט אחר שוט.'], ['share', 'נוצר כדי שישתפו', 'תוכן שעוצרים בשבילו, לוחצים עליו ושולחים הלאה.']] },
-  { name: 'טכנולוגיה', title: 'שהופכת תוכנית לבית.', text: 'אנחנו עובדים ישירות מהקבצים של האדריכל. מה שהקונה רואה הוא מה שייבנה.',
+  { name: 'טכנולוגיה', title: 'שהופכת תוכנית לבית.', short: 'טכנולוגיה מתקדמת. הבנה של הקונים. דאטה חכם.', text: 'אנחנו עובדים ישירות מהקבצים של האדריכל. מה שהקונה רואה הוא מה שייבנה.',
    points: [['plan', 'נאמן לתוכנית', 'הקירות, החלונות והנוף מגיעים מהשרטוטים.'], ['fast', 'מהיר', 'כל דירה מוכנה מהר ובדיוק.'], ['real', 'פוטוריאליסטי', 'נראה כמו שייראה במציאות.']] },
-  { name: 'מומחיות', title: 'שרואים בכל תמונה.', text: 'ידע אדריכלי עמוק, מהשרטוט הטכני ועד הפרט הקטן ביותר.',
+  { name: 'מומחיות', title: 'שרואים בכל תמונה.', short: 'ידע אדריכלי עמוק, מהשרטוט הטכני ועד הפרט הקטן ביותר.',
    points: [['architect', 'אדריכלים ומעצבים', 'מי שמתכננים בתים מעצבים כל חדר.'], ['plan', 'קוראים שרטוטים', 'אנחנו קוראים את התוכניות הטכניות כמו אדריכלים.'], ['interior', 'עיצוב פנים ברמה הגבוהה ביותר', 'חדרים שראויים לשער של מגזין, פריט אחר פריט.']] },
  ],
  compare: { plan: 'התוכנית', home: 'הבית', label: 'מעבר בין התוכנית לבית המוכן' },
  hero: {
-  ledeLead: ['תנו למתעניינים ', 'להרגיש', ' את העתיד במקום סתם לדמיין אותו:'],
-  lede: 'אתר פרויקט עם סיורי דירות בווידאו, הדמיות 3D מעוצבות, חומרים לסושיאל וסרט שיווקי ממותג שמחבר הכל.',
+  title: ['אנחנו הופכים פרויקטי נדל״ן לחוויות דיגיטליות', 'שמוכרות.'],
+  sub: 'בזכות שלושה כוחות־על שלעיתים רחוקות נפגשים.',
   cta: 'בואו נתחיל',
   watch: 'צפו בסרטון',
   play: 'צפו בסרטון',
